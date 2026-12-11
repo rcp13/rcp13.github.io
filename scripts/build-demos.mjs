@@ -78,6 +78,17 @@ ${type}
   html = replaceOnce(html, bioEnd,
     `${bioEnd}\n    <p class="bio-dated">Author note as written in December 2024. He completed the MEng in 2025.</p>`,
     'SIR author note');
+  // One sentence of the report read COVID-19's reproduction number, 3.28, as a transmission rate.
+  // With the recovery rate used here (1/7 per day) a transmission rate of 3.28 is a reproduction
+  // number near 23 and leaves nobody unaffected. Solved with a reproduction number of 3.28
+  // (a transmission rate of about 0.47) the model leaves 4.3% unaffected. The closing note says so.
+  html = replaceOnce(html,
+    'For the example of COVID-19, a <var>β</var> = ~3.28 would lead to ~15% of the population being unaffected.',
+    'For the example of COVID-19, a reproduction number of ~3.28 (<var>β</var> = ~0.47 at this recovery rate) would lead to ~4% of the population being unaffected.',
+    'SIR COVID sentence');
+  html = replaceOnce(html, 'The text is the report&rsquo;s. Every figure solves',
+    'The text is the report&rsquo;s, with one sentence corrected: the report read the reproduction number of COVID-19, 3.28, as a transmission rate and gave ~15% of the population unaffected. Solved with a reproduction number of 3.28, the model gives ~4%. Every figure solves',
+    'SIR closing note');
   write('public/work/sir-model/live/index.html', html);
 }
 

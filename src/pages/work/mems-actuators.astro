@@ -54,7 +54,7 @@ import etaLayout from '../../assets/mems-eta-layout.png';
         <div class="track">
           <div class="body">
             <h3 class="display">Simulation and layout</h3>
-            <p>I modelled a four-beam ESA and an electrothermal actuator (ETA) in COMSOL Multiphysics, and got the ESA model to solve by adding an airbox between the nitride and aluminum layers.<span class="ref">454B 2.3, 3.2</span></p>
+            <p>I modelled a four-beam ESA and an electrothermal actuator (ETA) in COMSOL Multiphysics, and got the ESA model to solve by adding an airbox between the nitride and aluminum layers. The COMSOL ESA used different dimensions from the lumped model: an 800 um square plate on beams 300 um long and 100 um wide.<span class="ref">454B 2.3, 3.2</span></p>
             <p>I then drew 12 mask layouts in LayoutEditor: three ESA and three ETA designs, plus a modified variant of each.<span class="ref">454B 4</span></p>
           </div>
           <figure class="panel">
@@ -70,7 +70,7 @@ import etaLayout from '../../assets/mems-eta-layout.png';
           <div class="body">
             <h3 class="display">Fabrication</h3>
             <p>In the cleanroom, my group built the actuators on a glass substrate: photolithography, PECVD of silicon nitride, reactive ion etching, and wet etching of the chromium and aluminum. The nitride and metal layers were patterned and etched. A photoresist layer served as the sacrificial layer.<span class="ref">455B 2.1</span></p>
-            <p>In the first session the resist had not fully developed, so we extended development by about 10 seconds past the standard time.<span class="ref">455B 2.1</span> To release the structures we ran a low-intensity descum to clear resist from the release holes, then a high-intensity RIE.<span class="ref">455B 2.1</span></p>
+            <p>In the first session the resist had not fully developed, so we extended development by about 10 seconds past the standard time.<span class="ref">455B 2.1</span> In the second session, after the aluminum lithography, we ran a low-intensity RIE descum to clear residual resist from the release holes, then wet etched the aluminum. The sacrificial resist was left in place, to be released later with a higher-intensity RIE.<span class="ref">455B 2.1</span></p>
             <p>We measured every layer's thickness by DEKTAK, and the sheet resistance of the chromium and aluminum by four-point probe at five points on the wafer.<span class="ref">455B 2.2</span></p>
           </div>
           <div class="aside">
@@ -96,8 +96,8 @@ import etaLayout from '../../assets/mems-eta-layout.png';
             <table class="results">
               <thead><tr><th>What</th><th>Target</th><th>Result</th></tr></thead>
               <tbody>
-                <tr><td class="t">ESA, simulated</td><td class="d">1 um displacement</td><td><span class="miss">1.84E-4 um</span>. The simulation did not succeed.</td></tr>
-                <tr><td class="t">ETA, simulated</td><td class="d">10 um displacement</td><td><span class="met">Met at about 0.55 V</span>, just over 550 C, well under aluminum's melting point.</td></tr>
+                <tr><td class="t">ESA, simulated</td><td class="d">1 um displacement</td><td><span class="miss">1.84E-4 um</span> at most, over a sweep that only reached 0.6 V. The target was not met.</td></tr>
+                <tr><td class="t">ETA, simulated</td><td class="d">10 um displacement</td><td><span class="met">Met at about 0.55 V</span>, at just over 550 K (about 280 C), well under aluminum's melting point.</td></tr>
                 <tr><td class="t">ESA, fabricated</td><td class="d">Capacitance rises with voltage</td><td><span class="miss">Flat 1.15 pF from 0 V to 60 V</span>. Intact, stuck in the up-state.</td></tr>
                 <tr><td class="t">ETA, fabricated</td><td class="d">Actuates</td><td>Partly. Current rose to 0.378 A at 1.3 V, then the cold arm broke and it <span class="miss">stopped conducting after 1.4 V</span>.</td></tr>
               </tbody>
@@ -107,7 +107,7 @@ import etaLayout from '../../assets/mems-eta-layout.png';
           <figure class="panel">
             <div class="panel-top"><div class="legend"><span><i class="key"></i>Measured</span><span><i class="key dashed"></i>Expected up-state</span></div></div>
             <div data-fig="cv"></div>
-            <figcaption class="small"><b>Fig. 3.</b> The capacitance-voltage sweep on the fabricated ESA, NE 455B report Table 2. A moving plate would raise the capacitance as it is pulled down. This one read 1.15 pF at every step, close to the 1.06 pF expected with the plate up, so the device was intact but could not move.</figcaption>
+            <figcaption class="small"><b>Fig. 3.</b> The capacitance-voltage sweep on the fabricated ESA, NE 455B report Table 2. A moving plate would raise the capacitance as it is pulled down. This one read 1.15 pF at every step, close to the 1.06 pF expected with the plate up, so the device was intact but could not move. The device tested was a two-beam layout, not the four-beam design of the lumped model, so the 4.68 V above is not its pull-in voltage.</figcaption>
           </figure>
         </div>
       </section>
@@ -122,7 +122,7 @@ import etaLayout from '../../assets/mems-eta-layout.png';
             <p>It actuated only partly. Under the microscope the aluminum looked warped, on a tested and an untested device alike. The report gives two possible causes: damage from the release RIE, or degassing of the photoresist.<span class="ref">455B 2.4</span></p>
             <p>Above 1.4 V it failed outright. Post-test microscopy pointed to Joule heating in a region of high current density once the cold arm fractured.<span class="ref">455B 2.4</span></p>
             <h3 class="display">The simulation</h3>
-            <p>The ESA model's displacement stayed near zero and its capacitance flat at 1.88 pF. I put that down to a mesh-driven solver failure, and to running out of session time.<span class="ref">454B 2.3</span></p>
+            <p>The ESA model's displacement stayed near zero and its capacitance flat at 1.88 pF, over a sweep that only reached 0.6 V. The fine mesh the model needed made runs take more than an hour or crash, and the session ended before I could sweep higher. A higher voltage limit might have reached the target.<span class="ref">454B 2.3</span></p>
           </div>
           <div class="aside">
             <h3 class="display">What I would change</h3>
