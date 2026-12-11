@@ -1,0 +1,11 @@
+---
+// Phosphor icons, read from the installed package at build time and inlined.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+interface Props { name: string; size?: number; weight?: 'regular' | 'bold' | 'fill' | 'light'; }
+const { name, size = 18, weight = 'regular' } = Astro.props;
+const file = weight === 'regular' ? `${name}.svg` : `${name}-${weight}.svg`;
+const raw = readFileSync(join(process.cwd(), 'node_modules/@phosphor-icons/core/assets', weight, file), 'utf8');
+const svg = raw.replace('<svg ', `<svg width="${size}" height="${size}" aria-hidden="true" focusable="false" class="icon" `);
+---
+<Fragment set:html={svg} />

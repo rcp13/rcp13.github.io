@@ -1,0 +1,17 @@
+{
+  "name": "rcp13-site",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/bodoni-moda": "^5.3.1",
+    "@fontsource-variable/outfit": "^5.3.1",
+    "@phosphor-icons/core": "^2.1.1",
+    "astro": "^7.5.0"
+  }
+}

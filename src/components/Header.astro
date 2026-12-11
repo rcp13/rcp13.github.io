@@ -1,0 +1,21 @@
+---
+import Icon from './Icon.astro';
+import { LINKEDIN } from '../site';
+const path = Astro.url.pathname;
+const isWork = path.startsWith('/work');
+const isAbout = path.startsWith('/about');
+---
+<header class="site-header">
+  <div class="shell site-header-in">
+    <a class="wordmark" href="/">Rhydham Patel</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/#work" aria-current={isWork ? 'page' : undefined}>Work</a>
+      <a href="/about/" aria-current={isAbout ? 'page' : undefined}>About</a>
+      <a href={LINKEDIN} rel="me noopener" class="nav-ext"><span>LinkedIn</span><Icon name="arrow-up-right" size={14} weight="bold" /></a>
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark" data-theme-toggle>
+        <span class="when-light"><Icon name="moon" size={18} /></span>
+        <span class="when-dark"><Icon name="sun" size={18} /></span>
+      </button>
+    </nav>
+  </div>
+</header>

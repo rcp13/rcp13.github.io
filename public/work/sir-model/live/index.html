@@ -1,0 +1,2425 @@
+<!doctype html><html><head><meta charset="utf-8"><title>SIR Model for Predicting Disease Spread | Rhydham Patel</title><meta name="description" content="An interactive edition of a course report on the SIR epidemic model. Every figure is solved live in the browser."><link rel="canonical" href="https://rcp13.github.io/work/sir-model/live/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>SIR Model for Predicting Disease Spread</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap">
+<style>
+/* A two-track paper. The report's prose runs down the left track in a scientific serif;
+   living figures hold the right track or break across both. The only colours on the page
+   are the three compartments, so colour always means Susceptible, Infected or Recovered.
+   Shapes: controls are pills, figure panels take 14px corners, small insets 8px.
+   Layers: nav 30, citation popover 40, skip link 50. */
+:root{
+  --paper:#f3f7f6; --surface:#fbfdfc; --sunk:#e9eeee;
+  --ink:#0c1619; --ink-2:#3e4a4e; --ink-3:#636e71;
+  --rule:#dbe1e1; --rule-2:#b7bfc0; --ghost:#a4adae;
+  --s:#2966cc; --i:#eb3b29; --r:#009a7b;
+  --s1:#7eaefd; --s2:#528ff7; --s3:#3773d8; --s4:#1b57b9; --s5:#013d97;
+  --i1:#fe8674; --i2:#f25542; --i3:#d23525; --i4:#b01003; --i5:#850801;
+  --r1:#47c7a5; --r2:#1caa8a; --r3:#0a8c70; --r4:#056e58; --r5:#025240;
+  --wash:.10; --tank:.20; --glow:0;
+  --shadow:0 1px 0 rgba(12,22,25,.03),0 22px 44px -32px rgba(12,22,25,.30);
+  --f-display:"Archivo","Helvetica Neue",Arial,system-ui,sans-serif;
+  --f-text:"STIX Two Text","STIX Two Math","Times New Roman",Times,serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --nav-h:60px; --gutter:clamp(16px,4vw,44px); --maxw:1280px; --measure:31em;
+  --r-s:8px; --r-m:14px;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#081012; --surface:#10191b; --sunk:#030709;
+    --ink:#ebf0ef; --ink-2:#b7c0c0; --ink-3:#8a9496;
+    --rule:#232c2e; --rule-2:#3a4447; --ghost:#515a5b;
+    --s:#3899f3; --i:#ec5022; --r:#159276;
+    --s1:#035493; --s2:#0771c1; --s3:#3090e7; --s4:#62b0fd; --s5:#a3cffe;
+    --i1:#922702; --i2:#c13605; --i3:#e6572f; --i4:#fe8261; --i5:#feb7a3;
+    --r1:#04614d; --r2:#088268; --r3:#1ea384; --r4:#4bc3a2; --r5:#6fe4c2;
+    --wash:.16; --tank:.30; --glow:.20;
+    --shadow:0 1px 0 rgba(255,255,255,.03),0 26px 50px -30px rgba(0,0,0,.85);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#081012; --surface:#10191b; --sunk:#030709;
+  --ink:#ebf0ef; --ink-2:#b7c0c0; --ink-3:#8a9496;
+  --rule:#232c2e; --rule-2:#3a4447; --ghost:#515a5b;
+  --s:#3899f3; --i:#ec5022; --r:#159276;
+  --s1:#035493; --s2:#0771c1; --s3:#3090e7; --s4:#62b0fd; --s5:#a3cffe;
+  --i1:#922702; --i2:#c13605; --i3:#e6572f; --i4:#fe8261; --i5:#feb7a3;
+  --r1:#04614d; --r2:#088268; --r3:#1ea384; --r4:#4bc3a2; --r5:#6fe4c2;
+  --wash:.16; --tank:.30; --glow:.20;
+  --shadow:0 1px 0 rgba(255,255,255,.03),0 26px 50px -30px rgba(0,0,0,.85);
+  color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 20px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-text);font-size:18.5px;line-height:1.6;font-kerning:normal;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--ink);color:var(--paper)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+a{color:inherit}
+var{font-family:var(--f-text);font-style:italic}
+sub{font-size:.72em;line-height:0}
+button{font:inherit;color:inherit}
+.wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gutter)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-80px;z-index:50;background:var(--ink);color:var(--paper);padding:10px 14px;border-radius:var(--r-s);font:600 14px/1 var(--f-display);text-decoration:none}
+.skip:focus{top:12px}
+.ic{width:1em;height:1em;fill:currentColor;flex:none;display:block}
+[hidden]{display:none !important}
+
+/* compartment keys */
+.k-s{fill:var(--s)} .k-i{fill:var(--i)} .k-r{fill:none;stroke:var(--r);stroke-width:1.8}
+.key{width:14px;height:14px;flex:none}
+.lk{display:inline-block;width:16px;height:0;border-top:2.5px solid var(--ink);border-radius:2px;flex:none}
+.lk-s{border-color:var(--s)} .lk-i{border-color:var(--i)} .lk-r{border-color:var(--r)}
+
+/* ---------- navigation ---------- */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--paper);border-bottom:1px solid var(--rule)}
+@supports (background:color-mix(in srgb,red 50%,blue)){
+  .nav{background:color-mix(in srgb,var(--paper) 93%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:var(--nav-h);gap:24px}
+.brand{display:flex;align-items:center;gap:10px;font:600 15px/1 var(--f-display);font-stretch:112%;letter-spacing:-.01em;color:var(--ink);text-decoration:none;white-space:nowrap;border-radius:var(--r-s)}
+.brand-mark{width:40px;height:16px;flex:none}
+.nav-links{display:flex;gap:2px}
+.nav-links a{font:500 14px/1 var(--f-display);color:var(--ink-2);text-decoration:none;padding:9px 12px;border-radius:999px;white-space:nowrap;transition:color .2s,background-color .2s}
+.nav-links a:hover{color:var(--ink);background:var(--sunk)}
+.nav-links a[aria-current="true"]{color:var(--paper);background:var(--ink)}
+.nav-menu{display:none;position:relative}
+.nav-menu summary{list-style:none;display:flex;align-items:center;gap:8px;height:38px;padding:0 14px;border:1px solid var(--rule-2);border-radius:999px;font:500 14px/1 var(--f-display);cursor:pointer}
+.nav-menu summary::-webkit-details-marker{display:none}
+.nav-pop{position:absolute;right:0;top:46px;width:min(300px,calc(100vw - 32px));background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-m);box-shadow:var(--shadow);padding:8px;display:grid}
+.nav-pop a{font:500 15px/1.2 var(--f-display);color:var(--ink);text-decoration:none;padding:11px 12px;border-radius:var(--r-s)}
+.nav-pop a:hover{background:var(--sunk)}
+.progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ink);transform-origin:0 50%;transform:scaleX(0)}
+
+/* ---------- buttons and controls ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font:600 15px/1 var(--f-display);text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform .2s var(--ease),background-color .2s,color .2s,border-color .2s,opacity .2s}
+.btn:hover{background:var(--ink-2);border-color:var(--ink-2)}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule-2)}
+.btn.ghost:hover{background:transparent;border-color:var(--ink)}
+.btn.ghost[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.sm{height:34px;padding:0 13px;font-size:13px;font-weight:500;gap:6px}
+.btn[disabled]{opacity:.4;cursor:default;pointer-events:none}
+.icon-btn{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--rule-2);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;font-size:15px;padding:0;transition:transform .2s var(--ease),border-color .2s}
+.icon-btn:hover{border-color:var(--ink)}
+.icon-btn:active{transform:scale(.96)}
+.icon-btn.sm{width:36px;height:36px;font-size:13px}
+.icon-btn .i-pause,.btn.play .i-pause{display:none}
+.icon-btn[data-on="1"] .i-play,.btn.play[data-on="1"] .i-play{display:none}
+.icon-btn[data-on="1"] .i-pause,.btn.play[data-on="1"] .i-pause{display:block}
+.btn.play[data-on="1"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+.seg{display:inline-flex;padding:3px;border-radius:999px;background:var(--sunk);border:1px solid var(--rule);gap:2px;max-width:100%}
+.seg label{position:relative;cursor:pointer;display:block}
+.seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.seg span{display:block;padding:7px 13px;border-radius:999px;font:500 13px/1.15 var(--f-display);color:var(--ink-2);white-space:nowrap;transition:background-color .2s,color .2s}
+.seg label:hover span{color:var(--ink)}
+.seg input:checked + span{background:var(--ink);color:var(--paper)}
+.seg input:focus-visible + span{outline:2px solid var(--ink);outline-offset:2px}
+
+.rng{-webkit-appearance:none;appearance:none;width:100%;height:28px;margin:0;background:transparent;cursor:pointer;--fill:0%;border-radius:6px}
+.rng::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(to right,var(--ink) var(--fill),var(--rule-2) var(--fill))}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7px;border-radius:50%;background:var(--ink);border:3px solid var(--surface);box-shadow:0 0 0 1px var(--ink)}
+.rng::-moz-range-track{height:4px;border-radius:2px;background:var(--rule-2)}
+.rng::-moz-range-progress{height:4px;border-radius:2px;background:var(--ink)}
+.rng::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--ink);border:3px solid var(--surface);box-shadow:0 0 0 1px var(--ink)}
+.rng:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+.field-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline}
+.field-row label{font:500 13.5px/1.3 var(--f-display);color:var(--ink-2)}
+.field-row label var{font-size:1.12em;color:var(--ink)}
+.field-row output{font:500 13.5px/1.3 var(--f-mono);color:var(--ink);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.field-row .rng,.field-row .tick-row{grid-column:1 / -1}
+.tick-row{position:relative;height:34px;margin-top:-3px}
+.tick-row button{position:absolute;top:0;transform:translateX(-50%);background:none;border:0;padding:9px 5px 2px;font:500 11.5px/1.2 var(--f-display);color:var(--ink-3);cursor:pointer;text-align:center;white-space:nowrap;border-radius:6px}
+.tick-row button::before{content:"";position:absolute;left:50%;top:0;width:1px;height:6px;background:var(--rule-2)}
+.tick-row button:hover{color:var(--ink)}
+.tick-row button[aria-pressed="true"]{color:var(--ink);font-weight:600}
+.tick-row button small{display:block;font-size:10.5px;font-weight:400;margin-top:1px}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(32px,5vw,80px);align-items:center;padding-block:clamp(32px,5.5vh,64px) clamp(44px,7vh,84px)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:6px 0;margin:0 0 22px;font:500 14px/1.3 var(--f-display);color:var(--ink-2)}
+.hero-meta span + span{margin-left:14px;padding-left:14px;border-left:1px solid var(--rule-2)}
+h1{font-family:var(--f-display);font-stretch:112%;font-weight:600;font-size:clamp(32px,3.4vw,50px);line-height:1.05;letter-spacing:-.035em;margin:0;text-wrap:balance}
+.hero-sub{font-size:clamp(18px,1.5vw,21px);line-height:1.5;color:var(--ink-2);margin:22px 0 0;max-width:30em;text-wrap:pretty}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero-vis{display:grid;gap:14px;min-width:0}
+.field-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}
+.field-day{display:flex;align-items:baseline;gap:8px;font:500 13px/1 var(--f-display);color:var(--ink-3)}
+.field-day output{font:600 34px/1 var(--f-display);font-stretch:112%;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums;min-width:2.3ch}
+.field-counts{display:flex;gap:18px;margin:0}
+.field-counts div{display:grid;gap:4px}
+.field-counts dt{display:flex;align-items:center;gap:5px;font:500 12.5px/1 var(--f-display);color:var(--ink-2)}
+.field-counts dd{margin:0;padding-left:19px;font:500 15px/1 var(--f-mono);font-variant-numeric:tabular-nums;color:var(--ink);min-width:6.2ch}
+.field{display:grid;place-items:center}
+#hero-canvas{display:block;width:min(100%,54vh,480px);aspect-ratio:1 / 1}
+.scrub{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+.scrub-track{position:relative;height:50px;border-block:1px solid var(--rule);touch-action:pan-y;cursor:ew-resize;border-radius:2px}
+#hero-mini{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+#hero-mini path{fill:none;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round}
+.scrub-head{position:absolute;top:-5px;bottom:-5px;left:0;width:2px;margin-left:-1px;background:var(--ink);pointer-events:none}
+.scrub-head::after{content:"";position:absolute;left:50%;bottom:-6px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--ink)}
+.scrub-track input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.scrub-track:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:8px}
+.field-cap{margin:6px 0 0;font:400 13.5px/1.45 var(--f-display);color:var(--ink-2)}
+
+/* ---------- report structure ---------- */
+.sec{padding-block:clamp(34px,5vw,60px)}
+.chapter{font-family:var(--f-display);font-stretch:112%;font-weight:600;font-size:clamp(27px,3vw,40px);letter-spacing:-.03em;line-height:1.08;margin:0 0 clamp(26px,3.6vw,44px);padding-top:22px;border-top:1px solid var(--ink);text-wrap:balance}
+.chapter.small{font-size:clamp(22px,2.2vw,28px)}
+.chapter .num,h3 .num,h4 .num{color:var(--ink-3);font-weight:400;margin-right:.36em}
+h3{font-family:var(--f-display);font-stretch:106%;font-weight:600;font-size:clamp(22px,2.1vw,27px);letter-spacing:-.02em;line-height:1.15;margin:0 0 20px;text-wrap:balance}
+h4{font-family:var(--f-display);font-weight:600;font-size:18px;line-height:1.25;margin:0 0 12px;text-wrap:balance}
+h4 var,h3 var{font-weight:500}
+.h-quiet{font:600 15px/1.2 var(--f-display);margin:0 0 14px}
+.sub{padding-top:clamp(40px,5.5vw,72px);scroll-margin-top:calc(var(--nav-h) + 4px)}
+.chapter + .sub{padding-top:0}
+.sub > .two + .fig,.sub > .block,.sub > .two + .two,.sub > .block + .two{margin-top:clamp(40px,5vw,64px)}
+.block > .fig{margin-block:26px 30px}
+.prose{max-width:var(--measure);min-width:0}
+.prose p{margin:0 0 1.05em;text-wrap:pretty}
+.prose > :last-child{margin-bottom:0}
+.prose.lead{font-size:clamp(19px,1.55vw,21px);line-height:1.56}
+.prose.closing{max-width:36em;font-size:clamp(19px,1.6vw,21.5px);line-height:1.58}
+.first::first-letter{float:left;font-size:3.42em;line-height:.8;padding:.07em .09em 0 0;font-variant-caps:normal;letter-spacing:0}
+.sc{font-variant-caps:all-small-caps;letter-spacing:.05em}
+
+.two{display:grid;grid-template-columns:minmax(0,var(--measure)) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:clamp(36px,5.5vw,84px);align-items:start}
+.two > .p1{grid-column:1;grid-row:1}
+.two > .p2{grid-column:1;grid-row:2;margin-top:1.05em}
+.two > .track-b{grid-column:2;grid-row:1 / span 2;align-self:stretch;min-width:0}
+.two > .track-b > *{position:sticky;top:calc(var(--nav-h) + 22px)}
+.two.flip{grid-template-columns:minmax(0,1fr) minmax(0,var(--measure))}
+.two.flip > .p1,.two.flip > .p2{grid-column:2}
+.two.flip > .track-b{grid-column:1}
+.two.eqs > .p2,.two.methods > .p2{margin-top:1.6em}
+.eqsec + .eqsec{margin-top:2em}
+.eqsec > p{margin:0 0 1.05em}
+.eqsec > :last-child{margin-bottom:0}
+
+/* links inside prose */
+a.cite{color:var(--ink-2);text-decoration:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+a.cite:hover{color:var(--ink);text-decoration:underline}
+a.eqref{text-decoration:none;white-space:nowrap}
+a.eqref:hover{text-decoration:underline}
+a.figref{font-weight:600;white-space:nowrap;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;text-decoration-color:var(--rule-2);border-radius:4px;transition:text-decoration-color .2s,background-color .2s}
+a.figref:hover{text-decoration-color:var(--ink);background:var(--sunk)}
+a.figref.act{white-space:normal}
+a.coderef{text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:3px;text-decoration-color:var(--ink-3);border-radius:4px;transition:background-color .2s}
+a.coderef:hover{background:var(--sunk)}
+
+/* margin column */
+.side{font-family:var(--f-display);padding-top:4px;max-width:26em}
+.side-h{font:600 15px/1.2 var(--f-display);font-stretch:100%;letter-spacing:0;margin:0 0 14px}
+.terms,.guide-list{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15px;line-height:1.45;color:var(--ink-2)}
+.guide-list{gap:12px;font-size:14.5px;line-height:1.5}
+.guide-key{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--rule);font:500 13px/1 var(--f-display);color:var(--ink-2)}
+.guide-key li{display:flex;align-items:center;gap:7px}
+
+/* assumptions */
+.assume{list-style:none;margin:30px 0 32px;padding:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px}
+.assume li{grid-column:span 3;border-top:1px solid var(--rule-2);padding-top:14px;display:grid;gap:8px;align-content:start}
+.assume li:nth-child(n+5){grid-column:span 4}
+.assume .n{font:600 13px/1 var(--f-mono);color:var(--ink-3)}
+.assume p{margin:0;font-size:19px;line-height:1.36;text-wrap:balance}
+.assume small{font:400 12.5px/1.45 var(--f-display);color:var(--ink-3)}
+
+/* glossaries */
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin:0 0 1.2em;padding-block:8px;border-block:1px solid var(--rule);font-family:var(--f-display);font-size:15px;line-height:1.35}
+.gloss div{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:10px;align-items:baseline;padding:6px 0}
+.gloss .wide{grid-column:1 / -1;grid-template-columns:6.2em minmax(0,1fr)}
+.gloss dt{font-weight:500;color:var(--ink);white-space:nowrap}
+.gloss dt var{font-size:1.14em}
+.gloss dd{margin:0;color:var(--ink-2)}
+.gloss.vals{grid-template-columns:minmax(0,1fr)}
+.gloss.vals div{grid-template-columns:6.2em minmax(0,1fr)}
+.gloss.vals b{font:500 15px/1.35 var(--f-mono);color:var(--ink);margin-right:10px}
+
+/* equations */
+.eq{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;margin:1.05em 0 1.15em;padding:4px 6px;border-radius:var(--r-s);scroll-margin-top:calc(var(--nav-h) + 90px)}
+.eq-b{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.12em .4em;font-size:1.13em;line-height:1.2;font-style:italic;min-width:0}
+.eq-b .op,.eq-b .par,.eq-b .unit{font-style:normal}
+.eq-b .op.neg{margin-right:-.22em}
+.eq-b .par.l{margin-right:-.5em}
+.eq-b .par.r{margin-left:-.5em}
+.term > span + .op{margin-inline:-.12em}
+.eq-n{font-size:15px;line-height:1;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.fr{display:inline-flex;flex-direction:column;align-items:center;text-align:center;line-height:1.14;vertical-align:middle}
+.fr > span:first-child{padding:0 .3em .13em;border-bottom:1.2px solid currentColor}
+.fr > span:last-child{padding:.15em .3em 0}
+.unit{display:inline-flex;align-items:center;gap:.06em;margin-left:.45em;color:var(--ink-2)}
+.unit .fr{font-size:.84em}
+.w{white-space:nowrap}
+.term{display:inline-flex;align-items:center;gap:.3em;border-radius:6px;padding:.14em .32em;transition:background-color .2s,box-shadow .2s;cursor:help}
+.term:hover,.term[data-on="1"]{background:var(--sunk);box-shadow:inset 0 0 0 1px var(--rule-2)}
+.eq:target,.refs li:target{animation:mark 1.8s var(--ease)}
+@keyframes mark{0%,40%{background:var(--sunk)}100%{background:transparent}}
+
+/* ---------- figures ---------- */
+.fig,.tanks,.code{margin:0;background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-m);box-shadow:var(--shadow);min-width:0}
+.fig,.tanks{padding:clamp(14px,1.8vw,22px)}
+figcaption,.cell-cap{margin:14px 0 0;font:400 13.5px/1.45 var(--f-display);color:var(--ink-2);text-wrap:pretty}
+figcaption b,.cell-cap b{font-weight:600;color:var(--ink)}
+figcaption.has-tools{display:flex;justify-content:space-between;align-items:flex-end;gap:10px 20px}
+figcaption.has-tools > span{min-width:0}
+figcaption.has-tools .btn{flex:none}
+.fig.flash,.t1.flash,.code.flash{animation:flash 1.2s var(--ease)}
+@keyframes flash{0%{outline:3px solid transparent;outline-offset:6px}25%{outline:3px solid var(--ink);outline-offset:2px}100%{outline:3px solid transparent;outline-offset:2px}}
+.fig-top{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap;margin-bottom:10px}
+.fig-tools{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.plot-note{margin:10px 0 0;font:400 12.5px/1.45 var(--f-display);color:var(--ink-3)}
+
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;min-height:34px;font:500 13px/1.2 var(--f-display);color:var(--ink-2)}
+.legend.col{flex-direction:column;align-items:flex-start;gap:9px;min-height:0}
+.legend .it{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.legend .it b{font:500 13px/1 var(--f-mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.legend .it b:empty{display:none}
+.legend .it var{font-size:1.1em}
+.legend.ramp{min-height:0;margin-bottom:8px;gap:6px 14px}
+.legend .sw{display:inline-flex;gap:3px;align-items:center}
+.legend .sw i{width:15px;height:0;border-top:2.5px solid;border-radius:2px}
+
+.plot-host{position:relative;height:clamp(250px,40vh,350px);min-width:0;touch-action:pan-y;border-radius:6px}
+.plot-host.tall{height:clamp(270px,46vh,420px)}
+.plot-host.small{height:clamp(200px,28vh,240px)}
+.plot{display:block;width:100%;height:100%;overflow:visible;cursor:crosshair;-webkit-user-select:none;user-select:none}
+.plot text{font:500 11.5px/1 var(--f-display);fill:var(--ink-3);font-variant-numeric:tabular-nums}
+.plot .grid line{stroke:var(--rule);stroke-width:1;shape-rendering:crispEdges}
+.plot .grid .base{stroke:var(--rule-2)}
+.plot .ln{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.plot .halo{fill:none;stroke:var(--surface);stroke-linejoin:round;stroke-linecap:round}
+.plot .area{stroke:none;opacity:var(--wash)}
+.plot .cross .v{stroke:var(--ink);stroke-width:1;shape-rendering:crispEdges}
+.plot .cross circle,.plot .mk circle{stroke:var(--surface);stroke-width:2}
+.plot .cross .tag rect{fill:var(--ink)}
+.plot .cross .tag text{fill:var(--paper);font-weight:600}
+.plot .mk text,.plot .lbl{fill:var(--ink-2);paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+.plot .mk .guide{stroke:var(--ink-3);stroke-width:1;stroke-dasharray:2 3}
+.plot .sym{font:italic 500 13px/1 var(--f-text)}
+
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 24px;margin:20px 0 0;padding-top:16px;border-top:1px solid var(--rule)}
+.stats div{min-width:0}
+.stats dt{font:500 13px/1.3 var(--f-display);color:var(--ink-2)}
+.stats dd{margin:6px 0 0;display:grid;gap:5px}
+.stats output{font:600 clamp(26px,2.5vw,35px)/1 var(--f-display);letter-spacing:-.03em;color:var(--ink)}
+.stats small{font:400 12.5px/1.3 var(--f-display);color:var(--ink-3)}
+.stats.compact{gap:12px 16px;margin-top:14px;padding-top:14px}
+.stats.compact dt{font-size:12.5px}
+.stats.compact dd{margin-top:4px}
+.stats.compact output{font-size:19px;letter-spacing:-.02em;white-space:nowrap}
+.stats.inline{display:flex;flex-wrap:wrap;gap:8px 26px;margin:0;padding:0;border:0}
+
+.fig-table{overflow-x:auto;margin-top:6px}
+.dt{border-collapse:collapse;width:100%;font:400 13.5px/1.3 var(--f-display);font-variant-numeric:tabular-nums}
+.dt caption{text-align:left;caption-side:top;padding:4px 0 10px;color:var(--ink-2);font-weight:500}
+.dt th{text-align:right;vertical-align:bottom;font-weight:600;font-size:13px;line-height:1.25;padding:8px 8px;border-bottom:1px solid var(--rule-2)}
+.dt th:first-child,.dt td:first-child{text-align:left;padding-left:0}
+.dt th:last-child,.dt td:last-child{padding-right:6px}
+.dt td{text-align:right;padding:7px 8px;font-family:var(--f-mono);font-size:13px;white-space:nowrap}
+.dt tr[data-on="1"] td{background:var(--sunk)}
+
+/* Fig. 1 */
+.fig-grid{display:grid;grid-template-columns:minmax(0,1fr) 284px;gap:26px;align-items:start}
+.fig-chart{min-width:0}
+.fig-rail{display:grid;gap:15px;padding-left:26px;border-left:1px solid var(--rule);align-content:start}
+.rail-h{font:600 14px/1 var(--f-display);margin:9px 0 2px}
+.derived{margin:2px 0 0;padding-top:14px;border-top:1px solid var(--rule);display:grid;gap:7px}
+.derived div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:400 13px/1.3 var(--f-display);color:var(--ink-2)}
+.derived dd{margin:0;font:500 13px/1.3 var(--f-mono);color:var(--ink);white-space:nowrap}
+.fig-rail .btn{justify-self:start}
+
+/* effect of N */
+.n-grid{display:grid;grid-template-columns:196px repeat(3,minmax(0,1fr));gap:0}
+.n-key{display:flex;flex-direction:column;gap:16px;padding:12px 20px 0 0}
+.n-day{margin:0;display:flex;align-items:baseline;gap:8px;font:500 13px/1 var(--f-display);color:var(--ink-3)}
+.n-day output{font:600 30px/1 var(--f-display);font-stretch:112%;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+.n-key .plot-note{margin:0}
+.n-cell,.g-cell{min-width:0;padding:12px;border-radius:10px;transition:background-color .3s}
+.n-cell[data-on="1"],.g-cell[data-on="1"]{background:var(--sunk)}
+.cell-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 8px;font:500 14px/1.2 var(--f-display)}
+.cell-h b{font-weight:600}
+.cell-h i{font:500 12.5px/1.2 var(--f-display);color:var(--ink-3);margin-right:auto;white-space:nowrap}
+.cell-h span{font:500 12px/1.2 var(--f-mono);color:var(--ink-2);white-space:nowrap}
+.n-cell .cell-h span{font:500 12.5px/1.2 var(--f-display)}
+.cell-r{margin:8px 0 0;display:flex;flex-wrap:wrap;gap:4px 12px;font:500 12px/1.3 var(--f-mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.cell-r span{display:inline-flex;align-items:center;gap:5px}
+.cell-r .lk{width:10px}
+.cell-cap{margin-top:10px;font-size:13px}
+.t1{width:100%;table-layout:fixed;border-collapse:collapse;margin-top:20px;font:400 14px/1.3 var(--f-display);font-variant-numeric:tabular-nums;border-radius:var(--r-s)}
+.t1 caption{caption-side:top;text-align:left;padding:16px 0 10px;border-top:1px solid var(--rule);font:500 13.5px/1.3 var(--f-display);color:var(--ink-2)}
+.t1-no{font-weight:600;color:var(--ink);font-variant-caps:all-small-caps;letter-spacing:.07em;font-size:15.5px;margin-right:8px}
+.t1 th:first-child{width:196px}
+.t1 thead th{text-align:right;font-weight:600;padding:8px 12px;border-bottom:1px solid var(--rule-2)}
+.t1 thead th:first-child{text-align:left;padding-left:0;font-weight:500;color:var(--ink-3)}
+.t1 tbody th{text-align:left;font-weight:400;color:var(--ink-2);padding:9px 12px 9px 0}
+.t1 td{text-align:right;padding:9px 12px;font:500 15px/1.2 var(--f-mono)}
+.t1 [data-on="1"]{background:var(--sunk)}
+
+/* effect of gamma */
+.g-top{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-bottom:14px}
+.g-ctl{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.g-lab{font:500 13.5px/1 var(--f-display);color:var(--ink-2)}
+.g-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+
+/* tanks */
+.tanks > svg{display:block;width:100%;height:auto;overflow:visible}
+.tank,.pipe{transition:opacity .25s}
+.tank-box{fill:none;stroke:var(--rule-2);stroke-width:1.5;transition:stroke .25s}
+.tank-fill{opacity:var(--tank)}
+.c-s{fill:var(--s)} .c-i{fill:var(--i)} .c-r{fill:var(--r)}
+.tank-sym{font:italic 500 22px var(--f-text);fill:var(--ink);text-anchor:middle}
+.tank-name{font:500 13.5px var(--f-display);fill:var(--ink-2);text-anchor:middle}
+.tank-val{font:500 14px var(--f-mono);fill:var(--ink);text-anchor:middle}
+.pipe-l{stroke:var(--ink)}
+.pipe-m{stroke:var(--surface);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:.1 7;opacity:0}
+.pipe-h{fill:var(--ink)}
+.pipe-f{font:500 15.5px var(--f-text);fill:var(--ink);text-anchor:middle}
+.pipe-f .it{font-style:italic}
+.tanks[data-hl="inf"] .pipe[data-flow="rec"],.tanks[data-hl="inf"] .tank[data-c="R"],
+.tanks[data-hl="rec"] .pipe[data-flow="inf"],.tanks[data-hl="rec"] .tank[data-c="S"]{opacity:.28}
+.tanks[data-focus="S"] .tank[data-c="S"] .tank-box,.tanks[data-focus="I"] .tank[data-c="I"] .tank-box,.tanks[data-focus="R"] .tank[data-c="R"] .tank-box{stroke:var(--ink)}
+.flows{display:grid;gap:4px;margin-top:8px}
+.flow{display:grid;grid-template-columns:3.9em minmax(0,1fr) auto auto;gap:8px;align-items:baseline;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:var(--r-s);padding:7px 10px;font:400 13px/1.3 var(--f-display);color:var(--ink-2);cursor:pointer;transition:background-color .2s,border-color .2s}
+.flow:hover,.flow[data-on="1"]{background:var(--sunk);border-color:var(--rule)}
+.flow-f{font:500 16px/1 var(--f-text);color:var(--ink)}
+.flow output{font:500 14px/1 var(--f-mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.flow-u{font-size:12px;color:var(--ink-3)}
+.tank-ctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:10px;padding-top:12px;border-top:1px solid var(--rule)}
+.tank-day{font:500 13.5px/1 var(--f-mono);min-width:7ch;text-align:right;font-variant-numeric:tabular-nums}
+
+/* reproduction number */
+.r0{margin-top:clamp(28px,4vw,44px)}
+.r0-grid{display:grid;grid-template-columns:270px minmax(0,1fr) minmax(0,.9fr);gap:22px 34px;align-items:start}
+.r0-ctl{display:grid;gap:16px;align-content:start}
+.r0-ctl .btn{justify-self:start}
+.r0-out{min-width:0}
+.r0-eq{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.r0-lhs{font-size:22px}
+.r0-eq output{font:600 clamp(40px,4.4vw,58px)/1 var(--f-display);font-stretch:112%;letter-spacing:-.035em}
+.r0-verdict{flex-basis:100%;font:500 14.5px/1.35 var(--f-display);color:var(--ink-2)}
+.r0-line{margin-top:14px;height:96px;position:relative}
+.r0-line svg{display:block;width:100%;height:100%;overflow:visible}
+.r0-line text{font:500 11.5px/1 var(--f-display);fill:var(--ink-3)}
+.r0-line .ax{stroke:var(--rule-2);stroke-width:1.5;stroke-linecap:round}
+.r0-line .ax.on{stroke:var(--ink)}
+.r0-line .tk{stroke:var(--rule-2);stroke-width:1}
+.r0-line .th{stroke:var(--ink);stroke-width:1.5}
+.r0-line .ref line{stroke:var(--ink-3);stroke-width:1}
+.r0-line .ref text{fill:var(--ink-2)}
+.r0-line .zone{fill:var(--ink-2);font-weight:600}
+.r0-line .hd{fill:var(--ink);stroke:var(--surface);stroke-width:3}
+.r0-plot{min-width:0}
+.r0-plot .plot-host{height:176px}
+
+/* code */
+.code{overflow:hidden}
+.code-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--rule)}
+.code-view{position:relative;max-height:min(46vh,480px);overflow:auto;outline-offset:-3px}
+.code-pre{margin:0;padding:12px 0;font:400 12.5px/1.65 var(--f-mono);tab-size:4;color:var(--ink);width:max-content;min-width:100%}
+.code-pre code{font:inherit;display:block}
+.code-pre .l{display:block;padding-right:18px;min-height:1.65em}
+.code-pre .l::before{content:attr(data-n);display:inline-block;width:3.3em;padding-right:1.2em;text-align:right;color:var(--ink-3);-webkit-user-select:none;user-select:none}
+.code-pre .l[data-on="1"]{background:var(--sunk)}
+.tk-c{color:var(--ink-3);font-style:italic}
+.tk-k,.tk-f{font-weight:600}
+.tk-s{color:var(--ink-2)}
+.code-out{border-top:1px solid var(--rule);padding:12px 16px 14px;background:var(--sunk)}
+.code-out-h{font:600 12.5px/1 var(--f-display);color:var(--ink-2)}
+.code-out pre{margin:8px 0 0;font:400 12.5px/1.6 var(--f-mono);color:var(--ink);white-space:pre-wrap}
+.code figcaption{margin:0;padding:12px 16px 14px;border-top:1px solid var(--rule)}
+
+/* model variations */
+.variants{display:grid;gap:14px;justify-items:start}
+.v-svg{display:block;width:100%;height:auto;overflow:visible}
+.v-all,.v-node,.v-back,.v-back-h{transition:transform .65s var(--ease),opacity .4s}
+.v-node rect{fill:var(--surface);stroke:var(--ink);stroke-width:1.5}
+.v-node text{font:italic 500 23px var(--f-text);fill:var(--ink);text-anchor:middle}
+.v-node line,.v-back{fill:none;stroke:var(--ink);stroke-width:1.5}
+.v-node polygon,.v-back-h{fill:var(--ink)}
+.v-all{transform:translate(100px,56px)}
+.n-s{transform:translateX(0)}
+.n-e{transform:translateX(40px);opacity:0}
+.n-i{transform:translateX(100px)}
+.n-r{transform:translateX(200px)}
+.v-back,.v-back-h{opacity:0}
+[data-model="seir"] .v-all{transform:translate(50px,56px)}
+[data-model="seir"] .n-e{transform:translateX(100px);opacity:1}
+[data-model="seir"] .n-i{transform:translateX(200px)}
+[data-model="seir"] .n-r{transform:translateX(300px)}
+[data-model="sirs"] .v-back,[data-model="sirs"] .v-back-h{opacity:1}
+[data-model="si"] .v-all{transform:translate(150px,56px)}
+[data-model="si"] .n-r{transform:translateX(240px);opacity:0}
+.v-desc{margin:0;font:400 14.5px/1.5 var(--f-display);color:var(--ink);min-height:4.5em}
+.v-desc b{font-weight:600}
+.variants figcaption{margin-top:0;padding-top:12px;border-top:1px solid var(--rule);justify-self:stretch}
+.plot .mk .callout{fill:var(--ink)}
+
+/* references and footer */
+.refs{list-style:none;margin:0;padding:0;columns:2;column-gap:clamp(32px,5vw,72px);font:400 15px/1.5 var(--f-display);color:var(--ink-2)}
+.refs li{display:grid;grid-template-columns:2.7em minmax(0,1fr);break-inside:avoid;padding:6px 6px 12px 0;border-radius:var(--r-s);scroll-margin-top:calc(var(--nav-h) + 24px)}
+.refs p{margin:0;overflow-wrap:anywhere}
+.rn{font:500 13.5px/1.7 var(--f-mono);color:var(--ink-3)}
+.refs a{color:var(--ink);text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--rule-2)}
+.refs a:hover{text-decoration-color:var(--ink)}
+.foot{display:grid;grid-template-columns:minmax(0,var(--measure)) minmax(0,1fr);gap:28px clamp(36px,5.5vw,84px);align-items:start;padding-block:0 72px}
+.foot > *{padding-top:28px;border-top:1px solid var(--ink)}
+.bio p{margin:0;font-size:17px;line-height:1.55}
+.colophon{font:400 14px/1.55 var(--f-display);color:var(--ink-2);display:grid;gap:16px;justify-items:start}
+.colophon p{margin:0;max-width:34em}
+.pop{position:absolute;z-index:40;max-width:min(360px,calc(100vw - 32px));background:var(--ink);color:var(--paper);font:400 13px/1.45 var(--f-display);padding:10px 12px;border-radius:var(--r-s);pointer-events:none;overflow-wrap:anywhere}
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion: no-preference){
+  .hero-text > *{animation:rise .7s var(--ease) both}
+  .hero-text > :nth-child(2){animation-delay:.05s}
+  .hero-text > :nth-child(3){animation-delay:.1s}
+  .hero-text > :nth-child(4){animation-delay:.15s}
+  .hero-vis{animation:rise .9s var(--ease) .1s both}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}}
+  .pipe-m{animation:march .7s linear infinite}
+  @keyframes march{to{stroke-dashoffset:-7.1}}
+  @supports (animation-timeline: scroll()){
+    .progress{animation:prog linear both;animation-timeline:scroll(root block)}
+    @keyframes prog{to{transform:scaleX(1)}}
+  }
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:1300px){
+  :root{--measure:29em}
+}
+@media (max-width:1100px){
+  .r0-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+  .r0-plot{grid-column:1 / -1}
+}
+@media (max-width:1120px){
+  :root{--measure:31em}
+  .two,.two.flip{grid-template-columns:minmax(0,1fr)}
+  .two > .p1,.two > .p2,.two > .track-b,.two.flip > .p1,.two.flip > .p2,.two.flip > .track-b{grid-column:1;grid-row:auto}
+  .two > .track-b{margin-block:26px 4px}
+  .two > .track-b > *{position:static}
+  .two > .p2,.two.eqs > .p2,.two.methods > .p2{margin-top:1.4em}
+  .two > .side{margin-top:28px;padding-top:22px;border-top:1px solid var(--rule);max-width:var(--measure)}
+  .foot{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:960px){
+  .nav-links{display:none}
+  .nav-menu{display:block}
+}
+@media (max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:36px}
+  #hero-canvas{width:min(100%,60vh,440px)}
+  .fig-grid{grid-template-columns:minmax(0,1fr)}
+  .fig-rail{padding-left:0;border-left:0;padding-top:18px;border-top:1px solid var(--rule);grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px}
+  .fig-rail .rail-h,.fig-rail .derived,.fig-rail .btn{grid-column:1 / -1}
+  .assume{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .assume li,.assume li:nth-child(n+5){grid-column:auto}
+  .assume li:last-child{grid-column:1 / -1}
+}
+@media (max-width:780px){
+  .n-grid,.g-grid{grid-template-columns:minmax(0,1fr)}
+  .n-key{padding:0 0 10px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px 22px}
+  .n-key .legend.col{flex-direction:row;flex-wrap:wrap}
+  .n-key .plot-note{flex-basis:100%}
+  .n-cell,.g-cell{padding:12px 8px}
+  .t1 th:first-child{width:38%}
+  .refs{columns:1}
+  .r0-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+  body{font-size:17.5px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fig-rail{grid-template-columns:minmax(0,1fr)}
+  .gloss{grid-template-columns:minmax(0,1fr)}
+  .assume{grid-template-columns:minmax(0,1fr)}
+  .assume li:last-child{grid-column:auto}
+  .hero-meta span:first-child{flex-basis:100%}
+  .hero-meta span:nth-child(2){margin-left:0;padding-left:0;border-left:0}
+  .field-counts{gap:12px}
+  .field-counts dd{font-size:13.5px;min-width:0}
+  .eq{gap:8px;padding-inline:0}
+  .eq-b{font-size:1.04em}
+  .t1{font-size:13px}
+  .t1 td{font-size:13px;padding-inline:6px}
+  .t1 thead th{padding-inline:6px}
+  .seg span{padding-inline:11px}
+  .flow{grid-template-columns:3.6em minmax(0,1fr) auto}
+  .flow-u{display:none}
+}
+</style>
+
+<a class="skip" href="#abstract">Skip to the report</a>
+
+
+<style>
+.site-strip{background:var(--sunk);border-bottom:1px solid var(--rule);font:500 13px/1 var(--f-display)}
+.site-strip a{display:inline-flex;align-items:center;gap:8px;min-height:40px;color:var(--ink-2);text-decoration:none}
+.site-strip a:hover{color:var(--ink)}
+.site-strip svg{width:15px;height:15px;fill:currentColor;flex:none}
+</style>
+<div class="site-strip"><div class="wrap"><a href="/work/sir-model/"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg><span>Rhydham Patel, about this project</span></a></div></div>
+<header class="nav" id="top">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="SIR Model, back to top">
+      <svg class="brand-mark" viewBox="0 0 40 16" aria-hidden="true"><circle class="k-s" cx="5" cy="8" r="3"/><circle class="k-i" cx="19" cy="8" r="5.5"/><circle class="k-r" cx="34" cy="8" r="4"/></svg>
+      <span>SIR Model</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections of the report">
+      <a href="#introduction">Introduction</a>
+      <a href="#assumptions">Assumptions</a>
+      <a href="#equations">Equations</a>
+      <a href="#simulation">Simulation</a>
+      <a href="#limitations">Limitations</a>
+      <a href="#conclusions">Conclusions</a>
+      <a href="#references">References</a>
+    </nav>
+    <details class="nav-menu">
+      <summary><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M228,128a12,12,0,0,1-12,12H40a12,12,0,0,1,0-24H216A12,12,0,0,1,228,128ZM40,76H216a12,12,0,0,0,0-24H40a12,12,0,0,0,0,24ZM216,180H40a12,12,0,0,0,0,24H216a12,12,0,0,0,0-24Z"/></svg><span>Contents</span></summary>
+      <div class="nav-pop">
+        <a href="#abstract">Abstract</a>
+        <a href="#introduction">I. Introduction</a>
+        <a href="#assumptions">A. Model Assumptions</a>
+        <a href="#equations">B. Model Equations</a>
+        <a href="#simulation">C. Model Simulation</a>
+        <a href="#limitations">Limitations and Model Variations</a>
+        <a href="#conclusions">III. Conclusions</a>
+        <a href="#references">References</a>
+      </div>
+    </details>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+
+<main>
+
+<!-- ============================== HERO ============================== -->
+<section class="hero wrap" aria-labelledby="title">
+  <div class="hero-text">
+    <p class="hero-meta"><span>Rhydham C. Patel</span><span>MME9656 Dynamical Systems</span><span>December 2024</span></p>
+    <h1 id="title">SIR Model for Predicting Disease Spread</h1>
+    <p class="hero-sub">A study of the Susceptible-Infected-Recovered model and how its parameters shape an outbreak, with every figure made live.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#fig1" data-fig="fig1" data-set='{"play":true}'>Run the simulation</a>
+      <a class="btn ghost" href="#code">View the code</a>
+    </div>
+  </div>
+
+  <div class="hero-vis" id="hero">
+    <div class="field-head">
+      <div class="field-day"><span>Day</span><output id="hero-day" for="hero-t">0</output></div>
+      <dl class="field-counts">
+        <div><dt><svg class="key" viewBox="0 0 14 14" aria-hidden="true"><circle class="k-s" cx="7" cy="7" r="2.6"/></svg>Susceptible</dt><dd id="hero-s">99,950</dd></div>
+        <div><dt><svg class="key" viewBox="0 0 14 14" aria-hidden="true"><circle class="k-i" cx="7" cy="7" r="5"/></svg>Infected</dt><dd id="hero-i">50</dd></div>
+        <div><dt><svg class="key" viewBox="0 0 14 14" aria-hidden="true"><circle class="k-r" cx="7" cy="7" r="3.6"/></svg>Recovered</dt><dd id="hero-r">0</dd></div>
+      </dl>
+    </div>
+    <div class="field"><canvas id="hero-canvas" role="img" aria-label="A disc of 2,000 dots standing for a town of 100,000 people. As the days pass, dots change from susceptible to infected to recovered, following the SIR model."></canvas></div>
+    <div class="scrub">
+      <button class="icon-btn" id="hero-play" type="button" aria-label="Play the outbreak"><span class="i-play"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg></span><span class="i-pause"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z"/></svg></span></button>
+      <div class="scrub-track">
+        <svg id="hero-mini" aria-hidden="true"></svg>
+        <div class="scrub-head" aria-hidden="true"></div>
+        <input type="range" id="hero-t" min="0" max="200" step="1" value="0" aria-label="Day of the outbreak">
+      </div>
+    </div>
+    <p class="field-cap">A town of 100,000 people. Each dot is 50 of them, and one dot starts infected.</p>
+  </div>
+</section>
+
+<!-- ============================== ABSTRACT ============================== -->
+<section class="sec wrap" id="abstract" data-spy="abstract">
+  <div class="two">
+    <div class="prose lead">
+      <h2 class="h-quiet">Abstract</h2>
+      <p>This report presents a study of the Susceptible-Infected-Recovered (SIR) model for predicting the spread and behaviour of infectious diseases. The model breaks down the population into three main categories and provides equations for how individuals move into and out of each of the three categories. The SIR model is a simple model proposed in 1927 which has since become popular for modelling infectious diseases. The SIR model is based on the initial number of people in each category (<var>S</var>, <var>I</var>, and <var>R</var>), transmission rate of a disease, and the recovery rate of a disease. It allows public health officials and governments to determine important information that can be used to advise the public to maximize their own safety during an outbreak. Although the SIR model is popular, in real life application the model used is typically a variation of the model. These variations are modified versions of the original model which incorporate considerations for more factors which may impact the behaviour of infectious diseases. These considerations could be but are not limited to the incubation period and reinfection. This study examines the basic SIR model and the influence of its parameters on the behaviour of an outbreak.</p>
+    </div>
+    <aside class="side">
+      <h3 class="side-h">Index terms</h3>
+      <ul class="terms">
+        <li>Infectious disease model</li>
+        <li>Mathematical modelling</li>
+        <li>Susceptible/Infected/Recovered (SIR)</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<!-- ============================== I. INTRODUCTION ============================== -->
+<section class="sec wrap" id="introduction" data-spy="introduction">
+  <h2 class="chapter"><span class="num">I.</span> Introduction</h2>
+  <div class="two">
+    <div class="prose">
+      <p class="first"><span class="sc">Infectious</span> disease modelling is a very useful tool in the modern world of technology. Using infectious disease modelling, public health officials can predict infection rates, duration of pandemics, and the total number of cases which will occur. Using this information provided by the model, they can advise the community and local governments on appropriate interventions.</p>
+      <p>The Susceptible-Infected-Recovered (SIR) model is one of the most utilized mathematical models for the spread of infectious disease. The SIR model allows for the calculation of the number of susceptible, infected, and recovered individuals in a population at a given time. Using infection rate, recovery rates, and the initial number of people infected the model can predict whether the infection will create a pandemic and the outlook of the resulting pandemic (if it occurs). The SIR model was originally proposed by W. O. Kermack and A. G. McKendrick in 1927 <a class="cite" href="#ref-1">[1]</a>. The reason this model has become so widely adopted is because of the simplicity. Since its proposal in 1927, there have been more advanced models based on the SIR model which take into account a greater number of factors that affect infectious disease spread. In this project report, the SIR mathematical model will be analyzed to determine the effects of the various parameters on pandemic outlook.</p>
+    </div>
+    <aside class="side guide">
+      <h3 class="side-h">Reading the live figures</h3>
+      <ul class="guide-list">
+        <li>Move across any chart, by pointer, touch or arrow keys, to read the values for that day.</li>
+        <li>The sliders and switches beside a figure change its parameters, and the curves are solved again as you move them.</li>
+        <li>Figure references in the text, such as <a class="figref" href="#fig1" data-fig="fig1">Fig. 1</a>, take you to that figure and set it to the state being described.</li>
+      </ul>
+      <ul class="guide-key" aria-label="Colour key used in every figure">
+        <li><span class="lk lk-s"></span>Susceptible</li>
+        <li><span class="lk lk-i"></span>Infected</li>
+        <li><span class="lk lk-r"></span>Recovered</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<!-- ============================== II. DISCUSSION ============================== -->
+<section class="sec wrap" id="discussion">
+  <h2 class="chapter"><span class="num">II.</span> Discussion</h2>
+
+  <!-- A. Model Assumptions -->
+  <div class="sub" id="assumptions" data-spy="assumptions">
+    <h3><span class="num">A.</span> Model Assumptions</h3>
+    <div class="prose">
+      <p>First, assumptions for the mathematical model will be set. It is important to set assumptions to help simplify real world problems. Assumptions will set the scope of the problem that the model aims to solve. They will provide insight into how the results can be interpreted and under what conditions the model is valid. The assumptions are as stated below <a class="cite" href="#ref-1">[1]</a>-<a class="cite" href="#ref-3">[3]</a>:</p>
+    </div>
+    <ol class="assume">
+      <li><span class="n">1</span><p>Closed and constant population.</p></li>
+      <li><span class="n">2</span><p>Well mixed population, ignoring variances between regions.</p><small>This is why infections in the dot field at the top of the page appear at random.</small></li>
+      <li><span class="n">3</span><p>Fixed infectious period.</p></li>
+      <li><span class="n">4</span><p>Reinfection does not occur.</p></li>
+      <li><span class="n">5</span><p>Social demographics (age, class, etc.) are ignored.</p></li>
+      <li><span class="n">6</span><p>Disease incubation periods are ignored.</p></li>
+      <li><span class="n">7</span><p>Mutation of diseases is ignored.</p></li>
+    </ol>
+    <div class="prose">
+      <p>These assumptions help simplify the analysis to a three-equation non-linear system. Assuming consistency of population characteristics simplifies the model by assuming constant infection and recovery rates between all members of a population. If data is available for separate population demographics, the model can be used on each demographic separately to model disease spread based on age, class, etc. Ignoring disease characteristics such as mutations and changing infectious periods between strains is also useful for simplification and introduces constants into the equations rather than variables.</p>
+    </div>
+  </div>
+
+  <!-- B. Model Equations -->
+  <div class="sub" id="equations" data-spy="equations">
+    <h3><span class="num">B.</span> Model Equations</h3>
+    <div class="two eqs">
+      <div class="prose p1">
+        <p>The equations used to model the SIR are three different equations which model the rate of change in each of the three variables in the SIR model. The first equation models the change in susceptible individuals over time. These are people who are exposed to the risk of contracting the disease but have not become infected with it yet. The second equation models the change in infected individuals over time. Infected people are those who have been moved from the susceptible to the infected category by coming in contact with the disease and are now experiencing symptoms. The third equation models the change in recovered infected individuals over time. This is the category of individuals who have been infected with the disease but then recovered from the infection. In some models this is defined as &ldquo;removed&rdquo; where it encompasses recoveries and deaths of those infected. In this model, everyone (recovered and deceased) will be counted in the recovered category, as the model does not differentiate between the two.</p>
+      </div>
+
+      <div class="track-b">
+        <figure class="tanks" id="tanks">
+          <svg viewBox="0 0 420 248" role="img" aria-label="Stock and flow diagram of the SIR model. People flow from the susceptible tank to the infected tank at the rate beta S I over N, and from the infected tank to the recovered tank at the rate gamma I.">
+            <defs>
+              <clipPath id="tk-clip"><rect x="0" y="0" width="100" height="140" rx="10"/></clipPath>
+            </defs>
+            <g class="tank" data-c="S" transform="translate(10,52)">
+              <g clip-path="url(#tk-clip)"><rect class="tank-fill c-s" x="0" y="0" width="100" height="140"/><rect class="tank-top c-s" x="0" y="0" width="100" height="2.5"/></g>
+              <rect class="tank-box" x="0" y="0" width="100" height="140" rx="10"/>
+              <text class="tank-sym" x="50" y="-14">S</text>
+              <text class="tank-name" x="50" y="163">Susceptible</text>
+              <text class="tank-val" x="50" y="183" id="tk-s">99.95%</text>
+            </g>
+            <g class="tank" data-c="I" transform="translate(160,52)">
+              <g clip-path="url(#tk-clip)"><rect class="tank-fill c-i" x="0" y="0" width="100" height="140"/><rect class="tank-top c-i" x="0" y="0" width="100" height="2.5"/></g>
+              <rect class="tank-box" x="0" y="0" width="100" height="140" rx="10"/>
+              <text class="tank-sym" x="50" y="-14">I</text>
+              <text class="tank-name" x="50" y="163">Infected</text>
+              <text class="tank-val" x="50" y="183" id="tk-i">0.05%</text>
+            </g>
+            <g class="tank" data-c="R" transform="translate(310,52)">
+              <g clip-path="url(#tk-clip)"><rect class="tank-fill c-r" x="0" y="0" width="100" height="140"/><rect class="tank-top c-r" x="0" y="0" width="100" height="2.5"/></g>
+              <rect class="tank-box" x="0" y="0" width="100" height="140" rx="10"/>
+              <text class="tank-sym" x="50" y="-14">R</text>
+              <text class="tank-name" x="50" y="163">Recovered</text>
+              <text class="tank-val" x="50" y="183" id="tk-r">0.00%</text>
+            </g>
+            <g class="pipe" data-flow="inf">
+              <line class="pipe-l" x1="114" y1="122" x2="148" y2="122"/>
+              <line class="pipe-m" x1="114" y1="122" x2="148" y2="122"/>
+              <polygon class="pipe-h" points="147,115.5 157,122 147,128.5"/>
+              <text class="pipe-f" x="135" y="38"><tspan class="it">βSI</tspan>/<tspan class="it">N</tspan></text>
+            </g>
+            <g class="pipe" data-flow="rec">
+              <line class="pipe-l" x1="264" y1="122" x2="298" y2="122"/>
+              <line class="pipe-m" x1="264" y1="122" x2="298" y2="122"/>
+              <polygon class="pipe-h" points="297,115.5 307,122 297,128.5"/>
+              <text class="pipe-f" x="285" y="38"><tspan class="it">γI</tspan></text>
+            </g>
+          </svg>
+          <div class="flows">
+            <button type="button" class="flow" data-flow="inf" id="flow-inf"><span class="flow-f"><var>βSI</var>/<var>N</var></span><span class="flow-n">people becoming infected</span><output id="tk-inf">15</output><span class="flow-u">per day</span></button>
+            <button type="button" class="flow" data-flow="rec" id="flow-rec"><span class="flow-f"><var>γI</var></span><span class="flow-n">people recovering</span><output id="tk-rec">7</output><span class="flow-u">per day</span></button>
+          </div>
+          <div class="tank-ctl">
+            <button class="icon-btn sm" id="tk-play" type="button" aria-label="Play the outbreak in the diagram"><span class="i-play"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg></span><span class="i-pause"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z"/></svg></span></button>
+            <label class="sr" for="tk-t">Day shown in the diagram</label>
+            <input class="rng" type="range" id="tk-t" min="0" max="200" step="1" value="48">
+            <output class="tank-day" id="tk-day" for="tk-t">Day 48</output>
+          </div>
+          <figcaption>The three equations as tanks and pipes, for the report&rsquo;s own parameters. Each pipe is one term, and its width follows the number of people moving through it per day. Point at a term in an equation to find its pipe.</figcaption>
+        </figure>
+      </div>
+
+      <div class="prose p2">
+        <div class="eqsec" data-focus="S">
+          <h4><span class="num">1)</span> Susceptibility Equation</h4>
+          <p>The equation for susceptibility takes into account the transmission rate (<var>β</var>), initial number of susceptible (<var>S</var>) and infected (<var>I</var>) individuals, and the total number of people in the population (<var>N</var>). In the version of the SIR model simulated in this project, <var>N</var> is used as a proportionality constant so that the output will solve for the parameters <var>S</var>, <var>I</var>, and <var>R</var> as proportions of the population rather than an absolute number of people.</p>
+          <div class="eq" id="eq1" role="math" aria-label="Equation 1: the derivative of S with respect to t equals minus beta S I over N">
+            <div class="eq-b" aria-hidden="true"><span class="fr"><span>d<var>S</var></span><span>d<var>t</var></span></span><span class="op">=</span><span class="op neg">&minus;</span><span class="term" data-flow="inf"><span class="fr"><span><var>βSI</var></span><span><var>N</var></span></span></span></div>
+            <span class="eq-n" aria-hidden="true">(1)</span>
+          </div>
+          <p>The equation can be built from the relationship between transmission rate (constant), the probability that an individual that is contacted is infected, and the total number of susceptible people in the population.</p>
+          <div class="eq" id="eq2" role="math" aria-label="Equation 2: beta equals transmission rate, in number per day">
+            <div class="eq-b" aria-hidden="true"><var>β</var><span class="op">=</span><span class="w">transmission rate</span><span class="unit">[<span class="fr"><span>#</span><span>day</span></span>]</span></div>
+            <span class="eq-n" aria-hidden="true">(2)</span>
+          </div>
+          <div class="eq" id="eq3" role="math" aria-label="Equation 3: I over N equals infected individual percent, unitless">
+            <div class="eq-b" aria-hidden="true"><span class="fr"><span><var>I</var></span><span><var>N</var></span></span><span class="op">=</span><span class="w">Infected individual %</span><span class="unit">[unitless]</span></div>
+            <span class="eq-n" aria-hidden="true">(3)</span>
+          </div>
+          <div class="eq" id="eq4" role="math" aria-label="Equation 4: S equals susceptible individuals, in people">
+            <div class="eq-b" aria-hidden="true"><var>S</var><span class="op">=</span><span class="w">Susceptible individuals</span><span class="unit">[people]</span></div>
+            <span class="eq-n" aria-hidden="true">(4)</span>
+          </div>
+          <p>These three factors (<a class="eqref" href="#eq2">(2)</a>-<a class="eqref" href="#eq4">(4)</a>) make up the basis for <a class="eqref" href="#eq1">(1)</a>. The negative sign in <a class="eqref" href="#eq1">(1)</a> is added to show that individuals are only able to move out of this category, giving a decrease in susceptible individuals over time. This is because once someone has become infected and then recovered, they can no longer be reinfected according to the assumptions made.</p>
+        </div>
+
+        <div class="eqsec" data-focus="I">
+          <h4><span class="num">2)</span> Infection Equation</h4>
+          <p>The equation for the change in infected individuals relies on the difference between the rates at which people are entering the category and the rates at which people are exiting. Overall, it becomes the rate of recovering individuals subtracted from the rate of susceptible individuals becoming infected.</p>
+          <div class="eq" id="eq5" role="math" aria-label="Equation 5: the derivative of I with respect to t equals becoming infected minus recovered">
+            <div class="eq-b" aria-hidden="true"><span class="fr"><span>d<var>I</var></span><span>d<var>t</var></span></span><span class="op">=</span><span class="par l">(</span><span class="term" data-flow="inf"><span class="w">becoming infected</span></span><span class="op">&minus;</span><span class="term" data-flow="rec"><span class="w">recovered</span></span><span class="par r">)</span></div>
+            <span class="eq-n" aria-hidden="true">(5)</span>
+          </div>
+          <div class="eq" id="eq6" role="math" aria-label="Equation 6: the derivative of I with respect to t equals beta S I over N, minus gamma I">
+            <div class="eq-b" aria-hidden="true"><span class="fr"><span>d<var>I</var></span><span>d<var>t</var></span></span><span class="op">=</span><span class="term" data-flow="inf"><span class="fr"><span><var>βSI</var></span><span><var>N</var></span></span></span><span class="op">&minus;</span><span class="term" data-flow="rec"><var>γI</var></span></div>
+            <span class="eq-n" aria-hidden="true">(6)</span>
+          </div>
+          <p>The first term in the equation comes from <a class="eqref" href="#eq1">(1)</a> which can also be interpreted as the rate at which people are becoming infected (going from susceptible category to infected). The sign is positive in this case to indicate that people are being added to the infected category. The term for people recovering is dependent on the recovery rate (<var>γ</var>) and the current number of people infected (<var>I</var>).</p>
+          <div class="eq" id="eq7" role="math" aria-label="Equation 7: gamma equals one over the infectious period, in one over days">
+            <div class="eq-b" aria-hidden="true"><var>γ</var><span class="op">=</span><span class="fr"><span>1</span><span class="w">infectious period</span></span><span class="unit">[<span class="fr"><span>1</span><span>days</span></span>]</span></div>
+            <span class="eq-n" aria-hidden="true">(7)</span>
+          </div>
+          <p>In <a class="eqref" href="#eq7">(7)</a>, the recovery rate has been related to the infectious period of a disease. It can be interpreted as the chance of recovery on any given day within the infection period. For example, if the infectious period was 5 days long for a disease, then the recovery rate would be 0.2. This can be interpreted as the chance of recovery on any given day out of the 5 infectious days. Using this, the proportion of people recovering can be found by multiplying recovery rates and the number of infectious people at a given point in time, as shown in <a class="eqref" href="#eq8">(8)</a>.</p>
+          <div class="eq" id="eq8" role="math" aria-label="Equation 8: people recovered equals gamma times I, in people per day">
+            <div class="eq-b" aria-hidden="true"><span class="w">People recovered</span><span class="op">=</span><span class="term" data-flow="rec"><span>(<var>γ</var>)</span><span class="op">&middot;</span><span>(<var>I</var>)</span></span><span class="unit">[<span class="fr"><span>people</span><span>day</span></span>]</span></div>
+            <span class="eq-n" aria-hidden="true">(8)</span>
+          </div>
+          <p>In the infection equation, there is a negative sign applied to the proportion of people recovered to indicate that they are moving out of the infected category.</p>
+        </div>
+
+        <div class="eqsec" data-focus="R">
+          <h4><span class="num">3)</span> Recovery Equation</h4>
+          <p>The equation for the rate of recovery is just <a class="eqref" href="#eq8">(8)</a>. In this equation, there is no negative sign, since the individuals are entering this category, and no individuals can exit this category by becoming susceptible to reinfection due to the assumptions. Recovery rate is re-stated in <a class="eqref" href="#eq9">(9)</a> using derivatives.</p>
+          <div class="eq" id="eq9" role="math" aria-label="Equation 9: the derivative of R with respect to t equals gamma I, in people per day">
+            <div class="eq-b" aria-hidden="true"><span class="fr"><span>d<var>R</var></span><span>d<var>t</var></span></span><span class="op">=</span><span class="term" data-flow="rec"><var>γI</var></span><span class="unit">[<span class="fr"><span>people</span><span>day</span></span>]</span></div>
+            <span class="eq-n" aria-hidden="true">(9)</span>
+          </div>
+        </div>
+
+        <div class="eqsec" data-focus="B">
+          <h4><span class="num">4)</span> Reproduction Number</h4>
+          <p>An important ratio in the field of infectious disease modelling is the reproduction number (<var>R</var><sub>0</sub>). <var>R</var><sub>0</sub> is the ratio between transmission rates and recovery rates, resulting in a unitless constant. This constant describes the amount of new cases that will be created for a single ongoing case. In other words, this is the number of new cases that will be generated through contact of susceptible individuals by a currently infected individual. This can be determined with the transmission rate per day given by <a class="eqref" href="#eq2">(2)</a> and the number of days a person is infectious determined by the reciprocal of <a class="eqref" href="#eq7">(7)</a> <a class="cite" href="#ref-3">[3]</a>.</p>
+          <div class="eq" id="eq10" role="math" aria-label="Equation 10: R naught equals beta over gamma">
+            <div class="eq-b" aria-hidden="true"><span><var>R</var><sub>0</sub></span><span class="op">=</span><span class="fr"><span><var>β</var></span><span><var>γ</var></span></span></div>
+            <span class="eq-n" aria-hidden="true">(10)</span>
+          </div>
+          <p>Using this ratio, whether an outbreak will occur can be determined. If the reproduction number is greater than 1, then an outbreak will occur <a class="cite" href="#ref-4">[4]</a>. If the reproduction number is less than 1, an outbreak will not occur <a class="cite" href="#ref-4">[4]</a>. Since this project aims to study the behaviour of this model, reproduction numbers will be chosen to be greater than 1 in the study because otherwise there would be no behaviour to analyze. For reference, the mean reproduction number of COVID-19 is 3.28 <a class="cite" href="#ref-5">[5]</a>.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- R0 explorer -->
+    <figure class="fig r0" id="figR0">
+      <div class="r0-grid">
+        <div class="r0-ctl">
+          <div class="field-row">
+            <label for="r0-beta">Transmission rate <var>β</var></label>
+            <output id="r0-beta-o" for="r0-beta">0.30 per day</output>
+            <input class="rng" type="range" id="r0-beta" min="0.05" max="0.5" step="0.01" value="0.3">
+          </div>
+          <div class="field-row">
+            <label for="r0-per">Infectious period 1/<var>γ</var></label>
+            <output id="r0-per-o" for="r0-per">7 days</output>
+            <input class="rng" type="range" id="r0-per" min="2" max="10" step="0.5" value="7">
+          </div>
+          <button class="btn ghost sm" type="button" id="r0-reset" disabled><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M228,128a100,100,0,0,1-98.66,100H128a99.39,99.39,0,0,1-68.62-27.29,12,12,0,0,1,16.48-17.45,76,76,0,1,0-1.57-109c-.13.13-.25.25-.39.37L54.89,92H72a12,12,0,0,1,0,24H24a12,12,0,0,1-12-12V56a12,12,0,0,1,24,0V76.72L57.48,57.06A100,100,0,0,1,228,128Z"/></svg><span>Reset to report values</span></button>
+        </div>
+        <div class="r0-out">
+          <p class="r0-eq"><span class="r0-lhs"><var>R</var><sub>0</sub> =</span><output id="r0-val" for="r0-beta r0-per">2.10</output><span class="r0-verdict" id="r0-verdict">Greater than 1, so an outbreak occurs.</span></p>
+          <div class="r0-line" id="r0-line"></div>
+        </div>
+        <div class="r0-plot">
+          <div class="plot-host" id="r0-plot"></div>
+          <p class="plot-note">Infected share of the population over 200 days, with <var>N</var> = 100,000 and <var>I</var><sub>0</sub> = 50 as in the study.</p>
+        </div>
+      </div>
+      <figcaption>Equation <a class="eqref" href="#eq10">(10)</a>, live. Move either slider across the threshold at <var>R</var><sub>0</sub> = 1 and the outbreak appears or dies out.</figcaption>
+    </figure>
+  </div>
+
+  <!-- C. Model Simulation -->
+  <div class="sub" id="simulation" data-spy="simulation">
+    <h3><span class="num">C.</span> Model Simulation</h3>
+
+    <!-- 1) Methods -->
+    <div class="two methods" id="methods">
+      <div class="prose p1">
+        <h4><span class="num">1)</span> Methods</h4>
+        <p>To solve the system of equations (<a class="eqref" href="#eq1">(1)</a>, <a class="eqref" href="#eq6">(6)</a>, <a class="eqref" href="#eq9">(9)</a>), the Python programming language will be used. The base code used in this simulation is provided by <a class="cite" href="#ref-2">[2]</a>. In this code, <a class="coderef" href="#code" data-file="0" data-lines="5-12">initial parameters are defined</a>, <a class="coderef" href="#code" data-file="0" data-lines="20-26">the system of equations is defined</a>, and <a class="coderef" href="#code" data-file="0" data-lines="28-33">the odeint function</a> from the Python library SciPy is used to solve the system for the initial values of parameters. After the equations have been solved, <a class="coderef" href="#code" data-file="0" data-lines="35-56">figures of the plots are created</a>.</p>
+        <p>The initial parameters defined in the code will be:</p>
+        <dl class="gloss">
+          <div><dt><var>N</var></dt><dd>Total population</dd></div>
+          <div><dt><var>I</var><sub>0</sub></dt><dd>Initial number of infected people</dd></div>
+          <div><dt><var>R</var><sub>0</sub></dt><dd>Initial number of recovered people</dd></div>
+          <div><dt><var>S</var><sub>0</sub></dt><dd>Initial number of susceptible people</dd></div>
+          <div><dt><var>β</var></dt><dd>Transmission rate</dd></div>
+          <div><dt><var>γ</var></dt><dd>Recovery rate</dd></div>
+          <div class="wide"><dt>Time range</dt><dd>Define time range for simulation (1 unit will represent 1 day)</dd></div>
+        </dl>
+      </div>
+
+      <div class="track-b">
+        <figure class="code" id="code">
+          <div class="code-bar">
+            <div class="seg" role="radiogroup" aria-label="Code file">
+              <label><input type="radio" name="code-file" id="code-file-0" value="0" checked><span>SIR on single plot</span></label>
+              <label><input type="radio" name="code-file" id="code-file-1" value="1"><span>SIR plotted separately</span></label>
+            </div>
+            <button class="btn ghost sm" type="button" id="code-copy"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,28H88A12,12,0,0,0,76,40V76H40A12,12,0,0,0,28,88V216a12,12,0,0,0,12,12H168a12,12,0,0,0,12-12V180h36a12,12,0,0,0,12-12V40A12,12,0,0,0,216,28ZM156,204H52V100H156Zm48-48H180V88a12,12,0,0,0-12-12H100V52H204Z"/></svg><span>Copy</span></button>
+          </div>
+          <div class="code-view" id="code-view" tabindex="0" aria-label="Python source">
+            <pre class="code-pre" id="code-0"><code><span class="l" data-n="1"><span class="tk-k">import</span> numpy <span class="tk-k">as</span> np</span><span class="l" data-n="2"><span class="tk-k">from</span> scipy.integrate <span class="tk-k">import</span> odeint</span><span class="l" data-n="3"><span class="tk-k">import</span> matplotlib.pyplot <span class="tk-k">as</span> plt</span><span class="l" data-n="4"></span><span class="l" data-n="5"><span class="tk-c"># Total population, N.</span></span><span class="l" data-n="6">N = 100000</span><span class="l" data-n="7"><span class="tk-c"># Initial number of infected and recovered individuals, I0 and R0.</span></span><span class="l" data-n="8">I0, R0 = 50, 0</span><span class="l" data-n="9"><span class="tk-c"># Everyone else, S0, is susceptible to infection initially.</span></span><span class="l" data-n="10">S0 = N - I0 - R0</span><span class="l" data-n="11"><span class="tk-c"># Transmission rate, beta, and mean recovery rate, gamma, (in 1/days).</span></span><span class="l" data-n="12">beta, gamma = 0.3, 1./7</span><span class="l" data-n="13"></span><span class="l" data-n="14">print(<span class="tk-s">f</span><span class="tk-s">'</span><span class="tk-s">The value N is </span><span class="tk-s">{</span>N<span class="tk-s">}</span><span class="tk-s">'</span>)</span><span class="l" data-n="15">print(<span class="tk-s">f</span><span class="tk-s">'</span><span class="tk-s">The value Ro is </span><span class="tk-s">{</span>round((beta/gamma),4)<span class="tk-s">}</span><span class="tk-s">'</span>)</span><span class="l" data-n="16"></span><span class="l" data-n="17"><span class="tk-c"># A grid of time points (in days)</span></span><span class="l" data-n="18">t = np.linspace(0, 200, 200)</span><span class="l" data-n="19"></span><span class="l" data-n="20"><span class="tk-c"># The SIR model differential equations.</span></span><span class="l" data-n="21"><span class="tk-k">def</span> <span class="tk-f">sir_model</span>(y, t, N, beta, gamma):</span><span class="l" data-n="22">    S, I, R = y</span><span class="l" data-n="23">    dSdt = -beta * S * I / N</span><span class="l" data-n="24">    dIdt = beta * S * I / N - gamma * I</span><span class="l" data-n="25">    dRdt = gamma * I</span><span class="l" data-n="26">    <span class="tk-k">return</span> dSdt, dIdt, dRdt</span><span class="l" data-n="27"></span><span class="l" data-n="28"><span class="tk-c"># Initial conditions vector</span></span><span class="l" data-n="29">y0 = S0, I0, R0</span><span class="l" data-n="30"><span class="tk-c"># Integrate the SIR equations over the time grid, t.</span></span><span class="l" data-n="31">ret = odeint(sir_model, y0, t, args=(N, beta, gamma))</span><span class="l" data-n="32"></span><span class="l" data-n="33">S, I, R = ret.T</span><span class="l" data-n="34"></span><span class="l" data-n="35"><span class="tk-c"># Plot the data</span></span><span class="l" data-n="36">plt.figure(figsize=(8, 6), dpi=300)  <span class="tk-c"># Higher DPI for better resolution</span></span><span class="l" data-n="37">plt.plot(t, S/N, <span class="tk-s">'</span><span class="tk-s">b-</span><span class="tk-s">'</span>, lw=2, label=<span class="tk-s">'</span><span class="tk-s">Susceptible</span><span class="tk-s">'</span>)</span><span class="l" data-n="38">plt.plot(t, I/N, <span class="tk-s">'</span><span class="tk-s">r-</span><span class="tk-s">'</span>, lw=2, label=<span class="tk-s">'</span><span class="tk-s">Infected</span><span class="tk-s">'</span>)</span><span class="l" data-n="39">plt.plot(t, R/N, <span class="tk-s">'</span><span class="tk-s">g-</span><span class="tk-s">'</span>, lw=2, label=<span class="tk-s">'</span><span class="tk-s">Recovered</span><span class="tk-s">'</span>)</span><span class="l" data-n="40"></span><span class="l" data-n="41"><span class="tk-c"># Add titles and labels</span></span><span class="l" data-n="42">plt.title(<span class="tk-s">f</span><span class="tk-s">'</span><span class="tk-s">SIR Epidemic Model, beta=</span><span class="tk-s">{</span>beta<span class="tk-s">}</span><span class="tk-s">, gamma=</span><span class="tk-s">{</span>round(gamma,2)<span class="tk-s">}</span><span class="tk-s">, Ro=</span><span class="tk-s">{</span>round(beta/gamma,2)<span class="tk-s">}</span><span class="tk-s">'</span>, fontsize=14, fontweight=<span class="tk-s">'</span><span class="tk-s">bold</span><span class="tk-s">'</span>)</span><span class="l" data-n="43">plt.xlabel(<span class="tk-s">'</span><span class="tk-s">Time (days)</span><span class="tk-s">'</span>, fontsize=12)</span><span class="l" data-n="44">plt.ylabel(<span class="tk-s">'</span><span class="tk-s">Proportion of Population</span><span class="tk-s">'</span>, fontsize=12)</span><span class="l" data-n="45"></span><span class="l" data-n="46"><span class="tk-c">#Set axis limits</span></span><span class="l" data-n="47">plt.xlim(0, max(t))</span><span class="l" data-n="48">plt.ylim(0, 1.0)</span><span class="l" data-n="49"></span><span class="l" data-n="50"><span class="tk-c"># Ticks and grid</span></span><span class="l" data-n="51">plt.xticks(fontsize=10)</span><span class="l" data-n="52">plt.yticks(fontsize=10)</span><span class="l" data-n="53">plt.grid(color=<span class="tk-s">'</span><span class="tk-s">gray</span><span class="tk-s">'</span>, linestyle=<span class="tk-s">'</span><span class="tk-s">--</span><span class="tk-s">'</span>, linewidth=0.5, alpha=0.7)</span><span class="l" data-n="54"></span><span class="l" data-n="55"><span class="tk-c"># Legend</span></span><span class="l" data-n="56">plt.legend(fontsize=10, loc=<span class="tk-s">'</span><span class="tk-s">best</span><span class="tk-s">'</span>, frameon=<span class="tk-k">True</span>, shadow=<span class="tk-k">False</span>, edgecolor=<span class="tk-s">'</span><span class="tk-s">k</span><span class="tk-s">'</span>)</span><span class="l" data-n="57"></span><span class="l" data-n="58">print(<span class="tk-s">f</span><span class="tk-s">'</span><span class="tk-s">The maximum % of people infected is </span><span class="tk-s">{</span>round(max(I/N)*100,2)<span class="tk-s">}</span><span class="tk-s">'</span>)</span><span class="l" data-n="59">print(<span class="tk-s">f</span><span class="tk-s">'</span><span class="tk-s">The % of people who did not get infected is </span><span class="tk-s">{</span>round(min(S/N)*100,2)<span class="tk-s">}</span><span class="tk-s">'</span>)</span><span class="l" data-n="60">print(<span class="tk-s">f</span><span class="tk-s">'</span><span class="tk-s">The % of people who recover is </span><span class="tk-s">{</span>round(max(R/N)*100,2)<span class="tk-s">}</span><span class="tk-s">'</span>)</span></code></pre>
+            <pre class="code-pre" id="code-1" hidden><code><span class="l" data-n="1"><span class="tk-k">import</span> numpy <span class="tk-k">as</span> np</span><span class="l" data-n="2"><span class="tk-k">from</span> scipy.integrate <span class="tk-k">import</span> odeint</span><span class="l" data-n="3"><span class="tk-k">import</span> matplotlib.pyplot <span class="tk-k">as</span> plt</span><span class="l" data-n="4"></span><span class="l" data-n="5"><span class="tk-c"># Total population, N.</span></span><span class="l" data-n="6">N = 100000</span><span class="l" data-n="7"><span class="tk-c"># Initial number of infected and recovered individuals, I0 and R0.</span></span><span class="l" data-n="8">I0, R0 = 50, 0</span><span class="l" data-n="9"><span class="tk-c"># Everyone else, S0, is susceptible to infection initially.</span></span><span class="l" data-n="10">S0 = N - I0 - R0</span><span class="l" data-n="11"></span><span class="l" data-n="12"><span class="tk-c"># Time grid (in days)</span></span><span class="l" data-n="13">t = np.linspace(0, 200, 200)</span><span class="l" data-n="14"></span><span class="l" data-n="15"><span class="tk-c"># The SIR model differential equations.</span></span><span class="l" data-n="16"><span class="tk-k">def</span> <span class="tk-f">deriv</span>(y, t, N, beta, gamma):</span><span class="l" data-n="17">    S, I, R = y</span><span class="l" data-n="18">    dSdt = (-beta * S * I) / N</span><span class="l" data-n="19">    dIdt = (beta * S * I / N) - (gamma * I)</span><span class="l" data-n="20">    dRdt = gamma * I</span><span class="l" data-n="21">    <span class="tk-k">return</span> dSdt, dIdt, dRdt</span><span class="l" data-n="22"></span><span class="l" data-n="23"><span class="tk-c"># Function to simulate the SIR model for given beta and gamma</span></span><span class="l" data-n="24"><span class="tk-k">def</span> <span class="tk-f">simulate_sir</span>(beta, gamma):</span><span class="l" data-n="25">    y0 = S0, I0, R0</span><span class="l" data-n="26">    ret = odeint(deriv, y0, t, args=(N, beta, gamma))</span><span class="l" data-n="27">    <span class="tk-k">return</span> ret.T  <span class="tk-c"># Return S, I, R as separate arrays</span></span><span class="l" data-n="28"></span><span class="l" data-n="29"><span class="tk-c"># List of (beta, gamma) pairs to simulate</span></span><span class="l" data-n="30">beta_gamma_pairs = [(0.3, 1/6), (0.3, 1/7), (0.3, 1/8), (0.3, 1/9), (0.3, 1/10)]</span><span class="l" data-n="31"></span><span class="l" data-n="32"><span class="tk-c"># Plotting Susceptible (S)</span></span><span class="l" data-n="33">plt.figure(figsize=(8, 6), dpi=300)</span><span class="l" data-n="34"><span class="tk-k">for</span> beta, gamma in beta_gamma_pairs:</span><span class="l" data-n="35">    S, I, R = simulate_sir(beta, gamma)</span><span class="l" data-n="36">    plt.plot(t, S / N, label=<span class="tk-s">f</span><span class="tk-s">"</span><span class="tk-s">Beta=</span><span class="tk-s">{</span>beta<span class="tk-s">}</span><span class="tk-s">, Gamma=</span><span class="tk-s">{</span>round(gamma, 2)<span class="tk-s">}</span><span class="tk-s">"</span>)</span><span class="l" data-n="37">plt.title(<span class="tk-s">"</span><span class="tk-s">SIR Model: Susceptible (S) Curves</span><span class="tk-s">"</span>, fontsize=14, fontweight=<span class="tk-s">'</span><span class="tk-s">bold</span><span class="tk-s">'</span>)</span><span class="l" data-n="38">plt.xlabel(<span class="tk-s">'</span><span class="tk-s">Time (days)</span><span class="tk-s">'</span>, fontsize=12)</span><span class="l" data-n="39">plt.ylabel(<span class="tk-s">'</span><span class="tk-s">Proportion of Population</span><span class="tk-s">'</span>, fontsize=12)</span><span class="l" data-n="40">plt.xlim(0, max(t))</span><span class="l" data-n="41">plt.ylim(0, 1.0)</span><span class="l" data-n="42">plt.xticks(fontsize=10)</span><span class="l" data-n="43">plt.yticks(fontsize=10)</span><span class="l" data-n="44">plt.grid(color=<span class="tk-s">'</span><span class="tk-s">gray</span><span class="tk-s">'</span>, linestyle=<span class="tk-s">'</span><span class="tk-s">--</span><span class="tk-s">'</span>, linewidth=0.5, alpha=0.7)</span><span class="l" data-n="45">plt.legend(fontsize=10, loc=<span class="tk-s">'</span><span class="tk-s">best</span><span class="tk-s">'</span>, frameon=<span class="tk-k">True</span>, shadow=<span class="tk-k">False</span>, edgecolor=<span class="tk-s">'</span><span class="tk-s">k</span><span class="tk-s">'</span>)</span><span class="l" data-n="46">plt.tight_layout()</span><span class="l" data-n="47">plt.savefig(<span class="tk-s">"</span><span class="tk-s">SIR_Susceptible_Curves.png</span><span class="tk-s">"</span>, dpi=300)</span><span class="l" data-n="48">plt.show()</span><span class="l" data-n="49"></span><span class="l" data-n="50"><span class="tk-c"># Plotting Infected (I)</span></span><span class="l" data-n="51">plt.figure(figsize=(8, 6), dpi=300)</span><span class="l" data-n="52"><span class="tk-k">for</span> beta, gamma in beta_gamma_pairs:</span><span class="l" data-n="53">    S, I, R = simulate_sir(beta, gamma)</span><span class="l" data-n="54">    plt.plot(t, I / N, label=<span class="tk-s">f</span><span class="tk-s">"</span><span class="tk-s">Beta=</span><span class="tk-s">{</span>beta<span class="tk-s">}</span><span class="tk-s">, Gamma=</span><span class="tk-s">{</span>round(gamma, 2)<span class="tk-s">}</span><span class="tk-s">"</span>)</span><span class="l" data-n="55">plt.title(<span class="tk-s">"</span><span class="tk-s">SIR Model: Infected (I) Curves</span><span class="tk-s">"</span>, fontsize=14, fontweight=<span class="tk-s">'</span><span class="tk-s">bold</span><span class="tk-s">'</span>)</span><span class="l" data-n="56">plt.xlabel(<span class="tk-s">'</span><span class="tk-s">Time (days)</span><span class="tk-s">'</span>, fontsize=12)</span><span class="l" data-n="57">plt.ylabel(<span class="tk-s">'</span><span class="tk-s">Proportion of Population</span><span class="tk-s">'</span>, fontsize=12)</span><span class="l" data-n="58">plt.xlim(0, max(t))</span><span class="l" data-n="59">plt.ylim(0, 1.0)</span><span class="l" data-n="60">plt.xticks(fontsize=10)</span><span class="l" data-n="61">plt.yticks(fontsize=10)</span><span class="l" data-n="62">plt.grid(color=<span class="tk-s">'</span><span class="tk-s">gray</span><span class="tk-s">'</span>, linestyle=<span class="tk-s">'</span><span class="tk-s">--</span><span class="tk-s">'</span>, linewidth=0.5, alpha=0.7)</span><span class="l" data-n="63">plt.legend(fontsize=10, loc=<span class="tk-s">'</span><span class="tk-s">best</span><span class="tk-s">'</span>, frameon=<span class="tk-k">True</span>, shadow=<span class="tk-k">False</span>, edgecolor=<span class="tk-s">'</span><span class="tk-s">k</span><span class="tk-s">'</span>)</span><span class="l" data-n="64">plt.tight_layout()</span><span class="l" data-n="65">plt.savefig(<span class="tk-s">"</span><span class="tk-s">SIR_Infected_Curves.png</span><span class="tk-s">"</span>, dpi=300)</span><span class="l" data-n="66">plt.show()</span><span class="l" data-n="67"></span><span class="l" data-n="68"><span class="tk-c"># Plotting Recovered (R)</span></span><span class="l" data-n="69">plt.figure(figsize=(8, 6), dpi=300)</span><span class="l" data-n="70"><span class="tk-k">for</span> beta, gamma in beta_gamma_pairs:</span><span class="l" data-n="71">    S, I, R = simulate_sir(beta, gamma)</span><span class="l" data-n="72">    plt.plot(t, R / N, label=<span class="tk-s">f</span><span class="tk-s">"</span><span class="tk-s">Beta=</span><span class="tk-s">{</span>beta<span class="tk-s">}</span><span class="tk-s">, Gamma=</span><span class="tk-s">{</span>round(gamma, 2)<span class="tk-s">}</span><span class="tk-s">"</span>)</span><span class="l" data-n="73">plt.title(<span class="tk-s">"</span><span class="tk-s">SIR Model: Recovered (R) Curves</span><span class="tk-s">"</span>, fontsize=14, fontweight=<span class="tk-s">'</span><span class="tk-s">bold</span><span class="tk-s">'</span>)</span><span class="l" data-n="74">plt.xlabel(<span class="tk-s">'</span><span class="tk-s">Time (days)</span><span class="tk-s">'</span>, fontsize=12)</span><span class="l" data-n="75">plt.ylabel(<span class="tk-s">'</span><span class="tk-s">Proportion of Population</span><span class="tk-s">'</span>, fontsize=12)</span><span class="l" data-n="76">plt.xlim(0, max(t))</span><span class="l" data-n="77">plt.ylim(0, 1.0)</span><span class="l" data-n="78">plt.xticks(fontsize=10)</span><span class="l" data-n="79">plt.yticks(fontsize=10)</span><span class="l" data-n="80">plt.grid(color=<span class="tk-s">'</span><span class="tk-s">gray</span><span class="tk-s">'</span>, linestyle=<span class="tk-s">'</span><span class="tk-s">--</span><span class="tk-s">'</span>, linewidth=0.5, alpha=0.7)</span><span class="l" data-n="81">plt.legend(fontsize=10, loc=<span class="tk-s">'</span><span class="tk-s">best</span><span class="tk-s">'</span>, frameon=<span class="tk-k">True</span>, shadow=<span class="tk-k">False</span>, edgecolor=<span class="tk-s">'</span><span class="tk-s">k</span><span class="tk-s">'</span>)</span><span class="l" data-n="82">plt.tight_layout()</span><span class="l" data-n="83">plt.savefig(<span class="tk-s">"</span><span class="tk-s">SIR_Recovered_Curves.png</span><span class="tk-s">"</span>, dpi=300)</span><span class="l" data-n="84">plt.show()</span></code></pre>
+          </div>
+          <div class="code-out" id="code-out">
+            <span class="code-out-h">Output</span>
+            <pre>The value N is 100000
+The value Ro is 2.1
+The maximum % of people infected is 17.07
+The % of people who did not get infected is 17.78
+The % of people who recover is 82.22</pre>
+          </div>
+          <figcaption>The two Python files submitted with the report. Phrases underlined in the text jump to the lines they describe.</figcaption>
+        </figure>
+      </div>
+
+      <div class="prose p2">
+        <p>Once these parameters are defined, the set of equations <a class="eqref" href="#eq1">(1)</a>, <a class="eqref" href="#eq6">(6)</a>, and <a class="eqref" href="#eq9">(9)</a> are defined using <a class="coderef" href="#code" data-file="0" data-lines="20-26">the define function feature of python</a>. The function has inputs of total population <var>N</var>, initial populations of <var>S</var>, <var>I</var>, and <var>R</var>, time, <var>β</var>, and <var>γ</var>. <a class="coderef" href="#code" data-file="0" data-lines="28-29">A vector with the initial conditions</a> for <var>S</var>, <var>I</var>, and <var>R</var> is defined and then <a class="coderef" href="#code" data-file="0" data-lines="30-31">the odeint function in SciPy</a> is used to evaluate the system of equations. <a class="coderef" href="#code" data-file="0" data-lines="33-33">The output of the odeint function</a> is assigned to variables for <var>S</var>, <var>I</var>, and <var>R</var>. Finally, <a class="coderef" href="#code" data-file="0" data-lines="35-39">a plot containing all three SIR curves</a> is created and displayed using Matplotlib (Python plotting library). The plotting code block creates lines on a figure for each of the parameters <var>S</var>, <var>I</var>, and <var>R</var>. <a class="coderef" href="#code" data-file="0" data-lines="41-56">Figure appearances are adjusted</a> (linewidth, colour, legend, axis and chart labels, and axis limits).</p>
+        <p>In this project, two different code files will be used. Both files work as described above but one code file is used for plots where <var>S</var>, <var>I</var>, and <var>R</var> are plotted on the same figure and the other is used for plotting <var>S</var>, <var>I</var>, and <var>R</var> on different figures. Both have been submitted alongside this report. The second code file is useful for analyzing SIR behaviour individually over varying initial parameter values.</p>
+        <p>The original code provided by <a class="cite" href="#ref-2">[2]</a> was modified slightly. The function creation and evaluation portions of the code are unchanged from the original. The aspects of the code that was altered was the plotting code. The figure appearances were changed by altering the axis labels, chart title, and improving the resolution (dpi) of the figures.</p>
+        <p>The second code for plotting individual parameters was generated using ChatGPT AI <a class="cite" href="#ref-6">[6]</a>. After modification by ChatGPT, the code functions mostly similarly to the original. The difference is in how the parameters <var>β</var> and <var>γ</var> are defined and the plot creation code. In the second code file, <a class="coderef" href="#code" data-file="1" data-lines="29-30">both <var>β</var> and <var>γ</var> are defined as pairs in a list</a>. Then, plots are created for <var>S</var>, <var>I</var>, and <var>R</var>. <a class="coderef" href="#code" data-file="1" data-lines="34-36">In the code for each plot</a>, the functions for <var>S</var>, <var>I</var>, and <var>R</var> are solved for each pair of <var>β</var> and <var>γ</var> specified. The solutions for each pair are then displayed on the same figure. Other than this, the code is the same.</p>
+      </div>
+    </div>
+
+    <!-- 2) Initial Parameters -->
+    <div class="block" id="initial">
+      <div class="prose">
+        <h4><span class="num">2)</span> Initial Parameters</h4>
+        <p>Initial parameters for the simulation were selected to be:</p>
+        <dl class="gloss vals">
+          <div><dt><var>N</var></dt><dd><b>100000</b> town sized population</dd></div>
+          <div><dt><var>I</var><sub>0</sub></dt><dd><b>50</b> small relative number of initial infections</dd></div>
+          <div><dt><var>R</var><sub>0</sub></dt><dd><b>0</b> no recoveries at initial time of zero</dd></div>
+        </dl>
+        <p>The number of initially susceptible people can be found by knowing that the total population <var>N</var> is the sum of individuals in all categories or, <var>N</var> = <var>S</var> + <var>I</var> + <var>R</var>. Then <var>S</var> can be found from subtracting <var>I</var> and <var>R</var> from <var>N</var>.</p>
+        <dl class="gloss vals">
+          <div><dt><var>S</var><sub>0</sub></dt><dd><b>99950</b></dd></div>
+          <div><dt><var>β</var></dt><dd><b>0.3</b> approximate value for COVID-19</dd></div>
+          <div><dt><var>γ</var></dt><dd><b>1/7</b></dd></div>
+          <div><dt>Time range</dt><dd><b>200 days</b></dd></div>
+        </dl>
+        <p>Using the specified initial values, the results obtained for the SIR curves are shown in <a class="figref" href="#fig1" data-fig="fig1" data-set='{"reset":true}'>Fig. 1</a>.</p>
+      </div>
+
+      <figure class="fig fig-main" id="fig1">
+        <div class="fig-grid">
+          <div class="fig-chart">
+            <div class="fig-top">
+              <div class="legend" id="f1-legend"></div>
+              <div class="fig-tools">
+                <button class="btn ghost sm play" type="button" id="f1-play"><span class="i-play"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg></span><span class="i-pause"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,56V200a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V56A16,16,0,0,1,56,40H200A16,16,0,0,1,216,56Z"/></svg></span><span class="lab">Play</span></button>
+              </div>
+            </div>
+            <div class="plot-host tall" id="f1-plot"></div>
+            <div class="fig-table" id="f1-table" hidden></div>
+          </div>
+          <div class="fig-rail">
+            <p class="rail-h">Parameters</p>
+            <div class="field-row">
+              <label for="f1-n">Total population <var>N</var></label>
+              <output id="f1-n-o" for="f1-n">100,000</output>
+              <input class="rng" type="range" id="f1-n" min="3" max="7" step="0.05" value="5">
+            </div>
+            <div class="field-row">
+              <label for="f1-i0">Initial infected <var>I</var><sub>0</sub></label>
+              <output id="f1-i0-o" for="f1-i0">50</output>
+              <input class="rng" type="range" id="f1-i0" min="5" max="1000" step="5" value="50">
+            </div>
+            <div class="field-row">
+              <label for="f1-beta">Transmission rate <var>β</var></label>
+              <output id="f1-beta-o" for="f1-beta">0.30</output>
+              <input class="rng" type="range" id="f1-beta" min="0.05" max="0.6" step="0.01" value="0.3">
+            </div>
+            <div class="field-row">
+              <label for="f1-per">Infectious period 1/<var>γ</var></label>
+              <output id="f1-per-o" for="f1-per">7 days</output>
+              <input class="rng" type="range" id="f1-per" min="2" max="14" step="0.5" value="7">
+            </div>
+            <dl class="derived">
+              <div><dt><var>S</var><sub>0</sub> = <var>N</var> &minus; <var>I</var><sub>0</sub> &minus; <var>R</var><sub>0</sub></dt><dd id="f1-s0">99,950</dd></div>
+              <div><dt><var>γ</var></dt><dd id="f1-g">1/7 = 0.143</dd></div>
+              <div><dt><var>R</var><sub>0</sub>, initial recovered</dt><dd>0</dd></div>
+              <div><dt>Time range</dt><dd>200 days</dd></div>
+            </dl>
+            <button class="btn ghost sm" type="button" id="f1-reset" disabled><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M228,128a100,100,0,0,1-98.66,100H128a99.39,99.39,0,0,1-68.62-27.29,12,12,0,0,1,16.48-17.45,76,76,0,1,0-1.57-109c-.13.13-.25.25-.39.37L54.89,92H72a12,12,0,0,1,0,24H24a12,12,0,0,1-12-12V56a12,12,0,0,1,24,0V76.72L57.48,57.06A100,100,0,0,1,228,128Z"/></svg><span>Reset to report values</span></button>
+          </div>
+        </div>
+        <dl class="stats" id="f1-stats">
+          <div><dt>Max infected population</dt><dd><output id="f1-max">17.07%</output><small id="f1-max-s">on day 48</small></dd></div>
+          <div><dt>Population affected</dt><dd><output id="f1-aff">82.22%</output><small id="f1-aff-s">recovered by day 200</small></dd></div>
+          <div><dt>Population unaffected</dt><dd><output id="f1-una">17.78%</output><small id="f1-una-s">still susceptible on day 200</small></dd></div>
+          <div><dt>Reproduction number <var>β</var>/<var>γ</var></dt><dd><output id="f1-r0">2.10</output><small id="f1-r0-s">an outbreak occurs</small></dd></div>
+        </dl>
+        <figcaption class="has-tools"><span id="f1-cap"><b>Fig. 1.</b> SIR model for specified initial parameters</span><button class="btn ghost sm" type="button" id="f1-table-btn" aria-pressed="false" aria-controls="f1-table"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,44H32A12,12,0,0,0,20,56V192a20,20,0,0,0,20,20H216a20,20,0,0,0,20-20V56A12,12,0,0,0,224,44ZM44,116H76v24H44Zm56,0H212v24H100ZM212,68V92H44V68ZM44,164H76v24H44Zm56,24V164H212v24Z"/></svg><span>Data table</span></button></figcaption>
+      </figure>
+
+      <div class="prose">
+        <p>From a plot of the SIR model such as the one shown in <a class="figref" href="#fig1" data-fig="fig1" data-set='{"reset":true}'>Fig. 1</a>, the proportion of the population which is susceptible, infected, and recovered can be determined alongside the rates at which these values change throughout the range of time specified. In <a class="figref" href="#fig1" data-fig="fig1" data-set='{"reset":true,"day":48}'>Fig. 1</a>, the maximum number of people infected at once is slightly below 20%. The proportion of the population which has been affected by the disease during the outbreak is shown by the plateau of the recovered curve (slightly above 80%). Since there are no possible reinfections, this can be taken as the proportion of the population which was affected by the infection. The proportion of people who were not affected by the outbreak can be determined by looking at the plateau value of the susceptible curve. This is the number of people still currently susceptible, because they were not infected throughout the outbreak (slightly below 20%). Since the outbreak finishes before they can be infected, they remain uninfected.</p>
+        <p>The next step in the study will be to vary the initial values of <var>N</var>, <var>I</var><sub>0</sub>, <var>β</var>, and <var>γ</var>. The initial value for <var>R</var> will be kept to zero and the initial value for <var>S</var> depends on the specified <var>I</var><sub>0</sub> and <var>R</var><sub>0</sub> so it changes when <var>I</var><sub>0</sub> is adjusted.</p>
+      </div>
+    </div>
+
+    <!-- 3) Effect of N -->
+    <div class="block" id="effect-n">
+      <div class="prose">
+        <h4><span class="num">3)</span> Effect of Total Population (<var>N</var>)</h4>
+        <p>Three values of <var>N</var> were chosen to analyze the effect of <var>N</var>. These values will be the original 100,000, a lower population of 10,000, and a higher population of 1,000,000. <a class="figref" href="#figN" data-fig="figN" data-set='{"sel":0}'>Fig. 2</a> and <a class="figref" href="#figN" data-fig="figN" data-set='{"sel":2}'>Fig. 3</a> show the plots for when <var>N</var> is 10,000 and 1,000,000, respectively. Note that all other parameters will be kept constant (same as in <a class="figref" href="#figN" data-fig="figN" data-set='{"sel":1}'>Fig. 1</a>) other than the parameter being analyzed.</p>
+      </div>
+
+      <figure class="fig fig-n" id="figN">
+        <div class="n-grid" id="n-charts">
+          <div class="n-key">
+            <div class="legend col" id="n-legend"></div>
+            <p class="n-day"><span>Day</span><output id="n-day">48</output></p>
+            <p class="plot-note">Move across any one chart. All three show the same day, so the shift in timing can be read directly.</p>
+          </div>
+          <div class="n-cell" data-k="0">
+            <p class="cell-h"><b><var>N</var> = 10,000</b><i>Fig. 2</i><span id="n-pk-0"></span></p>
+            <div class="plot-host small" id="n-plot-0"></div>
+            <p class="cell-r" id="n-r-0"></p>
+          </div>
+          <div class="n-cell" data-k="1">
+            <p class="cell-h"><b><var>N</var> = 100,000</b><i>Fig. 1</i><span id="n-pk-1"></span></p>
+            <div class="plot-host small" id="n-plot-1"></div>
+            <p class="cell-r" id="n-r-1"></p>
+          </div>
+          <div class="n-cell" data-k="2">
+            <p class="cell-h"><b><var>N</var> = 1,000,000</b><i>Fig. 3</i><span id="n-pk-2"></span></p>
+            <div class="plot-host small" id="n-plot-2"></div>
+            <p class="cell-r" id="n-r-2"></p>
+          </div>
+        </div>
+        <table class="t1" id="table1">
+          <caption><span class="t1-no">Table I</span> Analysis of population affected</caption>
+          <thead>
+            <tr><th scope="col">Parameter</th><th scope="col" data-k="0"><var>N</var> = 10,000</th><th scope="col" data-k="1"><var>N</var> = 100,000</th><th scope="col" data-k="2"><var>N</var> = 1,000,000</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Max infected population (%)</th><td data-k="0" id="t1-0-0">17.29</td><td data-k="1" id="t1-0-1">17.07</td><td data-k="2" id="t1-0-2">17.05</td></tr>
+            <tr><th scope="row">Population affected (%)</th><td data-k="0" id="t1-1-0">82.35</td><td data-k="1" id="t1-1-1">82.22</td><td data-k="2" id="t1-1-2">82.21</td></tr>
+            <tr><th scope="row">Population unaffected (%)</th><td data-k="0" id="t1-2-0">17.65</td><td data-k="1" id="t1-2-1">17.78</td><td data-k="2" id="t1-2-2">17.79</td></tr>
+          </tbody>
+        </table>
+        <figcaption><b>Fig. 2.</b> SIR model when <var>N</var> = 10,000, and <b>Fig. 3.</b> SIR model when <var>N</var> = 1,000,000, either side of the original from Fig. 1.</figcaption>
+      </figure>
+
+      <div class="prose">
+        <p>Adjusting the total population mainly affects the point in time at which the infected cause enough new cases to cause an outbreak (~25 days in <a class="figref" href="#figN" data-fig="figN" data-set='{"sel":2,"day":25}'>Fig. 3</a>). From the figures, the max proportion of those infected, proportion of population affected, and not affected by the outbreak look almost the same. Using Python, these values can be found. <a class="figref" href="#table1" data-fig="figN" data-set='{"table":true}'>Table I</a> shows the differences between the simulations in <a class="figref" href="#figN" data-fig="figN" data-set='{"sel":1}'>Fig. 1</a> to <a class="figref" href="#figN" data-fig="figN" data-set='{"sel":2}'>Fig. 3</a>.</p>
+        <p>From <a class="figref" href="#table1" data-fig="figN" data-set='{"table":true}'>Table I</a>, the change in the parameters with total population can be seen. Although there is some change to the values as populations are varied, the differences are not significant. This indicates that the main effect of varying total population is the time at which the outbreak happens.</p>
+      </div>
+    </div>
+
+    <!-- 4) Effect of I0 -->
+    <div class="two split" id="effect-i0">
+      <div class="prose p1">
+        <h4><span class="num">4)</span> Effect of Initial Infected Population (<var>I</var><sub>0</sub>)</h4>
+        <p>Three values of <var>I</var><sub>0</sub> were chosen to analyze the effect of the initial infected population. In <a class="figref" href="#figI0" data-fig="figI0" data-set='{"i0":50}'>Fig. 1</a>, <var>I</var><sub>0</sub> is chosen to be 50. In <a class="figref" href="#figI0" data-fig="figI0" data-set='{"i0":200}'>Fig. 4</a> and <a class="figref" href="#figI0" data-fig="figI0" data-set='{"i0":500}'>Fig. 5</a>, the effects of changing <var>I</var><sub>0</sub> to be 200 and 500 are shown.</p>
+      </div>
+      <div class="track-b">
+        <figure class="fig" id="figI0">
+          <div class="fig-top">
+            <div class="legend" id="i0-legend"></div>
+          </div>
+          <div class="plot-host" id="i0-plot"></div>
+          <div class="fig-table" id="i0-table" hidden></div>
+          <div class="field-row ticks">
+            <label for="i0-v">Initial infected <var>I</var><sub>0</sub></label>
+            <output id="i0-o" for="i0-v">50 people</output>
+            <input class="rng" type="range" id="i0-v" min="50" max="500" step="10" value="50">
+            <div class="tick-row" id="i0-ticks"></div>
+          </div>
+          <dl class="stats compact" id="i0-stats">
+            <div><dt>Peak of infections</dt><dd><output id="i0-peak">day 48</output></dd></div>
+            <div><dt>Max infected</dt><dd><output id="i0-max">17.07%</output></dd></div>
+            <div><dt>Affected</dt><dd><output id="i0-aff">82.22%</output></dd></div>
+            <div><dt>Unaffected</dt><dd><output id="i0-una">17.78%</output></dd></div>
+          </dl>
+          <figcaption class="has-tools"><span id="i0-cap"><b>Fig. 1.</b> SIR model for specified initial parameters</span><button class="btn ghost sm" type="button" id="i0-table-btn" aria-pressed="false" aria-controls="i0-table"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,44H32A12,12,0,0,0,20,56V192a20,20,0,0,0,20,20H216a20,20,0,0,0,20-20V56A12,12,0,0,0,224,44ZM44,116H76v24H44Zm56,0H212v24H100ZM212,68V92H44V68ZM44,164H76v24H44Zm56,24V164H212v24Z"/></svg><span>Data table</span></button></figcaption>
+        </figure>
+      </div>
+      <div class="prose p2">
+        <p>Adjusting the initial infected population <var>I</var><sub>0</sub>, mainly affects the time at which the outbreak occurs. The result is similar to the effects of varying <var>N</var>. If a new table like <a class="figref" href="#table1" data-fig="figN" data-set='{"table":true}'>Table I</a> was made, it would show that the change in the Table I parameters would be small. Looking at <a class="figref" href="#figI0" data-fig="figI0" data-set='{"i0":50}'>Fig. 1</a>, <a class="figref" href="#figI0" data-fig="figI0" data-set='{"i0":200}'>Fig. 4</a>, and <a class="figref" href="#figI0" data-fig="figI0" data-set='{"i0":500}'>Fig. 5</a>, the beginning of the outbreak shifts from the ~25 days in <a class="figref" href="#figI0" data-fig="figI0" data-set='{"i0":50,"day":25}'>Fig. 1</a> to practically immediately in <a class="figref" href="#figI0" data-fig="figI0" data-set='{"i0":500,"day":0}'>Fig. 5</a>.</p>
+      </div>
+    </div>
+
+    <!-- 5) Effect of beta -->
+    <div class="two split flip" id="effect-beta">
+      <div class="prose p1">
+        <h4><span class="num">5)</span> Effect of Transmission Rate (<var>β</var>)</h4>
+        <p>As discussed earlier, a key parameter in the SIR model is the transmission rate. Increasing the <var>β</var> value in the simulation will increase the likelihood of a susceptible individual becoming infected, resulting in an increase in infection rates. In <a class="figref" href="#figB" data-fig="figB" data-set='{"view":"S"}'>Fig. 6</a> to <a class="figref" href="#figB" data-fig="figB" data-set='{"view":"R"}'>Fig. 8</a>, the effect of varying the value of <var>β</var> (0.2 to 0.4, step = 0.05) is shown for each of the SIR model variables.</p>
+      </div>
+      <div class="track-b">
+        <figure class="fig" id="figB">
+          <div class="fig-top">
+            <div class="seg" role="radiogroup" aria-label="Compartment shown">
+              <label><input type="radio" name="b-view" id="b-view-s" value="S" checked><span>Susceptible</span></label>
+              <label><input type="radio" name="b-view" id="b-view-i" value="I"><span>Infected</span></label>
+              <label><input type="radio" name="b-view" id="b-view-r" value="R"><span>Recovered</span></label>
+            </div>
+          </div>
+          <div class="legend ramp" id="b-legend"></div>
+          <div class="plot-host" id="b-plot"></div>
+          <div class="fig-table" id="b-table" hidden></div>
+          <div class="field-row ticks">
+            <label for="b-v">Transmission rate <var>β</var></label>
+            <output id="b-o" for="b-v">0.30 per day</output>
+            <input class="rng" type="range" id="b-v" min="0.2" max="0.4" step="0.01" value="0.3">
+            <div class="tick-row" id="b-ticks"></div>
+          </div>
+          <dl class="stats compact" id="b-stats">
+            <div><dt><var>R</var><sub>0</sub> = <var>β</var>/<var>γ</var></dt><dd><output id="b-r0">2.10</output></dd></div>
+            <div><dt>Max infected</dt><dd><output id="b-max">17.07%</output></dd></div>
+            <div><dt>Peak of infections</dt><dd><output id="b-peak">day 48</output></dd></div>
+            <div><dt>Unaffected</dt><dd><output id="b-una">17.78%</output></dd></div>
+          </dl>
+          <figcaption class="has-tools"><span id="b-cap"><b>Fig. 6.</b> Susceptible population at varying transmission rates</span><button class="btn ghost sm" type="button" id="b-table-btn" aria-pressed="false" aria-controls="b-table"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,44H32A12,12,0,0,0,20,56V192a20,20,0,0,0,20,20H216a20,20,0,0,0,20-20V56A12,12,0,0,0,224,44ZM44,116H76v24H44Zm56,0H212v24H100ZM212,68V92H44V68ZM44,164H76v24H44Zm56,24V164H212v24Z"/></svg><span>Data table</span></button></figcaption>
+        </figure>
+      </div>
+      <div class="prose p2">
+        <p>From <a class="figref" href="#figB" data-fig="figB" data-set='{"view":"S"}'>this chart</a>, the proportion of people not affected by the outbreak can be seen. When <a class="figref" href="#figB" data-fig="figB" data-set='{"view":"S","beta":0.2}'><var>β</var> = 0.2</a>, there is a large portion of the population (~50%) who are not affected by the disease. When <var>β</var> is increased, the rate at which people are leaving this category goes up while the number of people who remain unaffected goes down. This makes sense because the rate of transmission would cause a higher rate of infection, meaning individuals transfer from <var>S</var> to <var>I</var> categories more quickly. For the example of COVID-19, a <var>β</var> = ~3.28 would lead to ~15% of the population being unaffected. The proportion of people being infected and those recovering also increase with transmission rates. The speed at which the population is being infected and recovering is also increasing. Of the three figures shown for analyzing transmission rate effects, <a class="figref" href="#figB" data-fig="figB" data-set='{"view":"I"}'>Fig. 7</a> is relevant to what many people have seen during the COVID-19 pandemic.</p>
+        <p>During the height of the COVID-19 pandemic, many governments and public health officials were advising people to practice social distancing, avoid handshaking, and to wear masks. These interventions are used to decrease the transmission rate of a disease <a class="cite" href="#ref-3">[3]</a>. When people stand close to each other, shake hands, or talk to each other without masks there is a higher risk of transmission through touch or respiratory droplets (from speaking). The interventions mentioned aim to decrease the rates of transmission to &ldquo;flatten the curve&rdquo;.</p>
+        <p>Flattening the curve refers to the broadening of the infected (<var>I</var>) curve as seen in <a class="figref" href="#figB" data-fig="figB" data-set='{"view":"I"}'>Fig. 7</a> <a class="figref act" href="#figB" data-fig="figB" data-set='{"view":"I","sweep":[0.4,0.2]}'>when <var>β</var> decreases from 0.4 to 0.2</a>. This reduces the proportion of the population which is infected at one time, spreading the number of cases over a longer period of time. When transmission rates are decreased, the outbreak may last longer than when <var>β</var> is high but there will be a lower proportion of people in the population who will become infected overall. From <a class="figref" href="#figB" data-fig="figB" data-set='{"view":"R","beta":0.2}'>Fig. 8</a>, it can clearly be seen that when <var>β</var> = 0.2, the lowest number of people are affected by the disease. From <a class="figref" href="#figB" data-fig="figB" data-set='{"view":"S","beta":0.2}'>Fig. 6</a>, a <var>β</var> = 0.2 causes there to be a higher proportion of the population who have never been infected.</p>
+        <p>A key piece of information from <a class="figref" href="#figB" data-fig="figB" data-set='{"view":"I"}'>Fig. 7</a> is the maximum proportion of the population which is affected at one time. This occurs at the maximum point of the infected curve in the SIR model. This can be used to project the load on the healthcare system during an outbreak. During COVID-19, there was a large number of people who were being infected at a time which led to hospitals becoming overcrowded. Flattening the infected curve allows hospitals to operate ideally without becoming overwhelmed so that they can provide optimal care to all patients <a class="cite" href="#ref-3">[3]</a>.</p>
+        <p>Overall, the constant <var>β</var> has a large effect on SIR rates, proportions of individuals who will be affected, and length of outbreak.</p>
+      </div>
+    </div>
+
+    <!-- 6) Effect of gamma -->
+    <div class="block" id="effect-gamma">
+      <div class="prose">
+        <h4><span class="num">6)</span> Effect of Recovery Rate (<var>γ</var>)</h4>
+        <p>The recovery rate <var>γ</var> will influence the length of time required to recover from a disease. As mentioned earlier, the reproduction number (ratio of transmission and recovery rates) will determine whether an outbreak will occur. When the reproduction rate is greater than 1, there will be an outbreak. This also means that outbreaks only occur when the transmission rate (<var>β</var>) is higher than the rate of recovery (<var>γ</var>). The effects of varying recovery rates are shown in <a class="figref" href="#figG" data-fig="figG" data-set='{"panel":"S"}'>Fig. 9</a>, <a class="figref" href="#figG" data-fig="figG" data-set='{"panel":"I"}'>Fig. 10</a>, and <a class="figref" href="#figG" data-fig="figG" data-set='{"panel":"R"}'>Fig. 11</a>. The rates chosen were in correspondence with 6, 7, 8, 9, and 10 day infectious periods which give rates of 1/6, 1/7, 1/8, 1/9, and 1/10.</p>
+      </div>
+
+      <figure class="fig fig-g" id="figG">
+        <div class="g-top">
+          <div class="g-ctl">
+            <span class="g-lab" id="g-lab">Infectious period</span>
+            <div class="seg" role="radiogroup" aria-labelledby="g-lab">
+              <label><input type="radio" name="g-per" id="g-per-6" value="6"><span>6 days</span></label>
+              <label><input type="radio" name="g-per" id="g-per-7" value="7" checked><span>7</span></label>
+              <label><input type="radio" name="g-per" id="g-per-8" value="8"><span>8</span></label>
+              <label><input type="radio" name="g-per" id="g-per-9" value="9"><span>9</span></label>
+              <label><input type="radio" name="g-per" id="g-per-10" value="10"><span>10</span></label>
+            </div>
+          </div>
+          <dl class="stats compact inline" id="g-stats">
+            <div><dt>Recovery rate <var>γ</var></dt><dd><output id="g-g">1/7 = 0.14</output></dd></div>
+            <div><dt><var>R</var><sub>0</sub></dt><dd><output id="g-r0">2.10</output></dd></div>
+            <div><dt>Max infected</dt><dd><output id="g-max">17.07%</output></dd></div>
+            <div><dt>Unaffected</dt><dd><output id="g-una">17.78%</output></dd></div>
+          </dl>
+        </div>
+        <div class="g-grid" id="g-charts">
+          <div class="g-cell" data-p="S">
+            <p class="cell-h"><b>Susceptible</b><span id="g-r-S"></span></p>
+            <div class="plot-host small" id="g-plot-S"></div>
+            <p class="cell-cap"><b>Fig. 9.</b> Susceptible population at varying recovery rates</p>
+          </div>
+          <div class="g-cell" data-p="I">
+            <p class="cell-h"><b>Infected</b><span id="g-r-I"></span></p>
+            <div class="plot-host small" id="g-plot-I"></div>
+            <p class="cell-cap"><b>Fig. 10.</b> Infected population at varying recovery rates</p>
+          </div>
+          <div class="g-cell" data-p="R">
+            <p class="cell-h"><b>Recovered</b><span id="g-r-R"></span></p>
+            <div class="plot-host small" id="g-plot-R"></div>
+            <p class="cell-cap"><b>Fig. 11.</b> Recovered population at varying recovery rates</p>
+          </div>
+        </div>
+        <div class="fig-table" id="g-table" hidden></div>
+        <figcaption class="has-tools"><span>Each panel holds five curves, one for each infectious period from 6 days (the faintest) to 10 days (the strongest). The heavier line is the period selected above.</span><button class="btn ghost sm" type="button" id="g-table-btn" aria-pressed="false" aria-controls="g-table"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,44H32A12,12,0,0,0,20,56V192a20,20,0,0,0,20,20H216a20,20,0,0,0,20-20V56A12,12,0,0,0,224,44ZM44,116H76v24H44Zm56,0H212v24H100ZM212,68V92H44V68ZM44,164H76v24H44Zm56,24V164H212v24Z"/></svg><span>Data table</span></button></figcaption>
+      </figure>
+
+      <div class="prose">
+        <p>The plots shown for the variance in recovery rate show that by increasing the recovery rate, the overall effect is positive. In <a class="figref" href="#figG" data-fig="figG" data-set='{"panel":"S"}'>Fig. 9</a>, when the recovery rate is increased, the proportion of individuals who are unaffected by the end of the outbreak increases. This is because increasing the recovery rate allows for infected individuals to recover more quickly, reducing the chances that they will infect others. In <a class="figref" href="#figG" data-fig="figG" data-set='{"panel":"I"}'>Fig. 10</a>, increasing the recovery rate causes flattening of the curve as discussed in the section about varying transmission rates. In this case, flattening is caused because individuals are infected for a shorter period of time, resulting in fast recovery leading to a lower proportion of the population being infected at any one time.</p>
+        <p>In <a class="figref" href="#figG" data-fig="figG" data-set='{"panel":"R"}'>Fig. 11</a>, the proportion of people who have been affected by the disease is shown to decrease when the recovery rate increases. Similar to the effect shown in <a class="figref" href="#figG" data-fig="figG" data-set='{"panel":"S"}'>Fig. 9</a>, when recovery rates are increased, the chances of an infected individual passing on the disease, decreases. Pandemic length is also different between varying recovery rates. When recovery is slow, the outbreak length is shorter with a higher proportion of individuals negatively affected and vice versa.</p>
+        <p>The aspects of the outbreak affected by the recovery rate are pandemic length, rates of SIR curves, proportions of people affected by the time the outbreak is finished.</p>
+      </div>
+    </div>
+
+    <!-- 7) Limitations -->
+    <div class="two split" id="limitations" data-spy="limitations">
+      <div class="prose p1">
+        <h4><span class="num">7)</span> Limitations and Model Variations</h4>
+        <p>The SIR model discussed so far became very popular due to its simplicity. It serves as a great tool for understanding general pandemic behaviour but the aspect which makes it so great is also its major drawback. The assumptions that are made in the basic version of the SIR model studied in this project are not indicative of real-world behaviour, especially in the modern age. The first issue is that the population is modelled as being constant with no population exchange <a class="cite" href="#ref-2">[2]</a>, <a class="cite" href="#ref-3">[3]</a>. In real life, populations of cities change and flow in and out. It would be possible for infected individuals to leave the population or come into the population from a different area. Although the absolute number of people in a city would not change to a statistically significant degree in a short period of time, the entry and exit of infected individuals cannot be ignored because it is such a common occurrence. For example, anyone driving to another city for work can contract or spread the disease in question to that new region.</p>
+      </div>
+      <div class="track-b">
+        <figure class="fig variants" id="figV" data-model="sir">
+          <div class="seg" role="radiogroup" aria-label="Model variant">
+            <label><input type="radio" name="v-model" id="v-model-sir" value="sir" checked><span>SIR</span></label>
+            <label><input type="radio" name="v-model" id="v-model-seir" value="seir"><span>SEIR</span></label>
+            <label><input type="radio" name="v-model" id="v-model-sirs" value="sirs"><span>SIRS</span></label>
+            <label><input type="radio" name="v-model" id="v-model-si" value="si"><span>SI</span></label>
+          </div>
+          <svg class="v-svg" viewBox="0 0 400 128" role="img" aria-labelledby="v-desc">
+            <g class="v-all">
+              <path class="v-back" d="M 200 31 C 200 76, 0 76, 0 42"/>
+              <polygon class="v-back-h" points="-6,43 0,31 6,43"/>
+              <g class="v-node n-s"><rect x="-27" y="-27" width="54" height="54" rx="12"/><text y="8">S</text></g>
+              <g class="v-node n-e"><line x1="-73" y1="0" x2="-39" y2="0"/><polygon points="-40,-6 -30,0 -40,6"/><rect x="-27" y="-27" width="54" height="54" rx="12"/><text y="8">E</text></g>
+              <g class="v-node n-i"><line x1="-73" y1="0" x2="-39" y2="0"/><polygon points="-40,-6 -30,0 -40,6"/><rect x="-27" y="-27" width="54" height="54" rx="12"/><text y="8">I</text></g>
+              <g class="v-node n-r"><line x1="-73" y1="0" x2="-39" y2="0"/><polygon points="-40,-6 -30,0 -40,6"/><rect x="-27" y="-27" width="54" height="54" rx="12"/><text y="8">R</text></g>
+            </g>
+          </svg>
+          <p class="v-desc" id="v-desc" aria-live="polite"></p>
+          <figcaption>The variations named in the text, drawn as compartments. Each arrow is a flow of people between categories.</figcaption>
+        </figure>
+      </div>
+      <div class="prose p2">
+        <p>Another key assumption that limits this model is the behaviour of diseases. In a real-life outbreak, infections are known to mutate and have a certain incubation period. For example, when someone is exposed to COVID-19 there is a period of time between exposure and when they begin to experience symptoms. This is called an incubation period and is a behaviour of many infectious diseases <a class="cite" href="#ref-7">[7]</a>. New mutations can even have different characteristics (transmission and recovery rates, incubation period). A third aspect of infectious disease behaviour which is neglected is the prospect of becoming reinfected, which is possible for many infectious diseases.</p>
+        <p>To overcome the shortcomings of the basic model studied in this report, improved models have been developed since the SIR model was first proposed in 1927. One of the most popular among variants of the SIR model is the <a class="figref" href="#figV" data-fig="figV" data-set='{"model":"seir"}'>SEIR model</a>. In this model, the typical SIR parameters are considered along with another variable <var>E</var> which represents the people who are in the incubation period (infected but no symptoms) <a class="cite" href="#ref-7">[7]</a> - <a class="cite" href="#ref-9">[9]</a>. A SEIR model would be useful for modelling a disease like COVID-19. Another model is the <a class="figref" href="#figV" data-fig="figV" data-set='{"model":"sirs"}'>SIRS model</a>, with another <var>S</var> after the <var>R</var> to indicate that this model also considers the number of people who have been infected and recovered who transition back to becoming susceptible after a period of time due to either mutation of the virus or loss of immunity <a class="cite" href="#ref-10">[10]</a>. A model named the <a class="figref" href="#figV" data-fig="figV" data-set='{"model":"si"}'>SI model</a> is also useful when studying infections which have no prospect of recovery <a class="cite" href="#ref-10">[10]</a>. An example of such an infection is the HIV virus. Other than the variations of the SIR model stated, there are more complex models which consider population dynamics (variance in regions, mixing of populations), social demographics (age), and incorporate randomness into the simulation parameters <a class="cite" href="#ref-1">[1]</a>, <a class="cite" href="#ref-10">[10]</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== III. CONCLUSIONS ============================== -->
+<section class="sec wrap" id="conclusions" data-spy="conclusions">
+  <h2 class="chapter"><span class="num">III.</span> Conclusions</h2>
+  <div class="prose closing">
+    <p>In this project, a famous infectious disease model called the Susceptible-Infected-Recovered model was studied. The model was first proposed in 1927 and rose to fame due to its simplicity. It is based on the rates of change in susceptible, infected, and recovered individuals in a population undergoing an infectious disease outbreak. It allows experts to determine information such as infection rates, number of cases, and outbreak length. The parameters of the model were varied to determine the effects on the overall behaviour of the resulting outbreak.</p>
+    <p>This model provides an oversimplified view of infectious disease behaviour due to the assumptions that are made. Key assumptions such as constant and closed populations, fixed transmission rates, and the negligence of mutations and incubation periods make this model unsuitable for accurately predicting behaviour. More complex models have since been developed. Models such as the SEIR, SIRS, and SI models take into account factors which the SIR model does not consider. Overall, the SIR model is an effective tool but cannot be used to accurately determine infection rates, or number of cases on its own. It provides a basis from which other more complex models can be built.</p>
+  </div>
+</section>
+
+<!-- ============================== REFERENCES ============================== -->
+<section class="sec wrap" id="references" data-spy="references">
+  <h2 class="chapter small">References</h2>
+  <ol class="refs">
+    <li id="ref-1"><span class="rn">[1]</span><p>J. Tolles and T. Luong, &ldquo;Modeling epidemics with compartmental models,&rdquo; <i>JAMA</i>, vol. 323, no. 24, p. 2515, Jun. 2020. <a href="https://doi.org/10.1001/jama.2020.8420" target="_blank" rel="noopener">doi:10.1001/jama.2020.8420</a></p></li>
+    <li id="ref-2"><span class="rn">[2]</span><p>The sir epidemic model, <a href="https://scipython.com/book/chapter-8-scipy/additional-examples/the-sir-epidemic-model/" target="_blank" rel="noopener">scipython.com/book/chapter-8-scipy/additional-examples/the-sir-epidemic-model/</a> (accessed Dec. 2, 2024).</p></li>
+    <li id="ref-3"><span class="rn">[3]</span><p>B. Maultsby, &ldquo;SIR Model for Epidemiology, Ordinary Differential Equations,&rdquo; YouTube, <a href="https://www.youtube.com/watch?v=f1Ewm1hyPWY" target="_blank" rel="noopener">youtube.com/watch?v=f1Ewm1hyPWY</a> (accessed Dec. 8, 2024).</p></li>
+    <li id="ref-4"><span class="rn">[4]</span><p>&ldquo;Week 2: Infectious Disease Models I,&rdquo; Center for Communicable Disease Dynamics, <a href="https://ccdd.hsph.harvard.edu/introduction-to-infectious-disease-modeling/week-2-infectious-disease-models-i/" target="_blank" rel="noopener">ccdd.hsph.harvard.edu/introduction-to-infectious-disease-modeling/week-2-infectious-disease-models-i/</a> (accessed Dec. 2, 2024).</p></li>
+    <li id="ref-5"><span class="rn">[5]</span><p>Y. Liu, A. A. Gayle, A. Wilder-Smith, and J. Rockl&ouml;v, &ldquo;The reproductive number of COVID-19 is higher compared to SARS coronavirus,&rdquo; <i>Journal of Travel Medicine</i>, vol. 27, no. 2, Feb. 2020. <a href="https://doi.org/10.1093/jtm/taaa021" target="_blank" rel="noopener">doi:10.1093/jtm/taaa021</a></p></li>
+    <li id="ref-6"><span class="rn">[6]</span><p>Chatgpt, <a href="https://chatgpt.com/" target="_blank" rel="noopener">chatgpt.com</a> (accessed Dec. 1, 2024).</p></li>
+    <li id="ref-7"><span class="rn">[7]</span><p>&ldquo;Modeling covid 19,&rdquo; Intermediate Quantitative Economics with Python, <a href="https://python.quantecon.org/sir_model.html" target="_blank" rel="noopener">python.quantecon.org/sir_model.html</a> (accessed Dec. 2, 2024).</p></li>
+    <li id="ref-8"><span class="rn">[8]</span><p>&ldquo;Simulating infectious disease spread with python: Sir and Seir Models,&rdquo; HackerNoon, <a href="https://hackernoon.com/simulating-infectious-disease-spread-with-python-sir-and-seir-models" target="_blank" rel="noopener">hackernoon.com/simulating-infectious-disease-spread-with-python-sir-and-seir-models</a> (accessed Nov. 29, 2024).</p></li>
+    <li id="ref-9"><span class="rn">[9]</span><p>An introduction to deterministic infectious disease models, <a href="https://documents1.worldbank.org/curated/en/888341625223820901/pdf/An-Introduction-to-Deterministic-Infectious-Disease-Models.pdf" target="_blank" rel="noopener">documents1.worldbank.org/curated/en/888341625223820901/pdf/An-Introduction-to-Deterministic-Infectious-Disease-Models.pdf</a> (accessed Dec. 3, 2024).</p></li>
+    <li id="ref-10"><span class="rn">[10]</span><p>Y. Cai, Y. Kang, M. Banerjee, and W. Wang, &ldquo;A stochastic SIRS epidemic model with infectious force under intervention strategies,&rdquo; <i>Journal of Differential Equations</i>, vol. 259, no. 12, pp. 7463-7502, Dec. 2015. <a href="https://doi.org/10.1016/j.jde.2015.08.024" target="_blank" rel="noopener">doi:10.1016/j.jde.2015.08.024</a></p></li>
+  </ol>
+</section>
+
+</main>
+
+<footer class="foot wrap">
+  <div class="bio">
+    <p><b>Rhydham C. Patel</b> received a Bachelor of Applied Sciences (BASc) in Nanotechnology engineering from the University of Waterloo in 2024. Currently, he is a student at the University of Western Ontario working on earning his Master of Engineering (MEng).</p>
+  </div>
+  <div class="colophon">
+    <p>This is the interactive edition of the final project report for MME9656 Dynamical Systems. The text is the report&rsquo;s. Every figure solves equations <a class="eqref" href="#eq1">(1)</a>, <a class="eqref" href="#eq6">(6)</a> and <a class="eqref" href="#eq9">(9)</a> again in your browser with a fourth-order Runge-Kutta step, and agrees with the SciPy results printed in the report to two decimal places.</p>
+    <a class="btn ghost sm" href="#top"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M208.49,120.49a12,12,0,0,1-17,0L140,69V216a12,12,0,0,1-24,0V69L64.49,120.49a12,12,0,0,1-17-17l72-72a12,12,0,0,1,17,0l72,72A12,12,0,0,1,208.49,120.49Z"/></svg><span>Back to top</span></a>
+  </div>
+</footer>
+
+<div class="pop" id="pop" role="tooltip" hidden></div>
+
+<script>
+(() => {
+'use strict';
+
+/* ------------------------------------------------------------------ helpers */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const NS = 'http://www.w3.org/2000/svg';
+const S = (tag, attrs, parent) => {
+  const e = document.createElementNS(NS, tag);
+  if (attrs) for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+};
+const H = (tag, cls, text) => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+};
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const int = (n) => Math.round(n).toLocaleString('en-US');
+const pc = (v, d = 2) => (v * 100).toFixed(d) + '%';
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+const still = () => reduce.matches;
+const easeInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+
+function tween(ms, step, done) {
+  if (still() || ms <= 0) { step(1); if (done) done(); return () => {}; }
+  let raf = 0, t0 = 0, dead = false;
+  const tick = (now) => {
+    if (dead) return;
+    if (!t0) t0 = now;
+    const x = clamp((now - t0) / ms, 0, 1);
+    step(x);
+    if (x < 1) raf = requestAnimationFrame(tick); else if (done) done();
+  };
+  raf = requestAnimationFrame(tick);
+  return () => { dead = true; cancelAnimationFrame(raf); };
+}
+
+const themeSubs = [];
+const themeChanged = () => themeSubs.forEach((f) => f());
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', themeChanged);
+new MutationObserver(themeChanged).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+function setFill(input) {
+  const min = +input.min, max = +input.max;
+  input.style.setProperty('--fill', ((+input.value - min) / (max - min) * 100).toFixed(2) + '%');
+}
+
+/* ------------------------------------------------------------------ the model
+   Equations (1), (6) and (9) of the report, written for the fractions s = S/N, i = I/N, r = R/N
+   and stepped with the classical fourth-order Runge-Kutta method. */
+const T = 200, OUT = 0.5, NP = T / OUT + 1;
+const BASE = { N: 100000, I0: 50, beta: 0.3, gamma: 1 / 7 };
+
+function integrate(p, out, sub, n) {
+  const h = out / sub, beta = p.beta, gamma = p.gamma;
+  const Sa = new Float64Array(n), Ia = new Float64Array(n), Ra = new Float64Array(n);
+  let s = (p.N - p.I0) / p.N, i = p.I0 / p.N, r = 0;
+  Sa[0] = s; Ia[0] = i; Ra[0] = r;
+  for (let k = 1; k < n; k++) {
+    for (let j = 0; j < sub; j++) {
+      const a1 = beta * s * i, b1 = gamma * i;
+      const s2 = s - 0.5 * h * a1, i2 = i + 0.5 * h * (a1 - b1);
+      const a2 = beta * s2 * i2, b2 = gamma * i2;
+      const s3 = s - 0.5 * h * a2, i3 = i + 0.5 * h * (a2 - b2);
+      const a3 = beta * s3 * i3, b3 = gamma * i3;
+      const s4 = s - h * a3, i4 = i + h * (a3 - b3);
+      const a4 = beta * s4 * i4, b4 = gamma * i4;
+      const inf = (a1 + 2 * a2 + 2 * a3 + a4) / 6, rec = (b1 + 2 * b2 + 2 * b3 + b4) / 6;
+      s -= h * inf; i += h * (inf - rec); r += h * rec;
+    }
+    Sa[k] = s; Ia[k] = i; Ra[k] = r;
+  }
+  return { S: Sa, I: Ia, R: Ra };
+}
+
+const memo = new Map();
+function solve(p) {
+  const key = p.N + '|' + p.I0 + '|' + p.beta + '|' + p.gamma;
+  const hit = memo.get(key);
+  if (hit) return hit;
+  const f = integrate(p, OUT, 5, NP);            // half-day samples, for drawing and day readouts
+  const g = integrate(p, T / 199, 10, 200);      // the report's own grid, np.linspace(0, 200, 200)
+  let maxI = 0;
+  for (let k = 0; k < 200; k++) if (g.I[k] > maxI) maxI = g.I[k];
+  let km = 0;
+  for (let k = 1; k < NP; k++) if (f.I[k] > f.I[km]) km = k;
+  let tPeak = km * OUT;
+  if (km > 0 && km < NP - 1) {
+    const a = f.I[km - 1], b = f.I[km], c = f.I[km + 1], d = a - 2 * b + c;
+    if (d < 0) tPeak = (km + 0.5 * (a - c) / d) * OUT;
+  }
+  const sol = { S: f.S, I: f.I, R: f.R, maxI, tPeak, sEnd: g.S[199], rEnd: g.R[199], R0: p.beta / p.gamma, p };
+  if (memo.size > 600) memo.clear();
+  memo.set(key, sol);
+  return sol;
+}
+const at = (arr, day) => {
+  const x = clamp(day, 0, T) / OUT, k = Math.floor(x);
+  return k >= arr.length - 1 ? arr[arr.length - 1] : arr[k] + (arr[k + 1] - arr[k]) * (x - k);
+};
+const hasPeak = (sol) => sol.tPeak > 0.75 && sol.tPeak < T - 0.75;
+const crossDay = (vals, level, falling) => {
+  for (let k = 1; k < vals.length; k++) if (falling ? vals[k] <= level : vals[k] >= level) return k * OUT;
+  return null;
+};
+
+/* ------------------------------------------------------------------ line chart */
+let uid = 0;
+function Plot(host, opt) {
+  const cfg = Object.assign({ yMax: 1, yStep: 0.2, compact: false, sticky: false, label: '', onHover: null, crossLabel: null }, opt);
+  const root = S('svg', { class: 'plot', role: 'img', 'aria-label': cfg.label }, host);
+  host.tabIndex = 0;
+  host.setAttribute('role', 'group');
+  host.setAttribute('aria-label', cfg.label + '. Left and right arrow keys step through the days.');
+  const gGrid = S('g', { class: 'grid' }, root);
+  const cid = 'pc' + (++uid);
+  const clipRect = S('rect', { x: 0, y: 0, width: 0, height: 0 }, S('clipPath', { id: cid }, root));
+  const gSer = S('g', { 'clip-path': 'url(#' + cid + ')' }, root);
+  const gMk = S('g', { class: 'mk' }, root);
+  const gCross = S('g', { class: 'cross' }, root);
+  const nodes = new Map();
+  let W = 0, Ht = 0, pw = 0, ph = 0, m = { l: 42, r: 12, t: 26, b: 42 };
+  let series = [], markers = [], cross = null, reveal = null, down = false;
+
+  const X = (d) => m.l + d / T * pw;
+  const Y = (v) => m.t + (1 - v / cfg.yMax) * ph;
+  const path = (vals) => {
+    let s = '';
+    for (let k = 0; k < vals.length; k++) s += (k ? 'L' : 'M') + X(k * OUT).toFixed(1) + ' ' + Y(vals[k]).toFixed(1);
+    return s;
+  };
+
+  function axes() {
+    gGrid.textContent = '';
+    for (let v = 0; v <= cfg.yMax + 1e-9; v += cfg.yStep) {
+      const y = Math.round(Y(v)) + 0.5;
+      const ln = S('line', { x1: m.l, x2: W - m.r, y1: y, y2: y }, gGrid);
+      if (v < 1e-9) ln.setAttribute('class', 'base');
+      S('text', { x: m.l - 8, y, dy: '.35em', 'text-anchor': 'end' }, gGrid).textContent = Math.round(v * 100) + '%';
+    }
+    const step = pw < 360 ? 50 : 25;
+    for (let d = 0; d <= T; d += step) S('text', { x: X(d), y: m.t + ph + 20, 'text-anchor': 'middle' }, gGrid).textContent = d;
+    S('text', { x: m.l + pw / 2, y: Ht - 3, 'text-anchor': 'middle' }, gGrid).textContent = 'Time (days)';
+    S('text', { x: 0, y: 11 }, gGrid).textContent = 'Proportion of population';
+  }
+
+  function drawSeries() {
+    const seen = new Set();
+    for (const s of series) {
+      seen.add(s.id);
+      let n = nodes.get(s.id);
+      if (!n) { n = {}; nodes.set(s.id, n); }
+      const d = path(s.vals);
+      if (s.area) {
+        if (!n.area) n.area = S('path', { class: 'area' });
+        n.area.setAttribute('d', d + 'L' + X(T).toFixed(1) + ' ' + Y(0).toFixed(1) + 'L' + X(0).toFixed(1) + ' ' + Y(0).toFixed(1) + 'Z');
+        n.area.style.fill = s.color;
+        gSer.appendChild(n.area);
+      } else if (n.area) { n.area.remove(); n.area = null; }
+      if (s.halo) {
+        if (!n.halo) n.halo = S('path', { class: 'halo' });
+        n.halo.setAttribute('d', d);
+        n.halo.setAttribute('stroke-width', (s.w || 2) + 4);
+        gSer.appendChild(n.halo);
+      } else if (n.halo) { n.halo.remove(); n.halo = null; }
+      if (!n.line) n.line = S('path', { class: 'ln' });
+      n.line.setAttribute('d', d);
+      n.line.setAttribute('stroke-width', s.w || 2);
+      n.line.style.stroke = s.color;
+      gSer.appendChild(n.line);
+    }
+    for (const [k, n] of nodes) {
+      if (seen.has(k)) continue;
+      if (n.line) n.line.remove();
+      if (n.halo) n.halo.remove();
+      if (n.area) n.area.remove();
+      nodes.delete(k);
+    }
+  }
+
+  function drawMarkers() {
+    gMk.textContent = '';
+    for (const k of markers) {
+      if (reveal != null && k.day > reveal) continue;
+      const x = X(k.day), y = Y(k.v);
+      if (k.callout) {
+        // a dashed guide from the peak to the axis (or to the right edge), labelled only where no curve runs through the label
+        const right = k.callout === 'right';
+        S('line', { class: 'guide', x1: right ? x : m.l, x2: right ? W - m.r : x, y1: y, y2: y }, gMk);
+        S('circle', { cx: x, cy: y, r: 4 }, gMk).style.fill = k.color;
+        const tw = k.text.length * 6.4, below = !right && m.t + ph - y > 24;
+        const x0 = right ? W - m.r - 4 - tw : m.l + 6, y0 = below ? y + 4 : y - 18, y1 = y0 + 14;
+        let clear = right ? x < x0 - 12 : x > x0 + tw + 10;
+        for (const s of series) {
+          if (!clear) break;
+          if (!s.track) continue;
+          for (let px = x0 - 4; px <= x0 + tw + 4; px += 4) {
+            const yy = Y(at(s.vals, (px - m.l) / pw * T));
+            if (yy > y0 - 3 && yy < y1 + 3) { clear = false; break; }
+          }
+        }
+        if (clear) S('text', { x: right ? W - m.r - 4 : x0, y: y1 - 3, 'text-anchor': right ? 'end' : 'start' }, gMk).textContent = k.text;
+        continue;
+      }
+      if (k.dot !== false) S('circle', { cx: x, cy: y, r: 4 }, gMk).style.fill = k.color;
+      if (k.text) {
+        const flip = k.anchor ? k.anchor === 'end' : x > W - m.r - (k.room || 110);
+        const t = S('text', { x: x + (k.dx != null ? k.dx : (flip ? -9 : 9)), y: y + (k.dy != null ? k.dy : -9), 'text-anchor': flip ? 'end' : (k.anchor || 'start') }, gMk);
+        if (k.sym) S('tspan', { class: 'sym' }, t).textContent = k.sym;
+        S('tspan', null, t).textContent = k.text;
+      }
+    }
+  }
+
+  function drawCross() {
+    gCross.textContent = '';
+    if (cross == null || !pw) return;
+    const x = Math.round(X(cross)) + 0.5;
+    S('line', { class: 'v', x1: x, x2: x, y1: m.t, y2: m.t + ph }, gCross);
+    let top = null;
+    for (const s of series) {
+      if (!s.track) continue;
+      const v = at(s.vals, cross);
+      if (v > cfg.yMax * 1.002) continue;
+      S('circle', { cx: X(cross), cy: Y(v), r: 4 }, gCross).style.fill = s.color;
+      if (top == null || v > top) top = v;
+    }
+    if (cfg.crossLabel && top != null) {
+      const right = X(cross) > W - m.r - 64;
+      const t = S('text', { class: 'lbl', x: X(cross) + (right ? -9 : 9), y: Math.max(m.t + 10, Y(top) - 9), 'text-anchor': right ? 'end' : 'start' }, gCross);
+      t.textContent = cfg.crossLabel(cross);
+    }
+    const label = 'Day ' + Math.round(cross), tw = label.length * 6.7 + 16;
+    const tx = clamp(X(cross), m.l + tw / 2 - 6, W - m.r - tw / 2 + 6);
+    const tag = S('g', { class: 'tag' }, gCross);
+    S('rect', { x: tx - tw / 2, y: m.t + ph + 6.5, width: tw, height: 19, rx: 9.5 }, tag);
+    S('text', { x: tx, y: m.t + ph + 20, 'text-anchor': 'middle' }, tag).textContent = label;
+  }
+
+  function setClip() {
+    clipRect.setAttribute('y', m.t - 4);
+    clipRect.setAttribute('height', ph + 8);
+    clipRect.setAttribute('width', Math.max(0, reveal == null ? W : X(reveal)));
+  }
+
+  function layout() {
+    const w = host.clientWidth, h = host.clientHeight;
+    if (!w || !h) return;
+    W = w; Ht = h;
+    m = { l: 42, r: cfg.compact ? 8 : 14, t: 26, b: 42 };
+    pw = W - m.l - m.r; ph = Ht - m.t - m.b;
+    root.setAttribute('viewBox', '0 0 ' + W + ' ' + Ht);
+    axes(); drawSeries(); setClip(); drawMarkers(); drawCross();
+  }
+
+  const dayAt = (e) => {
+    const r = root.getBoundingClientRect();
+    return clamp(Math.round((e.clientX - r.left - m.l) / pw * T), 0, T);
+  };
+  const hover = (d) => { cross = d; drawCross(); if (cfg.onHover) cfg.onHover(d); };
+  root.addEventListener('pointerdown', (e) => { down = true; hover(dayAt(e)); });
+  root.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' || down) hover(dayAt(e)); });
+  root.addEventListener('pointerup', () => { down = false; });
+  root.addEventListener('pointercancel', () => { down = false; });
+  root.addEventListener('pointerleave', (e) => { down = false; if (e.pointerType === 'mouse' && !cfg.sticky) hover(null); });
+  host.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      const step = (e.shiftKey ? 10 : 1) * (e.key === 'ArrowLeft' ? -1 : 1);
+      hover(clamp((cross == null ? 48 : Math.round(cross)) + step, 0, T));
+      e.preventDefault();
+    } else if (e.key === 'Home') { hover(0); e.preventDefault(); }
+    else if (e.key === 'End') { hover(T); e.preventDefault(); }
+    else if (e.key === 'Escape' && !cfg.sticky) hover(null);
+  });
+
+  if ('ResizeObserver' in window) new ResizeObserver(layout).observe(host); else window.addEventListener('resize', layout);
+  layout();
+
+  return {
+    host,
+    setSeries(list) { series = list; if (W) { drawSeries(); drawCross(); } },
+    setMarkers(list) { markers = list; if (W) drawMarkers(); },
+    setCross(d) { cross = d; if (W) drawCross(); },
+    setReveal(d) { reveal = d; if (W) { setClip(); drawMarkers(); } },
+    setScale(yMax, yStep) { if (cfg.yMax === yMax) return; cfg.yMax = yMax; cfg.yStep = yStep; if (W) layout(); },
+    get day() { return cross; },
+  };
+}
+
+/* legend whose entries can carry the values under the crosshair */
+function Legend(el, items) {
+  el.textContent = '';
+  const vals = {}, nodes = {};
+  for (const it of items) {
+    const s = H('span', 'it'), k = H('i', 'lk');
+    k.style.borderColor = it.color;
+    s.append(k, H('span', '', it.name));
+    if (it.value !== false) { vals[it.key] = H('b'); s.append(vals[it.key]); }
+    nodes[it.key] = s;
+    el.append(s);
+  }
+  return {
+    vals, nodes,
+    read(sol, d) {
+      for (const k of ['S', 'I', 'R']) if (vals[k]) vals[k].textContent = d == null ? '' : pc(at(sol[k], d));
+    },
+  };
+}
+
+function dataTable(el, caption, head, rows) {
+  el.textContent = '';
+  const t = H('table', 'dt');
+  t.append(H('caption', '', caption));
+  const tr = H('tr');
+  head.forEach((h) => { const th = H('th', '', h); th.scope = 'col'; tr.append(th); });
+  const thead = H('thead'); thead.append(tr); t.append(thead);
+  const tb = H('tbody');
+  rows.forEach((r) => {
+    const row = H('tr');
+    if (r.on) row.dataset.on = '1';
+    r.cells.forEach((c) => row.append(H('td', '', c)));
+    tb.append(row);
+  });
+  t.append(tb);
+  el.append(t);
+}
+function tableToggle(btn, tableEl, hide, render, onToggle) {
+  const isOn = () => btn.getAttribute('aria-pressed') === 'true';
+  btn.addEventListener('click', () => {
+    const on = !isOn();
+    btn.setAttribute('aria-pressed', String(on));
+    btn.querySelector('span').textContent = on ? 'Chart' : 'Data table';
+    tableEl.hidden = !on;
+    hide.forEach((n) => { n.hidden = on; });
+    if (onToggle) onToggle(on);
+    if (on) render();
+  });
+  return isOn;
+}
+const dayRows = (sol) => {
+  const rows = [];
+  for (let d = 0; d <= T; d += 25) rows.push({ cells: [String(d), (at(sol.S, d) * 100).toFixed(2), (at(sol.I, d) * 100).toFixed(2), (at(sol.R, d) * 100).toFixed(2)] });
+  return rows;
+};
+const SIR_ITEMS = [
+  { key: 'S', name: 'Susceptible', color: 'var(--s)' },
+  { key: 'I', name: 'Infected', color: 'var(--i)' },
+  { key: 'R', name: 'Recovered', color: 'var(--r)' },
+];
+const sirSeries = (sol) => [
+  { id: 'S', vals: sol.S, color: 'var(--s)', track: true },
+  { id: 'I', vals: sol.I, color: 'var(--i)', track: true, area: true },
+  { id: 'R', vals: sol.R, color: 'var(--r)', track: true },
+];
+const ghostSeries = (sol) => [
+  { id: 'gS', vals: sol.S, color: 'var(--ghost)', w: 1.25 },
+  { id: 'gI', vals: sol.I, color: 'var(--ghost)', w: 1.25 },
+  { id: 'gR', vals: sol.R, color: 'var(--ghost)', w: 1.25 },
+];
+
+/* ------------------------------------------------------------------ figures registry */
+const figs = {};
+const navH = () => ($('.nav') ? $('.nav').offsetHeight : 60);
+function bring(el, after) {
+  const r = el.getBoundingClientRect(), vh = window.innerHeight, top = navH() + 12;
+  const fits = r.height <= vh - top - 12;
+  const seen = fits ? (r.top >= top - 4 && r.bottom <= vh + 4) : (r.top < vh * 0.4 && r.bottom > vh * 0.6);
+  if (!seen) el.scrollIntoView({ behavior: still() ? 'auto' : 'smooth', block: fits ? 'center' : 'start' });
+  el.classList.remove('flash');
+  void el.offsetWidth;
+  el.classList.add('flash');
+  if (after) setTimeout(after, seen || still() ? 0 : 700);
+}
+
+/* ------------------------------------------------------------------ hero: the town as 2,000 dots */
+function heroField() {
+  const sol = solve(BASE), N = BASE.N, n = 2000;
+  const cv = $('#hero-canvas'), ctx = cv.getContext('2d');
+  const btn = $('#hero-play'), input = $('#hero-t'), track = $('.scrub-track'), head = $('.scrub-head'), mini = $('#hero-mini');
+  const dayEl = $('#hero-day'), sEl = $('#hero-s'), iEl = $('#hero-i'), rEl = $('#hero-r');
+
+  const px = new Float32Array(n), py = new Float32Array(n);
+  const GA = Math.PI * (3 - Math.sqrt(5));
+  for (let k = 0; k < n; k++) {
+    const r = Math.sqrt((k + 0.5) / n), a = k * GA;
+    px[k] = r * Math.cos(a); py[k] = r * Math.sin(a);
+  }
+  // a fixed shuffle decides the order in which dots are infected: well mixed, so no spatial pattern
+  const rank = new Uint16Array(n);
+  for (let k = 0; k < n; k++) rank[k] = k;
+  let seed = 9656;
+  const rnd = () => {
+    seed = (seed + 0x6D2B79F5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  for (let k = n - 1; k > 0; k--) {
+    const j = Math.floor(rnd() * (k + 1)), tmp = rank[k];
+    rank[k] = rank[j]; rank[j] = tmp;
+  }
+  // the day each dot turns infected, and the day it recovers, read off the solved curves
+  const tInf = new Float32Array(n).fill(Infinity), tRec = new Float32Array(n).fill(Infinity);
+  let a = 0, b = 0, pe = 0, pr = 0;
+  for (let k = 0; k < NP; k++) {
+    const ever = (1 - sol.S[k]) * n, rec = sol.R[k] * n;
+    while (a < n && ever >= a + 0.5) { tInf[a] = k === 0 ? 0 : (k - 1 + (a + 0.5 - pe) / (ever - pe)) * OUT; a++; }
+    while (b < n && rec >= b + 0.5) { tRec[b] = k === 0 ? 0 : (k - 1 + (b + 0.5 - pr) / (rec - pr)) * OUT; b++; }
+    pe = ever; pr = rec;
+  }
+
+  const state = { t: 0 };
+  let theme = null, size = 0, dpr = 1;
+  const readTheme = () => {
+    const cs = getComputedStyle(document.documentElement);
+    theme = { s: cs.getPropertyValue('--s').trim(), i: cs.getPropertyValue('--i').trim(), r: cs.getPropertyValue('--r').trim(), glow: parseFloat(cs.getPropertyValue('--glow')) || 0 };
+  };
+
+  function draw() {
+    if (size < 80) return;
+    if (!theme) readTheme();
+    const t = state.t, R = size / 2 - 7, c = size / 2, u = R * Math.sqrt(Math.PI / n) * 0.5;
+    const rs = u * 0.37, ri = u * 0.74, rr = u * 0.52, TAU = 6.2832;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, size, size);
+    ctx.fillStyle = theme.s;
+    ctx.beginPath();
+    for (let j = 0; j < n; j++) {
+      if (t >= tInf[rank[j]]) continue;
+      const x = c + px[j] * R, y = c + py[j] * R;
+      ctx.moveTo(x + rs, y); ctx.arc(x, y, rs, 0, TAU);
+    }
+    ctx.fill();
+    ctx.strokeStyle = theme.r; ctx.lineWidth = Math.max(1, u * 0.25);
+    ctx.beginPath();
+    for (let j = 0; j < n; j++) {
+      if (t < tRec[rank[j]]) continue;
+      const x = c + px[j] * R, y = c + py[j] * R;
+      ctx.moveTo(x + rr, y); ctx.arc(x, y, rr, 0, TAU);
+    }
+    ctx.stroke();
+    for (let pass = theme.glow > 0 ? 0 : 1; pass < 2; pass++) {
+      ctx.fillStyle = theme.i;
+      ctx.globalAlpha = pass === 0 ? theme.glow : 1;
+      ctx.beginPath();
+      for (let j = 0; j < n; j++) {
+        const k = rank[j], ti = tInf[k];
+        if (t < ti || t >= tRec[k]) continue;
+        const x = c + px[j] * R, y = c + py[j] * R;
+        const r = ri * (1 + 0.6 * Math.exp(-(t - ti) / 2.2)) * (pass === 0 ? 2.3 : 1);
+        ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, TAU);
+      }
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function readout() {
+    const d = state.t, day = Math.round(d);
+    dayEl.textContent = day;
+    sEl.textContent = int(at(sol.S, d) * N);
+    iEl.textContent = int(at(sol.I, d) * N);
+    rEl.textContent = int(at(sol.R, d) * N);
+    head.style.left = (d / T * 100).toFixed(3) + '%';
+    input.value = day;
+    input.setAttribute('aria-valuetext', 'Day ' + day);
+  }
+
+  function fit() {
+    const w = cv.clientWidth;
+    if (!w) return;
+    dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    size = w;
+    cv.width = Math.round(w * dpr); cv.height = Math.round(w * dpr);
+    draw();
+  }
+  function drawMini() {
+    const w = track.clientWidth, h = track.clientHeight;
+    if (!w) return;
+    mini.textContent = '';
+    mini.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+    for (const [key, col] of [['S', 'var(--s)'], ['R', 'var(--r)'], ['I', 'var(--i)']]) {
+      let d = '';
+      for (let k = 0; k < NP; k += 2) d += (k ? 'L' : 'M') + (k * OUT / T * w).toFixed(1) + ' ' + (5 + (1 - sol[key][k]) * (h - 10)).toFixed(1);
+      S('path', { d }, mini).style.stroke = col;
+    }
+  }
+
+  let raf = 0, last = 0, playing = false, inView = true, wanted = false;
+  const SPEED = T / 16;
+  function frame(now) {
+    if (!playing) return;
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    state.t = Math.min(T, state.t + dt * SPEED);
+    draw(); readout();
+    if (state.t >= T) { wanted = false; setPlaying(false); return; }
+    raf = requestAnimationFrame(frame);
+  }
+  function setPlaying(on) {
+    playing = on;
+    cancelAnimationFrame(raf);
+    btn.dataset.on = on ? '1' : '0';
+    btn.setAttribute('aria-label', on ? 'Pause the outbreak' : (state.t >= T ? 'Replay the outbreak' : 'Play the outbreak'));
+    if (on) {
+      if (state.t >= T) state.t = 0;
+      last = performance.now();
+      raf = requestAnimationFrame(frame);
+    }
+  }
+  btn.addEventListener('click', () => { wanted = !playing; setPlaying(!playing); });
+
+  let drag = false;
+  const seek = (e) => {
+    const r = track.getBoundingClientRect();
+    state.t = clamp((e.clientX - r.left) / r.width, 0, 1) * T;
+    draw(); readout();
+  };
+  track.addEventListener('pointerdown', (e) => { wanted = false; setPlaying(false); drag = true; try { track.setPointerCapture(e.pointerId); } catch (err) { /* synthetic pointer */ } seek(e); });
+  track.addEventListener('pointermove', (e) => { if (drag) seek(e); });
+  track.addEventListener('pointerup', () => { drag = false; });
+  track.addEventListener('pointercancel', () => { drag = false; });
+  input.addEventListener('input', () => { wanted = false; setPlaying(false); state.t = +input.value; draw(); readout(); });
+
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(fit).observe(cv);
+    new ResizeObserver(drawMini).observe(track);
+  } else { window.addEventListener('resize', () => { fit(); drawMini(); }); }
+  themeSubs.push(() => { theme = null; draw(); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((es) => {
+      inView = es[0].isIntersecting;
+      if (!inView && playing) setPlaying(false);
+      else if (inView && wanted && !playing) setPlaying(true);
+    }, { threshold: 0.15 }).observe(cv);
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && playing) setPlaying(false);
+    else if (!document.hidden && wanted && inView && !playing) setPlaying(true);
+  });
+
+  if (still()) state.t = 48;
+  fit(); drawMini(); readout();
+  if (!still()) { wanted = true; setTimeout(() => { if (wanted && inView && !document.hidden) setPlaying(true); }, 650); }
+}
+
+/* ------------------------------------------------------------------ equations: tanks and pipes */
+function tanksFig() {
+  const root = $('#tanks'), sol = solve(BASE), N = BASE.N, beta = BASE.beta, gamma = BASE.gamma;
+  const slider = $('#tk-t'), dayEl = $('#tk-day'), btn = $('#tk-play');
+  let fmax = 0;
+  for (let k = 0; k < NP; k++) fmax = Math.max(fmax, beta * sol.S[k] * sol.I[k], gamma * sol.I[k]);
+  const tank = {};
+  $$('.tank', root).forEach((g) => { tank[g.dataset.c] = { fill: $('.tank-fill', g), top: $('.tank-top', g), val: $('.tank-val', g) }; });
+  const pipe = {};
+  $$('.pipe', root).forEach((g) => { pipe[g.dataset.flow] = { l: $('.pipe-l', g), m: $('.pipe-m', g), h: $('.pipe-h', g), tip: +$('.pipe-l', g).getAttribute('x2') + 9 }; });
+  const out = { inf: $('#tk-inf'), rec: $('#tk-rec') };
+
+  function setPipe(k, f) {
+    const p = pipe[k], x = f / fmax, w = 1.5 + 9.5 * x, hh = Math.max(6.5, w / 2 + 3.5);
+    p.l.style.strokeWidth = w.toFixed(2) + 'px';
+    p.m.style.opacity = x > 0.16 ? 0.9 : 0;
+    p.h.setAttribute('points', (p.tip - 10) + ',' + (122 - hh).toFixed(1) + ' ' + p.tip + ',122 ' + (p.tip - 10) + ',' + (122 + hh).toFixed(1));
+    out[k].textContent = int(f * N);
+  }
+  function draw(day) {
+    const v = { S: at(sol.S, day), I: at(sol.I, day), R: at(sol.R, day) };
+    for (const c in tank) {
+      const h = 140 * v[c];
+      tank[c].fill.setAttribute('y', (140 - h).toFixed(2));
+      tank[c].fill.setAttribute('height', h.toFixed(2));
+      tank[c].top.setAttribute('y', (140 - h).toFixed(2));
+      tank[c].top.style.opacity = v[c] > 0.004 ? 1 : 0;
+      tank[c].val.textContent = pc(v[c]);
+    }
+    setPipe('inf', beta * v.S * v.I);
+    setPipe('rec', gamma * v.I);
+    dayEl.textContent = 'Day ' + Math.round(day);
+  }
+
+  let stop = null;
+  const setBtn = (on) => { btn.dataset.on = on ? '1' : '0'; btn.setAttribute('aria-label', on ? 'Pause the diagram' : 'Play the outbreak in the diagram'); };
+  const halt = () => { if (stop) { stop(); stop = null; } setBtn(false); };
+  btn.addEventListener('click', () => {
+    if (stop) { halt(); return; }
+    const from = +slider.value >= T ? 0 : +slider.value;
+    setBtn(true);
+    stop = tween((T - from) / T * 14000, (x) => {
+      const d = from + (T - from) * x;
+      slider.value = Math.round(d); setFill(slider); draw(d);
+    }, () => { stop = null; setBtn(false); });
+  });
+  slider.addEventListener('input', () => { halt(); setFill(slider); draw(+slider.value); });
+
+  // point at a term in an equation, or at a row of the key, to find its pipe
+  let pinned = '';
+  const terms = $$('.term[data-flow]'), rows = $$('.flow', root);
+  const setHl = (k) => {
+    root.dataset.hl = k || '';
+    terms.forEach((t) => { t.dataset.on = k && t.dataset.flow === k ? '1' : '0'; });
+    rows.forEach((r) => { r.dataset.on = k && r.dataset.flow === k ? '1' : '0'; });
+  };
+  terms.concat(rows).forEach((t) => {
+    t.addEventListener('pointerenter', () => setHl(t.dataset.flow));
+    t.addEventListener('pointerleave', () => setHl(pinned));
+    t.addEventListener('focus', () => setHl(t.dataset.flow));
+    t.addEventListener('blur', () => setHl(pinned));
+    t.addEventListener('click', () => { pinned = pinned === t.dataset.flow ? '' : t.dataset.flow; setHl(pinned); });
+  });
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => { if (e.isIntersecting) root.dataset.focus = e.target.dataset.focus; });
+    }, { rootMargin: '-30% 0px -55% 0px' });
+    $$('.eqsec').forEach((s) => io.observe(s));
+  }
+  setFill(slider); draw(+slider.value);
+}
+
+/* ------------------------------------------------------------------ reproduction number */
+function r0Fig() {
+  const bEl = $('#r0-beta'), pEl = $('#r0-per'), lineEl = $('#r0-line'), reset = $('#r0-reset');
+  let sol = null, r0 = 2.1;
+  const plot = Plot($('#r0-plot'), {
+    yMax: 0.5, yStep: 0.1, compact: true,
+    label: 'Infected proportion of the population over 200 days for the chosen transmission rate and infectious period',
+    crossLabel: (d) => pc(at(sol.I, d), 1),
+  });
+
+  function drawLine() {
+    const w = lineEl.clientWidth, h = lineEl.clientHeight;
+    if (!w) return;
+    lineEl.textContent = '';
+    const sv = S('svg', { viewBox: '0 0 ' + w + ' ' + h, role: 'img', 'aria-label': 'Scale of the reproduction number from 0 to 5. The threshold for an outbreak is 1. This study uses 2.1, and the mean for COVID-19 is 3.28.' }, lineEl);
+    const x = (v) => 10 + clamp(v, 0, 5) / 5 * (w - 20), y = 34;
+    S('line', { class: 'ax', x1: x(0), x2: x(5), y1: y, y2: y }, sv);
+    S('line', { class: 'ax on', x1: x(0), x2: x(r0), y1: y, y2: y }, sv);
+    for (let v = 0; v <= 5; v++) {
+      S('line', { class: v === 1 ? 'th' : 'tk', x1: x(v), x2: x(v), y1: y - (v === 1 ? 12 : 4), y2: y + (v === 1 ? 12 : 4) }, sv);
+      S('text', { x: x(v), y: y + 26, 'text-anchor': 'middle' }, sv).textContent = v;
+    }
+    S('text', { class: 'zone', x: x(1) - 7, y: y - 16, 'text-anchor': 'end' }, sv).textContent = 'No outbreak';
+    S('text', { class: 'zone', x: x(1) + 7, y: y - 16 }, sv).textContent = 'Outbreak';
+    const refs = [[2.1, 'This study, 2.1', 'end'], [3.28, w < 360 ? 'COVID-19, 3.28' : 'COVID-19 mean, 3.28', 'start']];
+    for (const [v, label, anchor] of refs) {
+      const g = S('g', { class: 'ref' }, sv);
+      S('line', { x1: x(v), x2: x(v), y1: y + 4, y2: y + 42 }, g);
+      S('text', { x: x(v) + (anchor === 'end' ? -6 : 6), y: y + 46, 'text-anchor': anchor }, g).textContent = label;
+    }
+    S('circle', { class: 'hd', cx: x(r0), cy: y, r: 7.5 }, sv);
+  }
+
+  function update() {
+    const beta = +bEl.value, per = +pEl.value;
+    r0 = beta * per;
+    sol = solve({ N: BASE.N, I0: BASE.I0, beta, gamma: 1 / per });
+    setFill(bEl); setFill(pEl);
+    $('#r0-beta-o').textContent = beta.toFixed(2) + ' per day';
+    $('#r0-per-o').textContent = per + (per === 1 ? ' day' : ' days');
+    $('#r0-val').textContent = r0.toFixed(2);
+    $('#r0-verdict').textContent = Math.abs(r0 - 1) < 1e-9 ? 'Exactly 1, the threshold between the two cases.'
+      : r0 > 1 ? 'Greater than 1, so an outbreak occurs.' : 'Less than 1, so an outbreak does not occur.';
+    plot.setSeries([{ id: 'I', vals: sol.I, color: 'var(--i)', track: true, area: true }]);
+    plot.setMarkers(hasPeak(sol) && sol.maxI > 0.01 ? [{ day: sol.tPeak, v: at(sol.I, sol.tPeak), color: 'var(--i)', text: 'Peak ' + pc(sol.maxI, 1) }] : []);
+    reset.disabled = beta === 0.3 && per === 7;
+    drawLine();
+  }
+  bEl.addEventListener('input', update);
+  pEl.addEventListener('input', update);
+  reset.addEventListener('click', () => { bEl.value = 0.3; pEl.value = 7; update(); });
+  if ('ResizeObserver' in window) new ResizeObserver(drawLine).observe(lineEl);
+  update();
+  figs.figR0 = { el: $('#figR0'), set() {} };
+}
+
+/* ------------------------------------------------------------------ Fig. 1: baseline and sandbox */
+function fig1() {
+  const fig = $('#fig1');
+  const el = { n: $('#f1-n'), i0: $('#f1-i0'), beta: $('#f1-beta'), per: $('#f1-per') };
+  const DEF = { n: 5, i0: 50, beta: 0.3, per: 7 };
+  const playBtn = $('#f1-play'), reset = $('#f1-reset'), cap = $('#f1-cap');
+  const leg = Legend($('#f1-legend'), SIR_ITEMS.concat([{ key: 'G', name: 'Report values', color: 'var(--ghost)', value: false }]));
+  let sol = solve(BASE), day = null, reveal = null, stop = null, played = false;
+  const plot = Plot($('#f1-plot'), {
+    label: 'Line chart of the susceptible, infected and recovered proportions of the population over 200 days',
+    onHover: (d) => { day = d; readout(); },
+  });
+  const niceN = (x) => { const f = Math.pow(10, Math.floor(Math.log10(x)) - 1); return Math.round(x / f) * f; };
+  const params = () => {
+    const N = niceN(Math.pow(10, +el.n.value)), per = +el.per.value;
+    return { N, I0: Math.min(+el.i0.value, N / 2), beta: +el.beta.value, gamma: 1 / per, per };
+  };
+  const isDef = () => +el.n.value === DEF.n && +el.i0.value === DEF.i0 && +el.beta.value === DEF.beta && +el.per.value === DEF.per;
+
+  function readout() { leg.read(sol, day != null ? day : reveal); }
+  const isTable = tableToggle($('#f1-table-btn'), $('#f1-table'), [$('#f1-plot')], renderTable, (on) => { if (on && stop) halt(); playBtn.disabled = on; });
+  function renderTable() {
+    dataTable($('#f1-table'), 'Proportion of the population in each category, in percent', ['Day', 'Susceptible', 'Infected', 'Recovered'], dayRows(sol));
+  }
+
+  function update() {
+    const p = params(), def = isDef();
+    sol = solve(p);
+    Object.values(el).forEach(setFill);
+    plot.setSeries((def ? [] : ghostSeries(solve(BASE))).concat(sirSeries(sol)));
+    plot.setMarkers(hasPeak(sol) ? [{ callout: true, day: sol.tPeak, v: at(sol.I, sol.tPeak), color: 'var(--i)', text: 'Peak ' + pc(sol.maxI) }] : []);
+    $('#f1-n-o').textContent = int(p.N);
+    $('#f1-i0-o').textContent = int(p.I0);
+    $('#f1-beta-o').textContent = p.beta.toFixed(2);
+    $('#f1-per-o').textContent = p.per + ' days';
+    $('#f1-s0').textContent = int(p.N - p.I0);
+    $('#f1-g').textContent = '1/' + p.per + ' = ' + p.gamma.toFixed(3);
+    $('#f1-max').textContent = pc(sol.maxI);
+    $('#f1-max-s').textContent = hasPeak(sol) ? 'on day ' + Math.round(sol.tPeak) : (sol.tPeak <= 0.75 ? 'on day 0, infections only fall' : 'still rising on day 200');
+    $('#f1-aff').textContent = pc(sol.rEnd);
+    $('#f1-una').textContent = pc(sol.sEnd);
+    $('#f1-r0').textContent = sol.R0.toFixed(2);
+    $('#f1-r0-s').textContent = Math.abs(sol.R0 - 1) < 1e-9 ? 'at the threshold' : sol.R0 > 1 ? 'an outbreak occurs' : 'no outbreak occurs';
+    leg.nodes.G.hidden = def;
+    reset.disabled = def;
+    cap.textContent = '';
+    cap.append(H('b', '', 'Fig. 1.'), document.createTextNode(def ? ' SIR model for specified initial parameters' : ' SIR model with your parameters. The grey curves are the report’s.'));
+    readout();
+    if (isTable()) renderTable();
+  }
+
+  function setPlayBtn(on) { playBtn.querySelector('.lab').textContent = on ? 'Stop' : 'Play'; playBtn.dataset.on = on ? '1' : '0'; }
+  function halt() {
+    if (stop) { stop(); stop = null; }
+    reveal = null; plot.setReveal(null); plot.setCross(null); setPlayBtn(false); readout();
+  }
+  function play() {
+    if (stop) stop();
+    played = true; day = null;
+    setPlayBtn(true);
+    stop = tween(5600, (x) => {
+      reveal = x * T;
+      plot.setReveal(reveal); plot.setCross(reveal); readout();
+    }, () => { stop = null; halt(); });
+  }
+  playBtn.addEventListener('click', () => { if (stop) halt(); else play(); });
+  Object.values(el).forEach((i) => i.addEventListener('input', () => { if (stop) halt(); update(); }));
+  function toDefaults() { el.n.value = DEF.n; el.i0.value = DEF.i0; el.beta.value = DEF.beta; el.per.value = DEF.per; update(); }
+  reset.addEventListener('click', () => { if (stop) halt(); toDefaults(); });
+
+  if ('IntersectionObserver' in window && !still()) {
+    const io = new IntersectionObserver((es) => {
+      if (es[0].isIntersecting && !played) { play(); io.disconnect(); }
+    }, { threshold: 0.6 });
+    io.observe($('#f1-plot'));
+  }
+  update();
+  figs.fig1 = {
+    el: fig,
+    set(o) {
+      if (o.reset && !isDef()) { if (stop) halt(); toDefaults(); }
+      if (o.play && !stop) play();
+      if (o.day != null) { if (stop) halt(); day = o.day; plot.setCross(day); readout(); }
+    },
+  };
+}
+
+/* ------------------------------------------------------------------ effect of N: three towns, one day */
+function figN() {
+  const fig = $('#figN'), Ns = [10000, 100000, 1000000];
+  const sols = Ns.map((N) => solve(Object.assign({}, BASE, { N })));
+  Legend($('#n-legend'), SIR_ITEMS.map((i) => Object.assign({ value: false }, i)));
+  const cells = $$('.n-cell', fig), table = $('#table1');
+  let day = 48;
+  const plots = Ns.map((N, k) => Plot($('#n-plot-' + k), {
+    compact: true, sticky: true,
+    label: 'SIR curves for a population of ' + int(N),
+    onHover: (d) => { if (d != null) setDay(d, k); },
+  }));
+  function readout() {
+    $('#n-day').textContent = Math.round(day);
+    sols.forEach((s, k) => {
+      const r = $('#n-r-' + k);
+      r.textContent = '';
+      for (const c of ['S', 'I', 'R']) {
+        const sp = H('span');
+        sp.append(H('i', 'lk lk-' + c.toLowerCase()), document.createTextNode(pc(at(s[c], day), 1)));
+        r.append(sp);
+      }
+    });
+  }
+  function setDay(d, from) {
+    day = d;
+    plots.forEach((p, k) => { if (k !== from) p.setCross(d); });
+    readout();
+  }
+  function select(k) {
+    cells.forEach((c) => { c.dataset.on = +c.dataset.k === k ? '1' : '0'; });
+    $$('[data-k]', table).forEach((c) => { c.dataset.on = +c.dataset.k === k ? '1' : '0'; });
+  }
+  sols.forEach((s, k) => {
+    plots[k].setSeries(sirSeries(s));
+    plots[k].setMarkers([{ day: s.tPeak, v: at(s.I, s.tPeak), color: 'var(--i)' }]);
+    plots[k].setCross(day);
+    $('#n-pk-' + k).textContent = 'peak on day ' + Math.round(s.tPeak);
+    $('#t1-0-' + k).textContent = (s.maxI * 100).toFixed(2);
+    $('#t1-1-' + k).textContent = (s.rEnd * 100).toFixed(2);
+    $('#t1-2-' + k).textContent = (s.sEnd * 100).toFixed(2);
+  });
+  readout();
+  figs.figN = {
+    el: fig,
+    target(o) { return o && o.table ? table : fig; },
+    set(o) {
+      if (o.sel != null) select(o.sel);
+      if (o.day != null) { plots.forEach((p) => p.setCross(o.day)); setDay(o.day, -1); }
+    },
+  };
+}
+
+/* ------------------------------------------------------------------ effect of I0 */
+function figI0() {
+  const fig = $('#figI0'), input = $('#i0-v'), cap = $('#i0-cap'), ticks = $('#i0-ticks');
+  const leg = Legend($('#i0-legend'), SIR_ITEMS.concat([{ key: 'G', name: 'Fig. 1', color: 'var(--ghost)', value: false }]));
+  let sol = solve(BASE), day = null, stop = null;
+  const plot = Plot($('#i0-plot'), {
+    label: 'SIR curves for the chosen number of initially infected people',
+    onHover: (d) => { day = d; readout(); },
+  });
+  const marks = [[50, 'Fig. 1'], [200, 'Fig. 4'], [500, 'Fig. 5']];
+  const tickBtns = marks.map(([v, name]) => {
+    const b = H('button');
+    b.type = 'button';
+    b.append(document.createTextNode(v), H('small', '', name));
+    b.style.left = 'calc(9px + (100% - 18px) * ' + ((v - 50) / 450).toFixed(4) + ')';
+    b.addEventListener('click', () => go(v));
+    ticks.append(b);
+    return b;
+  });
+  function readout() { leg.read(sol, day); }
+  const isTable = tableToggle($('#i0-table-btn'), $('#i0-table'), [$('#i0-plot')], renderTable);
+  function renderTable() {
+    dataTable($('#i0-table'), 'Proportion of the population in each category, in percent, with ' + input.value + ' people infected at the start', ['Day', 'Susceptible', 'Infected', 'Recovered'], dayRows(sol));
+  }
+  function caption(v) {
+    cap.textContent = '';
+    const tail = (t) => { cap.append(document.createTextNode(t), H('var', '', 'I')); const sb = H('sub', '', '0'); cap.append(sb, document.createTextNode(' = ' + v)); };
+    if (v === 50) cap.append(H('b', '', 'Fig. 1.'), document.createTextNode(' SIR model for specified initial parameters'));
+    else if (v === 200 || v === 500) { cap.append(H('b', '', v === 200 ? 'Fig. 4.' : 'Fig. 5.')); tail(' SIR model when '); }
+    else { tail('SIR model when '); cap.append(document.createTextNode(v < 200 ? ', between Fig. 1 and Fig. 4' : ', between Fig. 4 and Fig. 5')); }
+  }
+  function update() {
+    const v = +input.value;
+    sol = solve(Object.assign({}, BASE, { I0: v }));
+    setFill(input);
+    plot.setSeries((v === 50 ? [] : ghostSeries(solve(BASE))).concat(sirSeries(sol)));
+    plot.setMarkers([{ callout: true, day: sol.tPeak, v: at(sol.I, sol.tPeak), color: 'var(--i)', text: 'Peak ' + pc(sol.maxI) }]);
+    $('#i0-o').textContent = v + ' people';
+    $('#i0-peak').textContent = 'day ' + Math.round(sol.tPeak);
+    $('#i0-max').textContent = pc(sol.maxI);
+    $('#i0-aff').textContent = pc(sol.rEnd);
+    $('#i0-una').textContent = pc(sol.sEnd);
+    leg.nodes.G.hidden = v === 50;
+    tickBtns.forEach((b, k) => b.setAttribute('aria-pressed', String(marks[k][0] === v)));
+    caption(v);
+    readout();
+    if (isTable()) renderTable();
+  }
+  function go(v, after) {
+    if (stop) stop();
+    const from = +input.value;
+    if (from === v) { update(); if (after) after(); return; }
+    stop = tween(650, (x) => { input.value = Math.round((from + (v - from) * easeInOut(x)) / 10) * 10; update(); }, () => { stop = null; input.value = v; update(); if (after) after(); });
+  }
+  input.addEventListener('input', () => { if (stop) { stop(); stop = null; } update(); });
+  update();
+  figs.figI0 = {
+    el: fig,
+    set(o) {
+      const after = o.day != null ? () => { day = o.day; plot.setCross(day); readout(); } : null;
+      if (o.i0 != null) go(o.i0, after); else if (after) after();
+    },
+  };
+}
+
+/* ------------------------------------------------------------------ effect of beta */
+function figB() {
+  const fig = $('#figB'), input = $('#b-v'), cap = $('#b-cap'), ticks = $('#b-ticks'), legEl = $('#b-legend');
+  const betas = [0.2, 0.25, 0.3, 0.35, 0.4];
+  const meta = { S: ['s', 'Susceptible', 6], I: ['i', 'Infected', 7], R: ['r', 'Recovered', 8] };
+  const refs = betas.map((b) => solve(Object.assign({}, BASE, { beta: b })));
+  let view = 'S', beta = 0.3, cur = refs[2], day = null, stop = null;
+  const plot = Plot($('#b-plot'), {
+    label: 'One compartment of the SIR model over 200 days at five transmission rates',
+    onHover: (d) => { day = d; readout(); },
+  });
+  const tickBtns = betas.map((b) => {
+    const btn = H('button', '', String(b));
+    btn.type = 'button';
+    btn.style.left = 'calc(9px + (100% - 18px) * ' + ((b - 0.2) / 0.2).toFixed(4) + ')';
+    btn.addEventListener('click', () => go(b));
+    ticks.append(btn);
+    return btn;
+  });
+  // legend: the ordered ramp, then the selected curve with its value under the crosshair
+  const ramp = H('span', 'it'), sw = H('span', 'sw'), pick = H('span', 'it'), pickKey = H('i', 'lk'), pickName = H('span'), pickVal = H('b');
+  const swatches = betas.map(() => { const i = H('i'); sw.append(i); return i; });
+  const lo = H('span');
+  lo.append(H('var', '', 'β'), document.createTextNode('\u2009=\u20090.2'));
+  ramp.append(lo, sw, H('span', '', '0.4'));
+  pick.append(pickKey, pickName, pickVal);
+  legEl.append(ramp, pick);
+
+  function readout() { pickVal.textContent = day == null ? '' : pc(at(cur[view], day)); }
+  const isTable = tableToggle($('#b-table-btn'), $('#b-table'), [$('#b-plot'), legEl], renderTable);
+  function renderTable() {
+    const list = betas.map((b, k) => [b, refs[k]]);
+    if (!betas.some((b) => Math.abs(b - beta) < 1e-9)) { list.push([beta, cur]); list.sort((p, q) => p[0] - q[0]); }
+    dataTable($('#b-table'), 'Outcome of the outbreak at each transmission rate, with the recovery rate fixed at 1/7',
+      ['β', 'R0', 'Max infected (%)', 'Peak day', 'Affected (%)', 'Unaffected (%)'],
+      list.map(([b, s]) => ({ on: Math.abs(b - beta) < 1e-9, cells: [b.toFixed(2), s.R0.toFixed(2), (s.maxI * 100).toFixed(2), String(Math.round(s.tPeak)), (s.rEnd * 100).toFixed(2), (s.sEnd * 100).toFixed(2)] })));
+  }
+  function update() {
+    const [hue, name, no] = meta[view];
+    cur = solve(Object.assign({}, BASE, { beta }));
+    plot.setScale(view === 'I' ? 0.4 : 1, view === 'I' ? 0.1 : 0.2);
+    const ser = betas.map((b, k) => ({ id: 'r' + k, vals: refs[k][view], color: 'var(--' + hue + (k + 1) + ')', w: 1.5 }));
+    ser.push({ id: 'cur', vals: cur[view], color: 'var(--' + hue + ')', w: 3, halo: true, track: true });
+    plot.setSeries(ser);
+    const mk = [];
+    const lo = refs[0], hi = refs[4];
+    if (view === 'I') {
+      mk.push({ dot: false, day: hi.tPeak, v: at(hi.I, hi.tPeak), sym: 'β', text: ' = 0.4', dx: 9, dy: -3, anchor: 'start' });
+      mk.push({ dot: false, day: lo.tPeak, v: at(lo.I, lo.tPeak), sym: 'β', text: ' = 0.2', dx: 0, dy: -10, anchor: 'middle' });
+      mk.push({ callout: 'right', day: cur.tPeak, v: at(cur.I, cur.tPeak), color: 'var(--i)', text: 'Peak ' + pc(cur.maxI) });
+    } else {
+      const fall = view === 'S', lv = fall ? 0.7 : 0.3;
+      mk.push({ dot: false, day: crossDay(hi[view], 0.5, fall), v: 0.5, sym: 'β', text: ' = 0.4', dx: -9, dy: 4, anchor: 'end' });
+      mk.push({ dot: false, day: crossDay(lo[view], lv, fall), v: lv, sym: 'β', text: ' = 0.2', dx: 9, dy: 4, anchor: 'start' });
+    }
+    plot.setMarkers(mk);
+    swatches.forEach((i, k) => { i.style.borderColor = 'var(--' + hue + (k + 1) + ')'; });
+    pickKey.style.borderColor = 'var(--' + hue + ')';
+    pickKey.style.borderTopWidth = '3px';
+    pickName.textContent = '';
+    pickName.append(document.createTextNode(name + ' at '), H('var', '', 'β'), document.createTextNode('\u2009=\u2009' + beta.toFixed(2)));
+    input.value = beta.toFixed(2); setFill(input);
+    $('#b-o').textContent = beta.toFixed(2) + ' per day';
+    $('#b-r0').textContent = cur.R0.toFixed(2);
+    $('#b-max').textContent = pc(cur.maxI);
+    $('#b-peak').textContent = 'day ' + Math.round(cur.tPeak);
+    $('#b-una').textContent = pc(cur.sEnd);
+    tickBtns.forEach((b, k) => b.setAttribute('aria-pressed', String(Math.abs(betas[k] - beta) < 1e-9)));
+    cap.textContent = '';
+    cap.append(H('b', '', 'Fig. ' + no + '.'), document.createTextNode(' ' + name + ' population at varying transmission rates'));
+    readout();
+    if (isTable()) renderTable();
+  }
+  function setView(v) {
+    view = v;
+    const r = $('#b-view-' + v.toLowerCase());
+    if (r) r.checked = true;
+    update();
+  }
+  function go(target, ms, after) {
+    if (stop) stop();
+    const from = beta;
+    if (Math.abs(from - target) < 1e-9) { if (after) after(); return; }
+    stop = tween(ms || 600, (x) => { beta = from + (target - from) * easeInOut(x); update(); }, () => { stop = null; beta = target; update(); if (after) after(); });
+  }
+  input.addEventListener('input', () => { if (stop) { stop(); stop = null; } beta = +input.value; update(); });
+  $$('input[name="b-view"]').forEach((r) => r.addEventListener('change', () => { if (r.checked) setView(r.value); }));
+  update();
+  figs.figB = {
+    el: fig,
+    set(o) {
+      if (o.view) setView(o.view);
+      if (o.sweep) {
+        if (stop) { stop(); stop = null; }
+        beta = o.sweep[0]; update();
+        setTimeout(() => go(o.sweep[1], 3200), still() ? 0 : 450);
+      } else if (o.beta != null) go(o.beta);
+    },
+  };
+}
+
+/* ------------------------------------------------------------------ effect of gamma */
+function figG() {
+  const fig = $('#figG'), pers = [6, 7, 8, 9, 10], panels = ['S', 'I', 'R'];
+  const names = { S: 'Susceptible', I: 'Infected', R: 'Recovered' };
+  const sols = pers.map((d) => solve(Object.assign({}, BASE, { gamma: 1 / d })));
+  const cells = $$('.g-cell', fig);
+  let sel = 7, day = 48;
+  const plots = {};
+  panels.forEach((c) => {
+    plots[c] = Plot($('#g-plot-' + c), {
+      compact: true, sticky: true, yMax: c === 'I' ? 0.4 : 1, yStep: c === 'I' ? 0.1 : 0.2,
+      label: names[c] + ' proportion over 200 days for infectious periods of 6 to 10 days',
+      onHover: (d) => { if (d != null) setDay(d, c); },
+    });
+  });
+  function readout() {
+    const s = sols[pers.indexOf(sel)];
+    panels.forEach((c) => { $('#g-r-' + c).textContent = 'day ' + Math.round(day) + ': ' + pc(at(s[c], day), 1); });
+  }
+  function setDay(d, from) {
+    day = d;
+    panels.forEach((c) => { if (c !== from) plots[c].setCross(d); });
+    readout();
+  }
+  const isTable = tableToggle($('#g-table-btn'), $('#g-table'), [$('#g-charts')], renderTable);
+  function renderTable() {
+    dataTable($('#g-table'), 'Outcome of the outbreak at each infectious period, with the transmission rate fixed at 0.3',
+      ['Infectious period', 'γ', 'R0', 'Max infected (%)', 'Peak day', 'Affected (%)', 'Unaffected (%)'],
+      pers.map((d, k) => ({ on: d === sel, cells: [d + ' days', '1/' + d + ' = ' + (1 / d).toFixed(2), sols[k].R0.toFixed(2), (sols[k].maxI * 100).toFixed(2), String(Math.round(sols[k].tPeak)), (sols[k].rEnd * 100).toFixed(2), (sols[k].sEnd * 100).toFixed(2)] })));
+  }
+  function update() {
+    const ki = pers.indexOf(sel), s = sols[ki], lo = sols[0], hi = sols[4];
+    panels.forEach((c) => {
+      const hue = c.toLowerCase();
+      const ser = pers.map((d, k) => ({ id: 'r' + k, vals: sols[k][c], color: 'var(--' + hue + (k + 1) + ')', w: 1.5 }));
+      ser.push({ id: 'cur', vals: s[c], color: 'var(--' + hue + ')', w: 3, halo: true, track: true });
+      plots[c].setSeries(ser);
+      const mk = [];
+      if (c === 'I') {
+        mk.push({ dot: false, day: hi.tPeak, v: at(hi.I, hi.tPeak), text: '10 days', dx: 8, dy: -3, anchor: 'start' });
+      } else {
+        const fall = c === 'S';
+        mk.push({ dot: false, day: crossDay(hi[c], 0.5, fall), v: 0.5, text: '10 days', dx: -9, dy: 4, anchor: 'end' });
+        mk.push({ dot: false, day: crossDay(lo[c], 0.5, fall), v: 0.5, text: '6 days', dx: 9, dy: 4, anchor: 'start' });
+      }
+      plots[c].setMarkers(mk);
+      plots[c].setCross(day);
+    });
+    $('#g-g').textContent = '1/' + sel + ' = ' + (1 / sel).toFixed(2);
+    $('#g-r0').textContent = s.R0.toFixed(2);
+    $('#g-max').textContent = pc(s.maxI);
+    $('#g-una').textContent = pc(s.sEnd);
+    readout();
+    if (isTable()) renderTable();
+  }
+  $$('input[name="g-per"]').forEach((r) => r.addEventListener('change', () => { if (r.checked) { sel = +r.value; update(); } }));
+  update();
+  figs.figG = {
+    el: fig,
+    set(o) {
+      if (o.panel) cells.forEach((c) => { c.dataset.on = c.dataset.p === o.panel ? '1' : '0'; });
+      if (o.per != null) { sel = o.per; const r = $('#g-per-' + sel); if (r) r.checked = true; update(); }
+    },
+  };
+}
+
+/* ------------------------------------------------------------------ model variations */
+function figV() {
+  const fig = $('#figV'), desc = $('#v-desc');
+  const text = {
+    sir: ['SIR.', ' Susceptible people become infected, and infected people recover. This is the basic model studied in this report.'],
+    seir: ['SEIR.', ' Adds a variable E for the people who are in the incubation period, infected but with no symptoms. Useful for a disease like COVID-19.'],
+    sirs: ['SIRS.', ' Recovered people return to being susceptible after a period of time, through mutation of the virus or loss of immunity.'],
+    si: ['SI.', ' For infections which have no prospect of recovery, such as the HIV virus.'],
+  };
+  function set(m) {
+    fig.dataset.model = m;
+    const r = $('#v-model-' + m);
+    if (r) r.checked = true;
+    desc.textContent = '';
+    desc.append(H('b', '', text[m][0]), document.createTextNode(text[m][1]));
+  }
+  $$('input[name="v-model"]').forEach((r) => r.addEventListener('change', () => { if (r.checked) set(r.value); }));
+  set('sir');
+  figs.figV = { el: fig, set(o) { if (o.model) set(o.model); } };
+}
+
+/* ------------------------------------------------------------------ the Python source */
+function codeFig() {
+  const fig = $('#code'), view = $('#code-view'), out = $('#code-out'), copy = $('#code-copy');
+  const pres = [$('#code-0'), $('#code-1')];
+  let file = 0;
+  function show(k) {
+    file = k;
+    pres.forEach((p, j) => { p.hidden = j !== k; });
+    out.hidden = k !== 0;
+    const r = $('#code-file-' + k);
+    if (r) r.checked = true;
+    view.scrollTop = 0;
+    view.setAttribute('aria-label', k === 0 ? 'Python source, SIR on single plot' : 'Python source, SIR plotted separately');
+  }
+  $$('input[name="code-file"]').forEach((r) => r.addEventListener('change', () => { if (r.checked) { clear(); show(+r.value); } }));
+  const clear = () => $$('.l[data-on="1"]', fig).forEach((l) => { l.dataset.on = '0'; });
+  $$('a.coderef').forEach((a) => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    const [from, to] = a.dataset.lines.split('-').map(Number);
+    clear();
+    show(+a.dataset.file);
+    let first = null;
+    $$('.l', pres[file]).forEach((l) => { const n = +l.dataset.n; if (n >= from && n <= to) { l.dataset.on = '1'; if (!first) first = l; } });
+    bring(fig, () => {
+      if (!first) return;
+      const top = first.getBoundingClientRect().top - view.getBoundingClientRect().top + view.scrollTop;
+      view.scrollTo({ top: Math.max(0, top - 64), behavior: still() ? 'auto' : 'smooth' });
+    });
+  }));
+  copy.addEventListener('click', () => {
+    const text = $$('.l', pres[file]).map((l) => l.textContent).join('\n') + '\n';
+    const label = copy.querySelector('span');
+    const done = (msg) => { label.textContent = msg; setTimeout(() => { label.textContent = 'Copy'; }, 1800); };
+    const fallback = () => {
+      const sel = window.getSelection(), range = document.createRange();
+      range.selectNodeContents(pres[file]);
+      sel.removeAllRanges(); sel.addRange(range);
+      done('Selected, press copy');
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => done('Copied'), fallback);
+    else fallback();
+  });
+  show(0);
+}
+
+/* ------------------------------------------------------------------ live references in the text */
+function liveRefs() {
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-fig]');
+    if (!a) return;
+    const api = figs[a.dataset.fig];
+    if (!api) return;
+    e.preventDefault();
+    let o = {};
+    try { o = a.dataset.set ? JSON.parse(a.dataset.set) : {}; } catch (err) { o = {}; }
+    const el = api.target ? api.target(o) : api.el;
+    const delayed = o.play || o.sweep;
+    if (delayed) bring(el, () => api.set(o)); else { api.set(o); bring(el); }
+  });
+  // citations: show the reference while pointing at its number
+  const pop = $('#pop');
+  const show = (a) => {
+    const li = $(a.getAttribute('href'));
+    if (!li) return;
+    pop.textContent = $('p', li).textContent;
+    pop.hidden = false;
+    const r = a.getBoundingClientRect(), pw = pop.offsetWidth, phh = pop.offsetHeight;
+    const x = clamp(r.left + r.width / 2 - pw / 2, 12, document.documentElement.clientWidth - pw - 12);
+    const above = r.top - phh - 10 > navH();
+    pop.style.left = (x + window.scrollX) + 'px';
+    pop.style.top = ((above ? r.top - phh - 8 : r.bottom + 8) + window.scrollY) + 'px';
+  };
+  const hide = () => { pop.hidden = true; };
+  $$('a.cite').forEach((a) => {
+    a.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') show(a); });
+    a.addEventListener('pointerleave', hide);
+    a.addEventListener('focus', () => show(a));
+    a.addEventListener('blur', hide);
+  });
+}
+
+/* ------------------------------------------------------------------ navigation */
+function navSpy() {
+  const links = $$('.nav-links a'), menu = $('.nav-menu');
+  if (menu) $$('a', menu).forEach((a) => a.addEventListener('click', () => { menu.open = false; }));
+  document.addEventListener('click', (e) => { if (menu && menu.open && !menu.contains(e.target)) menu.open = false; });
+  if (!('IntersectionObserver' in window)) return;
+  const seen = new Map();
+  const order = $$('[data-spy]');
+  const io = new IntersectionObserver((es) => {
+    es.forEach((e) => seen.set(e.target, e.isIntersecting));
+    let cur = null;
+    order.forEach((s) => { if (seen.get(s)) cur = s.dataset.spy; });
+    links.forEach((a) => a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + cur)));
+  }, { rootMargin: '-35% 0px -60% 0px' });
+  order.forEach((s) => io.observe(s));
+}
+
+[heroField, tanksFig, r0Fig, fig1, figN, figI0, figB, figG, figV, codeFig, liveRefs, navSpy].forEach((f) => {
+  try { f(); } catch (err) { console.error(f.name, err); }
+});
+})();
+</script>
+
+</body></html>
