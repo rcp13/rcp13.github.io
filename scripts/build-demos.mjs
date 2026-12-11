@@ -5,7 +5,8 @@
 // Either flag can be left out. The sources live outside this repo (they are the originals);
 // only the copies written by this script are published.
 //
-// SIR explainer: the page as it is, plus a thin "back to the site" strip above its own nav.
+// SIR explainer: the page as it is, plus a thin "back to the site" strip above its own nav
+//                and a dated line under the author note.
 // Personal App:  a demo build. It uses its own database name, so it can never touch a real
 //                install, and it fills itself with made-up sample content on first open.
 
@@ -47,10 +48,16 @@ if (sirSrc) {
 .site-strip a{display:inline-flex;align-items:center;gap:8px;min-height:40px;color:var(--ink-2);text-decoration:none}
 .site-strip a:hover{color:var(--ink)}
 .site-strip svg{width:15px;height:15px;fill:currentColor;flex:none}
+.bio .bio-dated{margin-top:10px;font:400 13.5px/1.45 var(--f-display);color:var(--ink-2)}
 </style>
 <div class="site-strip"><div class="wrap"><a href="/work/sir-model/"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg><span>Rhydham Patel, about this project</span></a></div></div>
 `;
   html = replaceOnce(html, '<header class="nav" id="top">', `${strip}<header class="nav" id="top">`, 'SIR nav');
+  // The report's author note is kept as written. A dated line under it says when that was.
+  const bioEnd = 'working on earning his Master of Engineering (MEng).</p>';
+  html = replaceOnce(html, bioEnd,
+    `${bioEnd}\n    <p class="bio-dated">Author note as written in December 2024. He completed the MEng in 2025.</p>`,
+    'SIR author note');
   write('public/work/sir-model/live/index.html', html);
 }
 

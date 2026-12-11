@@ -1,0 +1,304 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import esaLayout from '../../assets/mems-esa-layout.png';
+import etaLayout from '../../assets/mems-eta-layout.png';
+---
+<Base title="MEMS actuators" description="Electrostatic and electrothermal MEMS actuators: lumped model, COMSOL, mask layout, cleanroom fabrication, electrical test and failure analysis.">
+  <div class="shell mems">
+    <header class="page-head">
+      <a class="crumb" href="/#work"><Icon name="arrow-left" size={14} weight="bold" />Work</a>
+      <h1 class="display h-page">MEMS actuators, from a lumped model to a failure analysis</h1>
+      <p class="lede">My part: I wrote the design report as sole author, modelling, simulating and laying out electrostatic and electrothermal actuators, with the parameters revised on TA feedback. Then my group of three fabricated and tested the devices the class had designed, with the metal deposited by lab staff.</p>
+    </header>
+
+    <dl class="fact-strip">
+      <div><dt>When</dt><dd>Sept 2023 to Apr 2024</dd></div>
+      <div><dt>Courses</dt><dd>NE 454B and NE 455B, University of Waterloo</dd></div>
+      <div><dt>Team</dt><dd>Design report solo, fabrication in a team of three</dd></div>
+      <div><dt>Skills</dt><dd>MEMS design, COMSOL, mask layout, photolithography, RIE, thin-film metrology, electrical test, failure analysis</dd></div>
+    </dl>
+
+    <div class="prose">
+      <section id="design" data-reveal>
+        <h2 class="display">What I did</h2>
+        <div class="track">
+          <div class="body">
+            <h3 class="display">The lumped model</h3>
+            <p>I started with an electrostatic actuator (ESA): a plate held over a fixed electrode by four guided-end aluminum beams. Treating the beams as springs and the electrodes as a parallel plate capacitor gave a stiffness of 0.378 N/m per beam and 1.512 N/m for all four.<span class="ref">454B 2.2</span></p>
+            <p>With a 3 um gap and a 250 um square plate, that sets the pull-in voltage, the point past which the plate snaps down, at 4.68 V. The down-state capacitance, across the nitride, comes to 13.83 pF.<span class="ref">454B 2.2</span></p>
+            <p>The figure runs the same equations. Move the beam length, the gap or the number of beams and watch the pull-in voltage follow. The gap and the beam length both enter cubed, and over these ranges the gap moves it most.</p>
+          </div>
+          <figure class="panel" data-pullin>
+            <div class="panel-top">
+              <div class="legend"><span><i class="key"></i>Pull-in voltage</span><span>Open circle: my design</span></div>
+              <button class="btn btn-ghost btn-sm" type="button" data-reset>Reset</button>
+            </div>
+            <div data-fig="pullin"></div>
+            <div class="ctl">
+              <label>Beam length <input type="range" name="L" min="250" max="600" step="10" value="400" /><output data-out="L"></output></label>
+              <label>Gap <input type="range" name="d" min="1" max="5" step="0.1" value="3" /><output data-out="d"></output></label>
+              <label>Beams <input type="range" name="n" min="2" max="8" step="1" value="4" /><output data-out="n"></output></label>
+            </div>
+            <dl class="read">
+              <div><dt>Total stiffness</dt><dd data-out="k"></dd></div>
+              <div><dt>Pull-in voltage</dt><dd data-out="v"></dd></div>
+            </dl>
+            <figcaption class="small"><b>Fig. 1.</b> Pull-in voltage against the gap, from the equations and values in NE 454B report 2.2: aluminum beams 200 um wide and 1.2 um thick, a 250 um square plate. At the design values it returns the report's 1.512 N/m and 4.68 V.</figcaption>
+          </figure>
+        </div>
+
+        <div class="track">
+          <div class="body">
+            <h3 class="display">Simulation and layout</h3>
+            <p>I modelled a four-beam ESA and an electrothermal actuator (ETA) in COMSOL Multiphysics, and got the ESA model to solve by adding an airbox between the nitride and aluminum layers.<span class="ref">454B 2.3, 3.2</span></p>
+            <p>I then drew 12 mask layouts in LayoutEditor: three ESA and three ETA designs, plus a modified variant of each.<span class="ref">454B 4</span></p>
+          </div>
+          <figure class="panel">
+            <div class="shots">
+              <Image src={esaLayout} alt="Mask layouts of my electrostatic actuator designs and their modified variants" widths={[400, 801]} sizes="(max-width: 860px) 90vw, 340px" />
+              <Image src={etaLayout} alt="Mask layouts of my electrothermal actuator designs and their modified variants" widths={[400, 576]} sizes="(max-width: 860px) 90vw, 280px" />
+            </div>
+            <figcaption class="small"><b>Fig. 2.</b> All 12 of my layouts in LayoutEditor: three ESA designs and their modified variants (left), and the same for the ETA (right). These are my designs. The devices fabricated in NE 455B were the class's.</figcaption>
+          </figure>
+        </div>
+
+        <div class="track">
+          <div class="body">
+            <h3 class="display">Fabrication</h3>
+            <p>In the cleanroom, my group built the actuators on a glass substrate: photolithography, PECVD of silicon nitride, reactive ion etching, and wet etching of the chromium and aluminum. The nitride and metal layers were patterned and etched. A photoresist layer served as the sacrificial layer.<span class="ref">455B 2.1</span></p>
+            <p>In the first session the resist had not fully developed, so we extended development by about 10 seconds past the standard time.<span class="ref">455B 2.1</span> To release the structures we ran a low-intensity descum to clear resist from the release holes, then a high-intensity RIE.<span class="ref">455B 2.1</span></p>
+            <p>We measured every layer's thickness by DEKTAK, and the sheet resistance of the chromium and aluminum by four-point probe at five points on the wafer.<span class="ref">455B 2.2</span></p>
+          </div>
+          <div class="aside">
+            <h3 class="display">Layer check</h3>
+            <table>
+              <thead><tr><th>Layer</th><th>Measured</th></tr></thead>
+              <tbody>
+                <tr><td class="t">Chromium</td><td>0.2865 um, 1.31786 ohm sheet resistance</td></tr>
+                <tr><td class="t">Silicon nitride</td><td>0.2647 um</td></tr>
+                <tr><td class="t">Photoresist</td><td>2.9617 um, for a 3 um gap</td></tr>
+                <tr><td class="t">Aluminum</td><td><span class="miss">1.8945 um</span>, against 1.2 um in the model</td></tr>
+              </tbody>
+            </table>
+            <p class="small">NE 455B report, Table 1. Aluminum was the one significant deviation, and a thicker layer is harder to release through the holes.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="results" data-reveal>
+        <h2 class="display">Target against result</h2>
+        <div class="track">
+          <div class="aside">
+            <table class="results">
+              <thead><tr><th>What</th><th>Target</th><th>Result</th></tr></thead>
+              <tbody>
+                <tr><td class="t">ESA, simulated</td><td class="d">1 um displacement</td><td><span class="miss">1.84E-4 um</span>. The simulation did not succeed.</td></tr>
+                <tr><td class="t">ETA, simulated</td><td class="d">10 um displacement</td><td><span class="met">Met at about 0.55 V</span>, just over 550 C, well under aluminum's melting point.</td></tr>
+                <tr><td class="t">ESA, fabricated</td><td class="d">Capacitance rises with voltage</td><td><span class="miss">Flat 1.15 pF from 0 V to 60 V</span>. Intact, stuck in the up-state.</td></tr>
+                <tr><td class="t">ETA, fabricated</td><td class="d">Actuates</td><td>Partly. Current rose to 0.378 A at 1.3 V, then the cold arm broke and it <span class="miss">stopped conducting after 1.4 V</span>.</td></tr>
+              </tbody>
+            </table>
+            <p class="small">Rows 1 and 2: NE 454B report 2.3 and 3.2. Rows 3 and 4: NE 455B report 2.3, 2.4 and Tables 2 and 3.</p>
+          </div>
+          <figure class="panel">
+            <div class="panel-top"><div class="legend"><span><i class="key"></i>Measured</span><span><i class="key dashed"></i>Expected up-state</span></div></div>
+            <div data-fig="cv"></div>
+            <figcaption class="small"><b>Fig. 3.</b> The capacitance-voltage sweep on the fabricated ESA, NE 455B report Table 2. A moving plate would raise the capacitance as it is pulled down. This one read 1.15 pF at every step, close to the 1.06 pF expected with the plate up, so the device was intact but could not move.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="diagnosis" data-reveal>
+        <h2 class="display">Diagnosis</h2>
+        <div class="track">
+          <div class="body">
+            <h3 class="display">The stuck electrostatic actuator</h3>
+            <p>The capacitance said the device was intact but would not move. I peeled back the aluminum and imaged underneath. Residual photoresist sat between the release holes, in a four-point pattern. I attributed it to the anisotropy of the RIE used for release.<span class="ref">455B 2.3</span></p>
+            <h3 class="display">The electrothermal actuator</h3>
+            <p>It actuated only partly. Under the microscope the aluminum looked warped, on a tested and an untested device alike. The report gives two possible causes: damage from the release RIE, or degassing of the photoresist.<span class="ref">455B 2.4</span></p>
+            <p>Above 1.4 V it failed outright. Post-test microscopy pointed to Joule heating in a region of high current density once the cold arm fractured.<span class="ref">455B 2.4</span></p>
+            <h3 class="display">The simulation</h3>
+            <p>The ESA model's displacement stayed near zero and its capacitance flat at 1.88 pF. I put that down to a mesh-driven solver failure, and to running out of session time.<span class="ref">454B 2.3</span></p>
+          </div>
+          <div class="aside">
+            <h3 class="display">What I would change</h3>
+            <ul>
+              <li>Smaller, more densely spaced release holes</li>
+              <li>A wet etch release with critical point drying, to avoid stiction</li>
+              <li>Smaller devices, which release more easily</li>
+              <li>One standard device size across the batch, so one release recipe suits all</li>
+            </ul>
+            <p class="small">NE 455B report, section 4, Recommendations.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="sources" data-reveal>
+        <h2 class="display">Sources</h2>
+        <div class="track"><div class="body">
+          <ul>
+            <li><span class="ref lead">454B</span> NE 454B Nano-instrumentation Laboratory 1, final report, Fall 2023, single author. Sections 2.2 (lumped model), 2.3 and 3.2 (COMSOL), 4 (layouts).</li>
+            <li><span class="ref lead">455B</span> NE 455B Nano-instrumentation Laboratory 2, final report, Winter 2024, team of three. Sections 2.1 to 2.4, Tables 1 to 3, section 4.</li>
+          </ul>
+          <p class="small">The reports themselves are coursework and are not posted. The numbers on this page are quoted from them. The live figures were built with an AI coding assistant.</p>
+        </div></div>
+      </section>
+    </div>
+  </div>
+
+  <style is:global>
+    /* MEMS page: figure panels, tables and the one series colour. Blue is the plotted quantity,
+       red marks a missed target and green a met one, as in the explainers. */
+    .mems { --s: #2966cc; --i: #eb3b29; --r: #009a7b; --wash: .10; }
+    :root[data-theme='dark'] .mems { --s: #3899f3; --i: #ec5022; --r: #159276; --wash: .16; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme='light']) .mems { --s: #3899f3; --i: #ec5022; --r: #159276; --wash: .16; }
+    }
+    .mems .page-head .lede { max-width: 38em; }
+    .mems .track + .track { margin-top: clamp(36px, 5vw, 60px); }
+    .mems h3 { font-size: 19px; line-height: 1.2; letter-spacing: -.015em; }
+    .mems .body h3:not(:first-child) { margin-top: .7em; }
+    .mems .ref { font: 500 11.5px/1 var(--f-mono); color: var(--ink-3); white-space: nowrap; vertical-align: 1px; margin-left: 4px; }
+    .mems .ref.lead { margin: 0 6px 0 0; color: var(--ink); font-size: 13px; }
+    .mems .miss { color: var(--i); }
+    .mems .met { color: var(--r); }
+    .mems .small b { font-weight: 600; color: var(--ink); }
+
+    .mems .panel { margin: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r-m); box-shadow: var(--shadow); padding: clamp(14px, 1.8vw, 22px); min-width: 0; }
+    .mems .panel svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .mems .panel-top { display: flex; justify-content: space-between; align-items: center; gap: 10px 16px; flex-wrap: wrap; margin-bottom: 10px; }
+    .mems .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; font: 500 13px/1.2 var(--f-display); color: var(--ink-2); }
+    .mems .legend span { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+    .mems .key { display: inline-block; width: 16px; height: 0; border-top: 2.5px solid var(--s); border-radius: 2px; flex: none; }
+    .mems .key.dashed { width: 18px; border-top: 2px dashed var(--ink-3); border-radius: 0; }
+    .mems .btn-sm { height: 34px; padding: 0 13px; font-size: 13px; font-weight: 500; }
+
+    .mems .plot text { font: 500 11.5px/1 var(--f-display); fill: var(--ink-3); }
+    .mems .plot .grid line { stroke: var(--rule); stroke-width: 1; }
+    .mems .plot .grid .base { stroke: var(--rule-2); }
+    .mems .plot .ln { fill: none; stroke: var(--s); stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round; }
+    .mems .plot .area { fill: var(--s); stroke: none; opacity: var(--wash); }
+    .mems .plot .v { stroke: var(--ink); stroke-width: 1; }
+    .mems .plot .dot { fill: var(--s); stroke: var(--surface); stroke-width: 2; }
+    .mems .plot .note { font-size: 12px; fill: var(--ink-2); }
+    .mems .plot .note.strong { fill: var(--ink); }
+
+    .mems .ctl { display: grid; gap: 14px; margin: 6px 0 4px; }
+    .mems .ctl label { display: grid; grid-template-columns: 9.5em minmax(0, 1fr) 4.6em; gap: 12px; align-items: center; font: 500 13.5px/1.2 var(--f-display); color: var(--ink-2); }
+    .mems .ctl output { font: 500 13.5px/1 var(--f-mono); color: var(--ink); text-align: right; }
+    .mems input[type='range'] { width: 100%; accent-color: var(--s); height: 24px; }
+    .mems .read { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--rule); font-family: var(--f-display); }
+    .mems .read dt { font-size: 12.5px; font-weight: 500; line-height: 1.3; color: var(--ink-2); }
+    .mems .read dd { margin-top: 5px; font-size: 22px; font-weight: 600; line-height: 1; letter-spacing: -.02em; color: var(--ink); }
+    .mems .read dd small { font-size: 12px; font-weight: 400; letter-spacing: 0; color: var(--ink-3); }
+    .mems .panel figcaption { margin-top: 14px; }
+
+    .mems .shots { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; align-items: start; }
+    .mems .shots img { width: 100%; height: auto; border-radius: var(--r-s); background: #000; }
+
+    .mems .aside { display: grid; gap: 14px; min-width: 0; font-family: var(--f-display); }
+    .mems .aside h3 { font-size: 15px; letter-spacing: 0; }
+    .mems .aside ul { font-size: 15.5px; line-height: 1.45; color: var(--ink); }
+    .mems table { width: 100%; border-collapse: collapse; font: 400 14.5px/1.45 var(--f-display); color: var(--ink); }
+    .mems th { text-align: left; font-size: 12.5px; font-weight: 500; color: var(--ink-3); padding: 0 14px 8px 0; border-bottom: 1px solid var(--rule-2); }
+    .mems td { vertical-align: top; padding: 12px 14px 12px 0; border-bottom: 1px solid var(--rule); }
+    .mems td.t { font-weight: 600; white-space: nowrap; }
+    .mems td.d { color: var(--ink-2); }
+    .mems th:last-child, .mems td:last-child { padding-right: 0; }
+
+    @media (max-width: 760px) {
+      .mems .shots { grid-template-columns: 1fr; }
+      .mems .ctl label { grid-template-columns: minmax(0, 1fr) 4.6em; }
+      .mems .ctl label input { grid-column: 1 / -1; grid-row: 2; }
+      .mems table.results thead { display: none; }
+      .mems table.results, .mems table.results tbody, .mems table.results tr, .mems table.results td { display: block; }
+      .mems table.results tr { padding: 12px 0; border-bottom: 1px solid var(--rule); }
+      .mems table.results td { padding: 0; border: 0; }
+      .mems table.results td.t { white-space: normal; }
+      .mems table.results td.d::before { content: 'Target: '; color: var(--ink-3); }
+      .mems table.results td.d { margin: 2px 0 4px; }
+    }
+  </style>
+
+  <script is:inline>
+    // The two data figures. Every plotted number comes from the report named in the figure's caption.
+    (function () {
+      var f = function (v, n) { return Number(v).toFixed(n); };
+      function axes(W, H, m, xt, yt, xl, yl) {
+        var g = '<g class="grid">';
+        yt.forEach(function (t) { g += '<line class="' + (t.base ? 'base' : '') + '" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + t.y + '" y2="' + t.y + '"/><text x="' + (m.l - 7) + '" y="' + (t.y + 4) + '" text-anchor="end">' + t.s + '</text>'; });
+        xt.forEach(function (t) { g += '<text x="' + t.x + '" y="' + (H - m.b + 17) + '" text-anchor="middle">' + t.s + '</text>'; });
+        if (xl) g += '<text x="' + (W - m.r) + '" y="' + (H - 4) + '" text-anchor="end">' + xl + '</text>';
+        if (yl) g += '<text x="' + (m.l + 8) + '" y="' + (m.t - 10) + '">' + yl + '</text>';
+        return g + '</g>';
+      }
+
+      // NE 454B final report, section 2.2: guided-end beams and parallel plates.
+      var E = 7e10, BW = 200e-6, T = 1.2e-6, A = 6.25e-8, e0 = 8.854e-12;
+      function kBeam(L) { return E * BW * Math.pow(T / L, 3); }
+      function vpi(d, L, n) { return Math.sqrt(8 * n * kBeam(L) * Math.pow(d, 3) / (27 * e0 * A)); }
+
+      function pullin(el) {
+        var Wd = 640, H = 330, m = { l: 46, r: 16, t: 26, b: 40 }, w = Wd - m.l - m.r, h = H - m.t - m.b;
+        var dmin = 1, dmax = 5, vmax = 16;
+        var X = function (d) { return m.l + w * (d - dmin) / (dmax - dmin); };
+        var Y = function (v) { return m.t + h * (1 - Math.min(v, vmax) / vmax); };
+        function line(LL, nn) {
+          var p = '';
+          for (var k = 0; k <= 80; k++) { var dd = dmin + (dmax - dmin) * k / 80; p += (k ? 'L' : 'M') + f(X(dd), 1) + ' ' + f(Y(vpi(dd * 1e-6, LL * 1e-6, nn)), 1); }
+          return p;
+        }
+        function draw(L, d, n) {
+          var g = '<svg class="plot" viewBox="0 0 ' + Wd + ' ' + H + '" role="img" aria-label="Pull-in voltage against gap">';
+          var yt = [0, 4, 8, 12, 16].map(function (v) { return { y: Y(v), s: v, base: v === 0 }; });
+          var xt = [1, 2, 3, 4, 5].map(function (x) { return { x: X(x), s: x }; });
+          g += axes(Wd, H, m, xt, yt, 'Gap d, um', 'Pull-in voltage, V');
+          if (L !== 400 || n !== 4) g += '<path d="' + line(400, 4) + '" fill="none" stroke="var(--ink-3)" stroke-width="1.5" stroke-dasharray="4 4"/>';
+          var p = line(L, n);
+          g += '<path class="area" d="' + p + 'L' + X(dmax) + ' ' + Y(0) + 'L' + X(dmin) + ' ' + Y(0) + 'Z"/><path class="ln" d="' + p + '"/>';
+          var dv = vpi(3e-6, 400e-6, 4), v = vpi(d * 1e-6, L * 1e-6, n);
+          g += '<circle cx="' + X(3) + '" cy="' + Y(dv) + '" r="5" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>';
+          g += '<line class="v" x1="' + X(d) + '" x2="' + X(d) + '" y1="' + m.t + '" y2="' + Y(0) + '"/><circle class="dot" cx="' + X(d) + '" cy="' + Y(v) + '" r="5.5"/>';
+          g += '<text class="note" x="' + (X(3) + 9) + '" y="' + (Y(dv) + 16) + '">My design, 4.68 V</text>';
+          return g + '</svg>';
+        }
+        var root = el.closest('[data-pullin]');
+        var iL = root.querySelector('[name=L]'), iD = root.querySelector('[name=d]'), iN = root.querySelector('[name=n]');
+        var out = function (k) { return root.querySelector('[data-out=' + k + ']'); };
+        function up() {
+          var L = +iL.value, d = +iD.value, n = +iN.value;
+          el.innerHTML = draw(L, d, n);
+          out('L').textContent = L + ' um'; out('d').textContent = f(d, 1) + ' um'; out('n').textContent = n;
+          out('k').innerHTML = f(n * kBeam(L * 1e-6), 3) + ' <small>N/m</small>';
+          out('v').innerHTML = f(vpi(d * 1e-6, L * 1e-6, n), 2) + ' <small>V</small>';
+        }
+        [iL, iD, iN].forEach(function (i) { i.addEventListener('input', up); });
+        root.querySelector('[data-reset]').addEventListener('click', function () { iL.value = 400; iD.value = 3; iN.value = 4; up(); });
+        up();
+      }
+
+      // NE 455B final report, Table 2: the capacitance-voltage sweep.
+      function cv(el) {
+        var Wd = 640, H = 280, m = { l: 46, r: 16, t: 26, b: 40 }, w = Wd - m.l - m.r, h = H - m.t - m.b, y0 = .9, y1 = 1.3;
+        var X = function (v) { return m.l + w * v / 60; };
+        var Y = function (c) { return m.t + h * (1 - (c - y0) / (y1 - y0)); };
+        var vs = [0, 10, 20, 30, 40, 50, 60];
+        var g = '<svg class="plot" viewBox="0 0 ' + Wd + ' ' + H + '" role="img" aria-label="Measured capacitance against voltage">';
+        g += axes(Wd, H, m, vs.map(function (v) { return { x: X(v), s: v }; }), [.9, 1, 1.1, 1.2, 1.3].map(function (c) { return { y: Y(c), s: f(c, 1), base: c === .9 }; }), 'Voltage, V', 'Capacitance, pF');
+        g += '<line x1="' + X(0) + '" x2="' + X(60) + '" y1="' + Y(1.06) + '" y2="' + Y(1.06) + '" stroke="var(--ink-3)" stroke-width="1.5" stroke-dasharray="5 5"/>';
+        g += '<text class="note" x="' + X(60) + '" y="' + (Y(1.06) + 18) + '" text-anchor="end">Expected up-state, 1.06 pF</text>';
+        var p = '';
+        vs.forEach(function (v, k) { p += (k ? 'L' : 'M') + X(v) + ' ' + Y(1.15); });
+        g += '<path class="ln" d="' + p + '"/>';
+        vs.forEach(function (v) { g += '<circle class="dot" cx="' + X(v) + '" cy="' + Y(1.15) + '" r="5"/>'; });
+        g += '<text class="note strong" x="' + X(0) + '" y="' + (Y(1.15) - 14) + '">Measured, 1.15 pF at every step</text>';
+        el.innerHTML = g + '</svg>';
+      }
+
+      var F = { pullin: pullin, cv: cv };
+      document.querySelectorAll('[data-fig]').forEach(function (el) { F[el.dataset.fig](el); });
+    })();
+  </script>
+</Base>

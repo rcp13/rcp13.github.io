@@ -3,71 +3,67 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { LINKEDIN } from '../site';
+import memsTop from '../assets/mems-top.png';
+import fiberTop from '../assets/fiber-top.png';
 import sirTop from '../assets/sir-top.png';
-import fibreTop from '../assets/fibre-top.png';
 import sirDots from '../assets/sir-dots.png';
-import appSunset from '../assets/app-journal-sunset.png';
-import appTwilight from '../assets/app-notes-twilight.png';
-import appDawn from '../assets/app-tasks-dawn.png';
-
-const next = [
-  { lead: true, title: 'Resume engine', status: 'Story page in progress',
-    text: 'A system that drafts a tailored resume and cover letter for a job posting. Every claim it writes has to trace back to one of my own documents, and a set of checks rejects anything that does not.' },
-  { lead: true, title: 'KN85 keyboard software', status: 'Story page in progress',
-    text: 'Replacement software for a Kisnt KN85 keyboard. I worked out its USB protocol and tested each finding on the keyboard. In my tests, per-key lighting ran clean at 150 frames a second. The vendor app sends about 18.' },
-  { title: 'World Temperature Map', status: 'Coming next',
-    text: 'World temperature as a colour field over a map, with a timeline that runs from last week back to 1940.' },
-  { title: 'Research dashboard', status: 'Case study planned',
-    text: 'A local dashboard for testing trading ideas on paper, with a backtest lab built to stop me from fooling myself.' },
-  { title: 'AI Tunnel', status: 'Being built',
-    text: 'A group chat where several AI assistants work on one project, each held to that project’s written rules.' },
-];
 ---
-<Base description="Rhydham Patel is a nanotechnology engineer who builds his own tools. Live projects, how they work, and what is being built next.">
+<Base description="Rhydham Patel is a nanotechnology engineer. Device and lab projects, each shown with live figures and the numbers from his reports.">
   <section class="hero shell">
     <div class="hero-grid">
       <div class="hero-text">
-        <p class="meta" style="--i:0"><span>Nanotechnology engineer</span><span>Kitchener, Ontario</span></p>
-        <h1 class="display h-hero" style="--i:1">I measure things carefully, and I build the tools to do it.</h1>
-        <p class="lede" style="--i:2">BASc in Nanotechnology Engineering from Waterloo, MEng from Western. These are things I built because I wanted them to exist.</p>
+        <p class="meta" style="--i:0"><span>Nanotechnology engineer</span><span>Waterloo and Western</span></p>
+        <h1 class="display h-hero" style="--i:1">I build devices, measure them, and work out why they behave.</h1>
+        <p class="lede" style="--i:2">Cleanroom microfabrication and device test across two full build-and-characterize cycles, plus a fuel cell test engineering co-op at Ballard.</p>
         <div class="actions" style="--i:3">
           <a class="btn" href="#work">See the work</a>
           <a class="btn btn-ghost" href={LINKEDIN} rel="me noopener">LinkedIn<Icon name="arrow-up-right" size={15} weight="bold" /></a>
         </div>
       </div>
-      <div class="hero-visual">
-        <div class="shot"><Image src={sirDots} alt="From the SIR explainer: a town of 100,000 people drawn as dots on day 45 of an outbreak, with the three curves underneath." widths={[400, 700, 1080]} sizes="(max-width: 860px) 68vw, 30vw" loading="eager" fetchpriority="high" /></div>
-        <div class="phone"><Image src={appSunset} alt="Personal App on a phone, showing a journal in its sunset theme." widths={[240, 400, 560]} sizes="(max-width: 860px) 38vw, 16vw" loading="eager" /></div>
+      <div class="hero-visual solo">
+        <div class="shot"><Image src={sirDots} alt="From the SIR explainer: a town of 100,000 people drawn as dots on day 45 of an outbreak, with the three curves underneath." widths={[400, 700, 1080]} sizes="(max-width: 860px) 90vw, 30vw" loading="eager" fetchpriority="high" /></div>
       </div>
     </div>
   </section>
 
   <section class="section shell" id="work">
     <div class="section-head" data-reveal>
-      <h2 class="display h-section">Three you can use right now</h2>
-      <p class="lede">All three run in your browser. Nothing to install, and nothing you type leaves your device.</p>
+      <h2 class="display h-section">Selected work</h2>
+      <p class="lede">Several of my best projects missed their targets. Each page here says what I built, how I measured it, where it fell short, and why I think it did.</p>
     </div>
 
     <article class="feature-wide">
-      <a class="shot" href="/work/fibre-sensor/" data-reveal aria-label="Fibre optic level sensor, project page">
-        <Image src={fibreTop} alt="The opening of the sensor explainer: a U-shaped optical fibre in a container of water, with the output voltage read off as the water rises." widths={[640, 1100, 1600, 2400]} sizes="(max-width: 1280px) 94vw, 1190px" />
+      <a class="shot" href="/work/mems-actuators/" data-reveal aria-label="MEMS actuators, project page">
+        <Image src={memsTop} alt="From the MEMS actuators page: the lumped model beside a live figure of pull-in voltage against gap, with the design point at 4.68 volts." widths={[640, 1100, 1600, 2400]} sizes="(max-width: 1280px) 94vw, 1190px" />
       </a>
       <div class="feature-wide-body" data-reveal>
         <div class="feature-copy">
-          <p class="status">Live</p>
-          <h3 class="display h-item"><a href="/work/fibre-sensor/">Fibre optic level sensor</a></h3>
-          <p>A liquid level sensor I built from a plastic optical fibre, an LED and a phototransistor. The first test showed nothing. The explainer shows why, what fixed it, and what the sensor still cannot do.</p>
-          <a class="text-link" href="/work/fibre-sensor/">About this project<Icon name="arrow-right" size={14} weight="bold" /></a>
+          <p class="status">Live figure</p>
+          <h3 class="display h-item"><a href="/work/mems-actuators/">MEMS actuators, from model to failure analysis</a></h3>
+          <p>Modelled, simulated and laid out electrostatic and electrothermal actuators, then fabricated and tested the class's devices in a group of three and traced the stuck one to residual photoresist.</p>
+          <a class="text-link" href="/work/mems-actuators/">Read the project<Icon name="arrow-right" size={14} weight="bold" /></a>
         </div>
         <dl class="facts">
-          <div><dt>From</dt><dd>MME 9729 Optomechatronic Systems, Western University</dd></div>
-          <div><dt>Shows</dt><dd>Building, testing and criticizing a real sensor</dd></div>
-          <div><dt>Result</dt><dd>0.5 cm resolution, 0.0973 mV/mm sensitivity</dd></div>
+          <div><dt>From</dt><dd>NE 454B and NE 455B, University of Waterloo</dd></div>
+          <div><dt>Shows</dt><dd>COMSOL, mask layout, RIE, failure analysis</dd></div>
+          <div><dt>Result</dt><dd>Pull-in voltage of 4.68 V by the model. The fabricated device read a flat 1.15 pF from 0 V to 60 V</dd></div>
         </dl>
       </div>
     </article>
 
     <article class="feature-split flip">
+      <a class="shot" href="/work/fiber-sensor/" data-reveal aria-label="Fiber optic level sensor, project page">
+        <Image src={fiberTop} alt="The opening of the sensor explainer: a U-shaped optical fiber in a container of water, with the output voltage read off as the water rises." widths={[480, 800, 1200, 1600]} sizes="(max-width: 860px) 94vw, 640px" />
+      </a>
+      <div class="feature-copy" data-reveal>
+        <p class="status">Live</p>
+        <h3 class="display h-item"><a href="/work/fiber-sensor/">Fiber optic level sensor</a></h3>
+        <p>A liquid level sensor I built from a plastic optical fiber, an LED and a phototransistor. The first test showed nothing. The explainer shows why, what fixed it, and what the sensor still cannot do.</p>
+        <a class="text-link" href="/work/fiber-sensor/">About this project<Icon name="arrow-right" size={14} weight="bold" /></a>
+      </div>
+    </article>
+
+    <article class="feature-split flip mirror">
       <a class="shot" href="/work/sir-model/" data-reveal aria-label="SIR model explainer, project page">
         <Image src={sirTop} alt="The opening of the SIR explainer: a town of 100,000 people drawn as dots, part way through an outbreak." widths={[480, 800, 1200, 1600]} sizes="(max-width: 860px) 94vw, 640px" />
       </a>
@@ -78,35 +74,6 @@ const next = [
         <a class="text-link" href="/work/sir-model/">About this project<Icon name="arrow-right" size={14} weight="bold" /></a>
       </div>
     </article>
-
-    <article class="feature-split">
-      <div class="feature-copy" data-reveal>
-        <p class="status">Live demo</p>
-        <h3 class="display h-item"><a href="/work/personal-app/">Personal App</a></h3>
-        <p>A journal, a task list and a notebook in one file, made for a phone. Its colours follow the sky, from dawn through sunset to midnight. The demo comes with made-up entries so you can poke at it.</p>
-        <a class="text-link" href="/work/personal-app/">Try the demo<Icon name="arrow-right" size={14} weight="bold" /></a>
-      </div>
-      <div class="phone-pair">
-        <a class="phone" href="/work/personal-app/" data-reveal aria-label="Personal App, project page"><Image src={appTwilight} alt="Personal App notes screen in its twilight theme." widths={[240, 400, 560]} sizes="(max-width: 860px) 44vw, 260px" /></a>
-        <a class="phone" href="/work/personal-app/" data-reveal style="--i:1" tabindex="-1" aria-hidden="true"><Image src={appDawn} alt="" widths={[240, 400, 560]} sizes="(max-width: 860px) 44vw, 260px" /></a>
-      </div>
-    </article>
-  </section>
-
-  <section class="section shell" id="next">
-    <div class="section-head" data-reveal>
-      <h2 class="display h-section">In the works</h2>
-      <p class="lede">Things I have built or am building. Their pages are not written yet.</p>
-    </div>
-    <div class="next-grid">
-      {next.map((n, i) => (
-        <article class:list={['next-item', { lead: n.lead }]} data-reveal style={`--i:${i % 3}`}>
-          <h3 class="display h-item">{n.title}</h3>
-          <p>{n.text}</p>
-          <p class="status">{n.status}</p>
-        </article>
-      ))}
-    </div>
   </section>
 
   <section class="section shell">

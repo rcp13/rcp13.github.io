@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Low-Cost Plastic Fiber Optic Liquid Level Sensor | Rhydham Patel</title>
 <meta name="description" content="The interactive edition of a course report on a liquid level sensor built from a plastic optical fiber. Every figure is live.">
-<link rel="canonical" href="https://rcp13.github.io/work/fibre-sensor/live/">
+<link rel="canonical" href="https://rcp13.github.io/work/fiber-sensor/live/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap">
 <style>
@@ -716,7 +716,7 @@ h4 .num{color:var(--ink-3);font-weight:400;margin-right:.36em}
 
 <a class="skip" href="#abstract">Skip to the report</a>
 
-<div class="site-strip"><div class="wrap"><a href="/work/fibre-sensor/"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg><span>Rhydham Patel, about this project</span></a></div></div>
+<div class="site-strip"><div class="wrap"><a href="/work/fiber-sensor/"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg><span>Rhydham Patel, about this project</span></a></div></div>
 
 <header class="nav" id="top">
   <div class="wrap nav-in">
@@ -932,7 +932,7 @@ h4 .num{color:var(--ink-3);font-weight:400;margin-right:.36em}
     <h3><span class="num">C.</span> Product Generation</h3>
     <div class="two">
       <div class="prose p1">
-        <p>To create a prototype of the product, POF fiber, an LED, phototransistor, and load resistors were needed. The parts used for this project were provided by Dr. George Knopf and the laboratory supervisor Mohamed Bognash in the Department of Mechanical and Materials Engineering at the University of Western Ontario. Since the project is not funded, the available parts are composed of components which are already at the laboratory.</p>
+        <p>To create a prototype of the product, POF fiber, an LED, phototransistor, and load resistors were needed. The parts used for this project were provided by the course instructor and the laboratory supervisor in the Department of Mechanical and Materials Engineering at the University of Western Ontario. Since the project is not funded, the available parts are composed of components which are already at the laboratory.</p>
         <h4><span class="num">1)</span> System Overview</h4>
         <p>The system functions through the change in transmission of light through a POF which has been partially stripped of its jacketing. A schematic of the system is provided in <a class="figref" href="#fig1" data-fig="fig1" data-set='{"level":6}'>Fig. 1</a>.</p>
         <p>In this system, when the light is transmitted by the LED, the light interacts with the air and water at the exposed portion of the fiber. Depending on the liquid level, water will interact with the surface of the fiber to cause a loss of light. This output is converted from light to current by the phototransistor and will change the voltage reading at the output of the phototransistor circuit.</p>
@@ -951,7 +951,7 @@ h4 .num{color:var(--ink-3);font-weight:400;margin-right:.36em}
     <div class="two flip" id="circuits">
       <div class="prose p1">
         <p>For the circuitry, a simple receiver and emitter circuit was designed using resistors, an LED, and a phototransistor. The specific values of components were chosen by considering circuit designs from previous coursework. On the emitter side, a 100 Ohm resistor was connected to IF E91A near infrared (NIR) LED. This LED was chosen since it emits a peak wavelength of 940 nm, which matches the peak wavelength sensitivity of the phototransistor (also 940 nm) <a class="cite" href="#ref-4">[4]</a>, <a class="cite" href="#ref-5">[5]</a>. On the emitter side, the SDP8436 transistor was connected to a 100 Ohm load resistor in a common emitter configuration, which causes an increase in voltage as the amount of light received decreases <a class="cite" href="#ref-6">[6]</a>. A schematic showing circuit configurations for the emitter and receiver are shown in <a class="figref" href="#fig5" data-fig="fig5" data-set='{"level":0}'>Fig. 5</a>.</p>
-        <p>To avoid LED burnout, the voltage V<sub>C</sub> across the emitter circuit was taken to be 3V through suggestion by the laboratory supervisor Mr. Bognash. The voltage V<sub>CC</sub> across the receiver circuit was chosen to be 1V. This voltage was chosen so that the phototransistor may operate in active mode <a class="cite" href="#ref-6">[6]</a>.</p>
+        <p>To avoid LED burnout, the voltage V<sub>C</sub> across the emitter circuit was taken to be 3V through suggestion by the laboratory supervisor. The voltage V<sub>CC</sub> across the receiver circuit was chosen to be 1V. This voltage was chosen so that the phototransistor may operate in active mode <a class="cite" href="#ref-6">[6]</a>.</p>
       </div>
       <div class="track-b">
         <figure class="fig" id="fig5">
@@ -1131,7 +1131,7 @@ h4 .num{color:var(--ink-3);font-weight:400;margin-right:.36em}
 <section class="sec wrap" id="references" data-spy="references">
   <h2 class="chapter small">Acknowledgements</h2>
   <div class="prose ack">
-    <p>I would like to acknowledge the help given by laboratory supervisor Mohamed Bognash in troubleshooting circuitry related issues.</p>
+    <p>I would like to acknowledge the help given by the laboratory supervisor in troubleshooting circuitry related issues.</p>
   </div>
   <h2 class="chapter small refs-h">References</h2>
   <ol class="refs">

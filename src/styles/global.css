@@ -172,6 +172,7 @@ button { font: inherit; color: inherit; }
 .hero-visual { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; }
 .hero-visual .shot { grid-column: 4 / 13; grid-row: 1; margin-bottom: 10%; }
 .hero-visual .phone { grid-column: 1 / 6; grid-row: 1; z-index: 1; }
+.hero-visual.solo .shot { grid-column: 1 / -1; margin-bottom: 0; }
 @media (prefers-reduced-motion: no-preference) {
   .hero-text > * { animation: rise .8s var(--ease) both; animation-delay: calc(var(--i, 0) * 80ms + 40ms); }
   .hero-visual .shot { animation: rise 1s var(--ease) .2s both; }
@@ -207,21 +208,18 @@ button { font: inherit; color: inherit; }
 .feature-split { display: grid; grid-template-columns: minmax(0, var(--measure)) minmax(0, 1fr); gap: clamp(28px, 5.5vw, 84px); align-items: center; margin-top: clamp(64px, 9vw, 120px); }
 /* The same split with the picture first: picture in the wide track, words beside it. */
 .feature-split.flip { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+/* Mirrored: the same split with the words first on wide screens. On a phone the picture still comes first. */
+@media (min-width: 861px) {
+  .feature-split.flip.mirror { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+  .feature-split.flip.mirror .shot { order: 2; }
+}
 .phone-pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 2.4vw, 28px); align-items: start; max-width: 560px; justify-self: end; width: 100%; }
 .phone-pair .phone:last-child { margin-top: 18%; }
 .phone-pair a { text-decoration: none; }
 @media (max-width: 860px) {
-  .feature-wide-body, .feature-split { grid-template-columns: 1fr; }
+  .feature-wide-body, .feature-split, .feature-split.flip { grid-template-columns: 1fr; }
   .phone-pair { justify-self: start; max-width: 440px; }
 }
-
-/* In the works: two larger entries, then three smaller ones. A rule above each, no boxes. */
-.next-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(28px, 4vw, 44px) clamp(20px, 3vw, 40px); }
-.next-item { grid-column: span 2; display: grid; gap: 10px; align-content: start; padding-top: 16px; border-top: 1px solid var(--rule-2); }
-.next-item.lead { grid-column: span 3; }
-.next-item p:not(.status) { color: var(--ink-2); font-size: 17px; line-height: 1.55; max-width: 32em; text-wrap: pretty; }
-.next-item:not(.lead) .h-item { font-size: 19px; letter-spacing: -.015em; }
-@media (max-width: 860px) { .next-item, .next-item.lead { grid-column: 1 / -1; } }
 
 /* Closing statement, set like the report's closing prose. */
 .statement { display: grid; gap: 20px; justify-items: start; max-width: 36em; padding-top: 28px; border-top: 1px solid var(--ink); }
