@@ -205,6 +205,8 @@ button { font: inherit; color: inherit; }
 
 /* Feature two: words in the text track, two phone captures beside them, stepped. */
 .feature-split { display: grid; grid-template-columns: minmax(0, var(--measure)) minmax(0, 1fr); gap: clamp(28px, 5.5vw, 84px); align-items: center; margin-top: clamp(64px, 9vw, 120px); }
+/* The same split with the picture first: picture in the wide track, words beside it. */
+.feature-split.flip { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
 .phone-pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 2.4vw, 28px); align-items: start; max-width: 560px; justify-self: end; width: 100%; }
 .phone-pair .phone:last-child { margin-top: 18%; }
 .phone-pair a { text-decoration: none; }

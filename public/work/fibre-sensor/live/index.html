@@ -1,0 +1,1870 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Low-Cost Plastic Fiber Optic Liquid Level Sensor | Rhydham Patel</title>
+<meta name="description" content="The interactive edition of a course report on a liquid level sensor built from a plastic optical fiber. Every figure is live.">
+<link rel="canonical" href="https://rcp13.github.io/work/fibre-sensor/live/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap">
+<style>
+/* The shared look of the explainers: tokens, type, navigation, controls, report structure and
+   figure chrome. Taken from the SIR explainer so every explainer reads as the same series. */
+/* A two-track paper. The report's prose runs down the left track in a scientific serif;
+   living figures hold the right track or break across both. The only colours on the page
+   are the three compartments, so colour always means Susceptible, Infected or Recovered.
+   Shapes: controls are pills, figure panels take 14px corners, small insets 8px.
+   Layers: nav 30, citation popover 40, skip link 50. */
+:root{
+  --paper:#f3f7f6; --surface:#fbfdfc; --sunk:#e9eeee;
+  --ink:#0c1619; --ink-2:#3e4a4e; --ink-3:#636e71;
+  --rule:#dbe1e1; --rule-2:#b7bfc0; --ghost:#a4adae;
+  --s:#2966cc; --i:#eb3b29; --r:#009a7b;
+  --s1:#7eaefd; --s2:#528ff7; --s3:#3773d8; --s4:#1b57b9; --s5:#013d97;
+  --i1:#fe8674; --i2:#f25542; --i3:#d23525; --i4:#b01003; --i5:#850801;
+  --r1:#47c7a5; --r2:#1caa8a; --r3:#0a8c70; --r4:#056e58; --r5:#025240;
+  --wash:.10; --tank:.20; --glow:0;
+  --shadow:0 1px 0 rgba(12,22,25,.03),0 22px 44px -32px rgba(12,22,25,.30);
+  --f-display:"Archivo","Helvetica Neue",Arial,system-ui,sans-serif;
+  --f-text:"STIX Two Text","STIX Two Math","Times New Roman",Times,serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --nav-h:60px; --gutter:clamp(16px,4vw,44px); --maxw:1280px; --measure:31em;
+  --r-s:8px; --r-m:14px;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#081012; --surface:#10191b; --sunk:#030709;
+    --ink:#ebf0ef; --ink-2:#b7c0c0; --ink-3:#8a9496;
+    --rule:#232c2e; --rule-2:#3a4447; --ghost:#515a5b;
+    --s:#3899f3; --i:#ec5022; --r:#159276;
+    --s1:#035493; --s2:#0771c1; --s3:#3090e7; --s4:#62b0fd; --s5:#a3cffe;
+    --i1:#922702; --i2:#c13605; --i3:#e6572f; --i4:#fe8261; --i5:#feb7a3;
+    --r1:#04614d; --r2:#088268; --r3:#1ea384; --r4:#4bc3a2; --r5:#6fe4c2;
+    --wash:.16; --tank:.30; --glow:.20;
+    --shadow:0 1px 0 rgba(255,255,255,.03),0 26px 50px -30px rgba(0,0,0,.85);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#081012; --surface:#10191b; --sunk:#030709;
+  --ink:#ebf0ef; --ink-2:#b7c0c0; --ink-3:#8a9496;
+  --rule:#232c2e; --rule-2:#3a4447; --ghost:#515a5b;
+  --s:#3899f3; --i:#ec5022; --r:#159276;
+  --s1:#035493; --s2:#0771c1; --s3:#3090e7; --s4:#62b0fd; --s5:#a3cffe;
+  --i1:#922702; --i2:#c13605; --i3:#e6572f; --i4:#fe8261; --i5:#feb7a3;
+  --r1:#04614d; --r2:#088268; --r3:#1ea384; --r4:#4bc3a2; --r5:#6fe4c2;
+  --wash:.16; --tank:.30; --glow:.20;
+  --shadow:0 1px 0 rgba(255,255,255,.03),0 26px 50px -30px rgba(0,0,0,.85);
+  color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 20px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-text);font-size:18.5px;line-height:1.6;font-kerning:normal;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--ink);color:var(--paper)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+a{color:inherit}
+var{font-family:var(--f-text);font-style:italic}
+sub{font-size:.72em;line-height:0}
+button{font:inherit;color:inherit}
+.wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gutter)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-80px;z-index:50;background:var(--ink);color:var(--paper);padding:10px 14px;border-radius:var(--r-s);font:600 14px/1 var(--f-display);text-decoration:none}
+.skip:focus{top:12px}
+.ic{width:1em;height:1em;fill:currentColor;flex:none;display:block}
+[hidden]{display:none !important}
+
+/* compartment keys */
+.k-s{fill:var(--s)} .k-i{fill:var(--i)} .k-r{fill:none;stroke:var(--r);stroke-width:1.8}
+.key{width:14px;height:14px;flex:none}
+.lk{display:inline-block;width:16px;height:0;border-top:2.5px solid var(--ink);border-radius:2px;flex:none}
+.lk-s{border-color:var(--s)} .lk-i{border-color:var(--i)} .lk-r{border-color:var(--r)}
+
+/* ---------- navigation ---------- */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--paper);border-bottom:1px solid var(--rule)}
+@supports (background:color-mix(in srgb,red 50%,blue)){
+  .nav{background:color-mix(in srgb,var(--paper) 93%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:var(--nav-h);gap:24px}
+.brand{display:flex;align-items:center;gap:10px;font:600 15px/1 var(--f-display);font-stretch:112%;letter-spacing:-.01em;color:var(--ink);text-decoration:none;white-space:nowrap;border-radius:var(--r-s)}
+.brand-mark{width:40px;height:16px;flex:none}
+.nav-links{display:flex;gap:2px}
+.nav-links a{font:500 14px/1 var(--f-display);color:var(--ink-2);text-decoration:none;padding:9px 12px;border-radius:999px;white-space:nowrap;transition:color .2s,background-color .2s}
+.nav-links a:hover{color:var(--ink);background:var(--sunk)}
+.nav-links a[aria-current="true"]{color:var(--paper);background:var(--ink)}
+.nav-menu{display:none;position:relative}
+.nav-menu summary{list-style:none;display:flex;align-items:center;gap:8px;height:38px;padding:0 14px;border:1px solid var(--rule-2);border-radius:999px;font:500 14px/1 var(--f-display);cursor:pointer}
+.nav-menu summary::-webkit-details-marker{display:none}
+.nav-pop{position:absolute;right:0;top:46px;width:min(300px,calc(100vw - 32px));background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-m);box-shadow:var(--shadow);padding:8px;display:grid}
+.nav-pop a{font:500 15px/1.2 var(--f-display);color:var(--ink);text-decoration:none;padding:11px 12px;border-radius:var(--r-s)}
+.nav-pop a:hover{background:var(--sunk)}
+.progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ink);transform-origin:0 50%;transform:scaleX(0)}
+
+/* ---------- buttons and controls ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font:600 15px/1 var(--f-display);text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform .2s var(--ease),background-color .2s,color .2s,border-color .2s,opacity .2s}
+.btn:hover{background:var(--ink-2);border-color:var(--ink-2)}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule-2)}
+.btn.ghost:hover{background:transparent;border-color:var(--ink)}
+.btn.ghost[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.sm{height:34px;padding:0 13px;font-size:13px;font-weight:500;gap:6px}
+.btn[disabled]{opacity:.4;cursor:default;pointer-events:none}
+.icon-btn{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--rule-2);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;font-size:15px;padding:0;transition:transform .2s var(--ease),border-color .2s}
+.icon-btn:hover{border-color:var(--ink)}
+.icon-btn:active{transform:scale(.96)}
+.icon-btn.sm{width:36px;height:36px;font-size:13px}
+.icon-btn .i-pause,.btn.play .i-pause{display:none}
+.icon-btn[data-on="1"] .i-play,.btn.play[data-on="1"] .i-play{display:none}
+.icon-btn[data-on="1"] .i-pause,.btn.play[data-on="1"] .i-pause{display:block}
+.btn.play[data-on="1"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+.seg{display:inline-flex;padding:3px;border-radius:999px;background:var(--sunk);border:1px solid var(--rule);gap:2px;max-width:100%}
+.seg label{position:relative;cursor:pointer;display:block}
+.seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.seg span{display:block;padding:7px 13px;border-radius:999px;font:500 13px/1.15 var(--f-display);color:var(--ink-2);white-space:nowrap;transition:background-color .2s,color .2s}
+.seg label:hover span{color:var(--ink)}
+.seg input:checked + span{background:var(--ink);color:var(--paper)}
+.seg input:focus-visible + span{outline:2px solid var(--ink);outline-offset:2px}
+
+.rng{-webkit-appearance:none;appearance:none;width:100%;height:28px;margin:0;background:transparent;cursor:pointer;--fill:0%;border-radius:6px}
+.rng::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(to right,var(--ink) var(--fill),var(--rule-2) var(--fill))}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7px;border-radius:50%;background:var(--ink);border:3px solid var(--surface);box-shadow:0 0 0 1px var(--ink)}
+.rng::-moz-range-track{height:4px;border-radius:2px;background:var(--rule-2)}
+.rng::-moz-range-progress{height:4px;border-radius:2px;background:var(--ink)}
+.rng::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--ink);border:3px solid var(--surface);box-shadow:0 0 0 1px var(--ink)}
+.rng:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+.field-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline}
+.field-row label{font:500 13.5px/1.3 var(--f-display);color:var(--ink-2)}
+.field-row label var{font-size:1.12em;color:var(--ink)}
+.field-row output{font:500 13.5px/1.3 var(--f-mono);color:var(--ink);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.field-row .rng,.field-row .tick-row{grid-column:1 / -1}
+.tick-row{position:relative;height:34px;margin-top:-3px}
+.tick-row button{position:absolute;top:0;transform:translateX(-50%);background:none;border:0;padding:9px 5px 2px;font:500 11.5px/1.2 var(--f-display);color:var(--ink-3);cursor:pointer;text-align:center;white-space:nowrap;border-radius:6px}
+.tick-row button::before{content:"";position:absolute;left:50%;top:0;width:1px;height:6px;background:var(--rule-2)}
+.tick-row button:hover{color:var(--ink)}
+.tick-row button[aria-pressed="true"]{color:var(--ink);font-weight:600}
+.tick-row button small{display:block;font-size:10.5px;font-weight:400;margin-top:1px}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(32px,5vw,80px);align-items:center;padding-block:clamp(32px,5.5vh,64px) clamp(44px,7vh,84px)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:6px 0;margin:0 0 22px;font:500 14px/1.3 var(--f-display);color:var(--ink-2)}
+.hero-meta span + span{margin-left:14px;padding-left:14px;border-left:1px solid var(--rule-2)}
+h1{font-family:var(--f-display);font-stretch:112%;font-weight:600;font-size:clamp(32px,3.4vw,50px);line-height:1.05;letter-spacing:-.035em;margin:0;text-wrap:balance}
+.hero-sub{font-size:clamp(18px,1.5vw,21px);line-height:1.5;color:var(--ink-2);margin:22px 0 0;max-width:30em;text-wrap:pretty}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero-vis{display:grid;gap:14px;min-width:0}
+.field-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}
+.field-day{display:flex;align-items:baseline;gap:8px;font:500 13px/1 var(--f-display);color:var(--ink-3)}
+.field-day output{font:600 34px/1 var(--f-display);font-stretch:112%;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums;min-width:2.3ch}
+.field-counts{display:flex;gap:18px;margin:0}
+.field-counts div{display:grid;gap:4px}
+.field-counts dt{display:flex;align-items:center;gap:5px;font:500 12.5px/1 var(--f-display);color:var(--ink-2)}
+.field-counts dd{margin:0;padding-left:19px;font:500 15px/1 var(--f-mono);font-variant-numeric:tabular-nums;color:var(--ink);min-width:6.2ch}
+.field{display:grid;place-items:center}
+#hero-canvas{display:block;width:min(100%,54vh,480px);aspect-ratio:1 / 1}
+.scrub{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+.scrub-track{position:relative;height:50px;border-block:1px solid var(--rule);touch-action:pan-y;cursor:ew-resize;border-radius:2px}
+#hero-mini{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+#hero-mini path{fill:none;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round}
+.scrub-head{position:absolute;top:-5px;bottom:-5px;left:0;width:2px;margin-left:-1px;background:var(--ink);pointer-events:none}
+.scrub-head::after{content:"";position:absolute;left:50%;bottom:-6px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--ink)}
+.scrub-track input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.scrub-track:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:8px}
+.field-cap{margin:6px 0 0;font:400 13.5px/1.45 var(--f-display);color:var(--ink-2)}
+
+/* ---------- report structure ---------- */
+.sec{padding-block:clamp(34px,5vw,60px)}
+.chapter{font-family:var(--f-display);font-stretch:112%;font-weight:600;font-size:clamp(27px,3vw,40px);letter-spacing:-.03em;line-height:1.08;margin:0 0 clamp(26px,3.6vw,44px);padding-top:22px;border-top:1px solid var(--ink);text-wrap:balance}
+.chapter.small{font-size:clamp(22px,2.2vw,28px)}
+.chapter .num,h3 .num,h4 .num{color:var(--ink-3);font-weight:400;margin-right:.36em}
+h3{font-family:var(--f-display);font-stretch:106%;font-weight:600;font-size:clamp(22px,2.1vw,27px);letter-spacing:-.02em;line-height:1.15;margin:0 0 20px;text-wrap:balance}
+h4{font-family:var(--f-display);font-weight:600;font-size:18px;line-height:1.25;margin:0 0 12px;text-wrap:balance}
+h4 var,h3 var{font-weight:500}
+.h-quiet{font:600 15px/1.2 var(--f-display);margin:0 0 14px}
+.sub{padding-top:clamp(40px,5.5vw,72px);scroll-margin-top:calc(var(--nav-h) + 4px)}
+.chapter + .sub{padding-top:0}
+.sub > .two + .fig,.sub > .block,.sub > .two + .two,.sub > .block + .two{margin-top:clamp(40px,5vw,64px)}
+.block > .fig{margin-block:26px 30px}
+.prose{max-width:var(--measure);min-width:0}
+.prose p{margin:0 0 1.05em;text-wrap:pretty}
+.prose > :last-child{margin-bottom:0}
+.prose.lead{font-size:clamp(19px,1.55vw,21px);line-height:1.56}
+.prose.closing{max-width:36em;font-size:clamp(19px,1.6vw,21.5px);line-height:1.58}
+.first::first-letter{float:left;font-size:3.42em;line-height:.8;padding:.07em .09em 0 0;font-variant-caps:normal;letter-spacing:0}
+.sc{font-variant-caps:all-small-caps;letter-spacing:.05em}
+
+.two{display:grid;grid-template-columns:minmax(0,var(--measure)) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:clamp(36px,5.5vw,84px);align-items:start}
+.two > .p1{grid-column:1;grid-row:1}
+.two > .p2{grid-column:1;grid-row:2;margin-top:1.05em}
+.two > .track-b{grid-column:2;grid-row:1 / span 2;align-self:stretch;min-width:0}
+.two > .track-b > *{position:sticky;top:calc(var(--nav-h) + 22px)}
+.two.flip{grid-template-columns:minmax(0,1fr) minmax(0,var(--measure))}
+.two.flip > .p1,.two.flip > .p2{grid-column:2}
+.two.flip > .track-b{grid-column:1}
+.two.eqs > .p2,.two.methods > .p2{margin-top:1.6em}
+.eqsec + .eqsec{margin-top:2em}
+.eqsec > p{margin:0 0 1.05em}
+.eqsec > :last-child{margin-bottom:0}
+
+/* links inside prose */
+a.cite{color:var(--ink-2);text-decoration:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+a.cite:hover{color:var(--ink);text-decoration:underline}
+a.eqref{text-decoration:none;white-space:nowrap}
+a.eqref:hover{text-decoration:underline}
+a.figref{font-weight:600;white-space:nowrap;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;text-decoration-color:var(--rule-2);border-radius:4px;transition:text-decoration-color .2s,background-color .2s}
+a.figref:hover{text-decoration-color:var(--ink);background:var(--sunk)}
+a.figref.act{white-space:normal}
+a.coderef{text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:3px;text-decoration-color:var(--ink-3);border-radius:4px;transition:background-color .2s}
+a.coderef:hover{background:var(--sunk)}
+
+/* margin column */
+.side{font-family:var(--f-display);padding-top:4px;max-width:26em}
+.side-h{font:600 15px/1.2 var(--f-display);font-stretch:100%;letter-spacing:0;margin:0 0 14px}
+.terms,.guide-list{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15px;line-height:1.45;color:var(--ink-2)}
+.guide-list{gap:12px;font-size:14.5px;line-height:1.5}
+.guide-key{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--rule);font:500 13px/1 var(--f-display);color:var(--ink-2)}
+.guide-key li{display:flex;align-items:center;gap:7px}
+
+/* assumptions */
+.assume{list-style:none;margin:30px 0 32px;padding:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px}
+.assume li{grid-column:span 3;border-top:1px solid var(--rule-2);padding-top:14px;display:grid;gap:8px;align-content:start}
+.assume li:nth-child(n+5){grid-column:span 4}
+.assume .n{font:600 13px/1 var(--f-mono);color:var(--ink-3)}
+.assume p{margin:0;font-size:19px;line-height:1.36;text-wrap:balance}
+.assume small{font:400 12.5px/1.45 var(--f-display);color:var(--ink-3)}
+
+/* glossaries */
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin:0 0 1.2em;padding-block:8px;border-block:1px solid var(--rule);font-family:var(--f-display);font-size:15px;line-height:1.35}
+.gloss div{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:10px;align-items:baseline;padding:6px 0}
+.gloss .wide{grid-column:1 / -1;grid-template-columns:6.2em minmax(0,1fr)}
+.gloss dt{font-weight:500;color:var(--ink);white-space:nowrap}
+.gloss dt var{font-size:1.14em}
+.gloss dd{margin:0;color:var(--ink-2)}
+.gloss.vals{grid-template-columns:minmax(0,1fr)}
+.gloss.vals div{grid-template-columns:6.2em minmax(0,1fr)}
+.gloss.vals b{font:500 15px/1.35 var(--f-mono);color:var(--ink);margin-right:10px}
+
+/* equations */
+.eq{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;margin:1.05em 0 1.15em;padding:4px 6px;border-radius:var(--r-s);scroll-margin-top:calc(var(--nav-h) + 90px)}
+.eq-b{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.12em .4em;font-size:1.13em;line-height:1.2;font-style:italic;min-width:0}
+.eq-b .op,.eq-b .par,.eq-b .unit{font-style:normal}
+.eq-b .op.neg{margin-right:-.22em}
+.eq-b .par.l{margin-right:-.5em}
+.eq-b .par.r{margin-left:-.5em}
+.term > span + .op{margin-inline:-.12em}
+.eq-n{font-size:15px;line-height:1;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.fr{display:inline-flex;flex-direction:column;align-items:center;text-align:center;line-height:1.14;vertical-align:middle}
+.fr > span:first-child{padding:0 .3em .13em;border-bottom:1.2px solid currentColor}
+.fr > span:last-child{padding:.15em .3em 0}
+.unit{display:inline-flex;align-items:center;gap:.06em;margin-left:.45em;color:var(--ink-2)}
+.unit .fr{font-size:.84em}
+.w{white-space:nowrap}
+.term{display:inline-flex;align-items:center;gap:.3em;border-radius:6px;padding:.14em .32em;transition:background-color .2s,box-shadow .2s;cursor:help}
+.term:hover,.term[data-on="1"]{background:var(--sunk);box-shadow:inset 0 0 0 1px var(--rule-2)}
+.eq:target,.refs li:target{animation:mark 1.8s var(--ease)}
+@keyframes mark{0%,40%{background:var(--sunk)}100%{background:transparent}}
+
+/* ---------- figures ---------- */
+.fig,.tanks,.code{margin:0;background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-m);box-shadow:var(--shadow);min-width:0}
+.fig,.tanks{padding:clamp(14px,1.8vw,22px)}
+figcaption,.cell-cap{margin:14px 0 0;font:400 13.5px/1.45 var(--f-display);color:var(--ink-2);text-wrap:pretty}
+figcaption b,.cell-cap b{font-weight:600;color:var(--ink)}
+figcaption.has-tools{display:flex;justify-content:space-between;align-items:flex-end;gap:10px 20px}
+figcaption.has-tools > span{min-width:0}
+figcaption.has-tools .btn{flex:none}
+.fig.flash,.t1.flash,.code.flash{animation:flash 1.2s var(--ease)}
+@keyframes flash{0%{outline:3px solid transparent;outline-offset:6px}25%{outline:3px solid var(--ink);outline-offset:2px}100%{outline:3px solid transparent;outline-offset:2px}}
+.fig-top{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap;margin-bottom:10px}
+.fig-tools{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.plot-note{margin:10px 0 0;font:400 12.5px/1.45 var(--f-display);color:var(--ink-3)}
+
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;min-height:34px;font:500 13px/1.2 var(--f-display);color:var(--ink-2)}
+.legend.col{flex-direction:column;align-items:flex-start;gap:9px;min-height:0}
+.legend .it{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.legend .it b{font:500 13px/1 var(--f-mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.legend .it b:empty{display:none}
+.legend .it var{font-size:1.1em}
+.legend.ramp{min-height:0;margin-bottom:8px;gap:6px 14px}
+.legend .sw{display:inline-flex;gap:3px;align-items:center}
+.legend .sw i{width:15px;height:0;border-top:2.5px solid;border-radius:2px}
+
+.plot-host{position:relative;height:clamp(250px,40vh,350px);min-width:0;touch-action:pan-y;border-radius:6px}
+.plot-host.tall{height:clamp(270px,46vh,420px)}
+.plot-host.small{height:clamp(200px,28vh,240px)}
+.plot{display:block;width:100%;height:100%;overflow:visible;cursor:crosshair;-webkit-user-select:none;user-select:none}
+.plot text{font:500 11.5px/1 var(--f-display);fill:var(--ink-3);font-variant-numeric:tabular-nums}
+.plot .grid line{stroke:var(--rule);stroke-width:1;shape-rendering:crispEdges}
+.plot .grid .base{stroke:var(--rule-2)}
+.plot .ln{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.plot .halo{fill:none;stroke:var(--surface);stroke-linejoin:round;stroke-linecap:round}
+.plot .area{stroke:none;opacity:var(--wash)}
+.plot .cross .v{stroke:var(--ink);stroke-width:1;shape-rendering:crispEdges}
+.plot .cross circle,.plot .mk circle{stroke:var(--surface);stroke-width:2}
+.plot .cross .tag rect{fill:var(--ink)}
+.plot .cross .tag text{fill:var(--paper);font-weight:600}
+.plot .mk text,.plot .lbl{fill:var(--ink-2);paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+.plot .mk .guide{stroke:var(--ink-3);stroke-width:1;stroke-dasharray:2 3}
+.plot .sym{font:italic 500 13px/1 var(--f-text)}
+
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 24px;margin:20px 0 0;padding-top:16px;border-top:1px solid var(--rule)}
+.stats div{min-width:0}
+.stats dt{font:500 13px/1.3 var(--f-display);color:var(--ink-2)}
+.stats dd{margin:6px 0 0;display:grid;gap:5px}
+.stats output{font:600 clamp(26px,2.5vw,35px)/1 var(--f-display);letter-spacing:-.03em;color:var(--ink)}
+.stats small{font:400 12.5px/1.3 var(--f-display);color:var(--ink-3)}
+.stats.compact{gap:12px 16px;margin-top:14px;padding-top:14px}
+.stats.compact dt{font-size:12.5px}
+.stats.compact dd{margin-top:4px}
+.stats.compact output{font-size:19px;letter-spacing:-.02em;white-space:nowrap}
+.stats.inline{display:flex;flex-wrap:wrap;gap:8px 26px;margin:0;padding:0;border:0}
+
+.fig-table{overflow-x:auto;margin-top:6px}
+.dt{border-collapse:collapse;width:100%;font:400 13.5px/1.3 var(--f-display);font-variant-numeric:tabular-nums}
+.dt caption{text-align:left;caption-side:top;padding:4px 0 10px;color:var(--ink-2);font-weight:500}
+.dt th{text-align:right;vertical-align:bottom;font-weight:600;font-size:13px;line-height:1.25;padding:8px 8px;border-bottom:1px solid var(--rule-2)}
+.dt th:first-child,.dt td:first-child{text-align:left;padding-left:0}
+.dt th:last-child,.dt td:last-child{padding-right:6px}
+.dt td{text-align:right;padding:7px 8px;font-family:var(--f-mono);font-size:13px;white-space:nowrap}
+.dt tr[data-on="1"] td{background:var(--sunk)}
+
+/* Fig. 1 */
+.fig-grid{display:grid;grid-template-columns:minmax(0,1fr) 284px;gap:26px;align-items:start}
+.fig-chart{min-width:0}
+.fig-rail{display:grid;gap:15px;padding-left:26px;border-left:1px solid var(--rule);align-content:start}
+.rail-h{font:600 14px/1 var(--f-display);margin:9px 0 2px}
+.derived{margin:2px 0 0;padding-top:14px;border-top:1px solid var(--rule);display:grid;gap:7px}
+.derived div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:400 13px/1.3 var(--f-display);color:var(--ink-2)}
+.derived dd{margin:0;font:500 13px/1.3 var(--f-mono);color:var(--ink);white-space:nowrap}
+.fig-rail .btn{justify-self:start}
+
+/* effect of N */
+.n-grid{display:grid;grid-template-columns:196px repeat(3,minmax(0,1fr));gap:0}
+.n-key{display:flex;flex-direction:column;gap:16px;padding:12px 20px 0 0}
+.n-day{margin:0;display:flex;align-items:baseline;gap:8px;font:500 13px/1 var(--f-display);color:var(--ink-3)}
+.n-day output{font:600 30px/1 var(--f-display);font-stretch:112%;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+.n-key .plot-note{margin:0}
+.n-cell,.g-cell{min-width:0;padding:12px;border-radius:10px;transition:background-color .3s}
+.n-cell[data-on="1"],.g-cell[data-on="1"]{background:var(--sunk)}
+.cell-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 8px;font:500 14px/1.2 var(--f-display)}
+.cell-h b{font-weight:600}
+.cell-h i{font:500 12.5px/1.2 var(--f-display);color:var(--ink-3);margin-right:auto;white-space:nowrap}
+.cell-h span{font:500 12px/1.2 var(--f-mono);color:var(--ink-2);white-space:nowrap}
+.n-cell .cell-h span{font:500 12.5px/1.2 var(--f-display)}
+.cell-r{margin:8px 0 0;display:flex;flex-wrap:wrap;gap:4px 12px;font:500 12px/1.3 var(--f-mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.cell-r span{display:inline-flex;align-items:center;gap:5px}
+.cell-r .lk{width:10px}
+.cell-cap{margin-top:10px;font-size:13px}
+.t1{width:100%;table-layout:fixed;border-collapse:collapse;margin-top:20px;font:400 14px/1.3 var(--f-display);font-variant-numeric:tabular-nums;border-radius:var(--r-s)}
+.t1 caption{caption-side:top;text-align:left;padding:16px 0 10px;border-top:1px solid var(--rule);font:500 13.5px/1.3 var(--f-display);color:var(--ink-2)}
+.t1-no{font-weight:600;color:var(--ink);font-variant-caps:all-small-caps;letter-spacing:.07em;font-size:15.5px;margin-right:8px}
+.t1 th:first-child{width:196px}
+.t1 thead th{text-align:right;font-weight:600;padding:8px 12px;border-bottom:1px solid var(--rule-2)}
+.t1 thead th:first-child{text-align:left;padding-left:0;font-weight:500;color:var(--ink-3)}
+.t1 tbody th{text-align:left;font-weight:400;color:var(--ink-2);padding:9px 12px 9px 0}
+.t1 td{text-align:right;padding:9px 12px;font:500 15px/1.2 var(--f-mono)}
+.t1 [data-on="1"]{background:var(--sunk)}
+
+/* effect of gamma */
+.g-top{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-bottom:14px}
+.g-ctl{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.g-lab{font:500 13.5px/1 var(--f-display);color:var(--ink-2)}
+.g-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+
+/* tanks */
+.tanks > svg{display:block;width:100%;height:auto;overflow:visible}
+.tank,.pipe{transition:opacity .25s}
+.tank-box{fill:none;stroke:var(--rule-2);stroke-width:1.5;transition:stroke .25s}
+.tank-fill{opacity:var(--tank)}
+.c-s{fill:var(--s)} .c-i{fill:var(--i)} .c-r{fill:var(--r)}
+.tank-sym{font:italic 500 22px var(--f-text);fill:var(--ink);text-anchor:middle}
+.tank-name{font:500 13.5px var(--f-display);fill:var(--ink-2);text-anchor:middle}
+.tank-val{font:500 14px var(--f-mono);fill:var(--ink);text-anchor:middle}
+.pipe-l{stroke:var(--ink)}
+.pipe-m{stroke:var(--surface);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:.1 7;opacity:0}
+.pipe-h{fill:var(--ink)}
+.pipe-f{font:500 15.5px var(--f-text);fill:var(--ink);text-anchor:middle}
+.pipe-f .it{font-style:italic}
+.tanks[data-hl="inf"] .pipe[data-flow="rec"],.tanks[data-hl="inf"] .tank[data-c="R"],
+.tanks[data-hl="rec"] .pipe[data-flow="inf"],.tanks[data-hl="rec"] .tank[data-c="S"]{opacity:.28}
+.tanks[data-focus="S"] .tank[data-c="S"] .tank-box,.tanks[data-focus="I"] .tank[data-c="I"] .tank-box,.tanks[data-focus="R"] .tank[data-c="R"] .tank-box{stroke:var(--ink)}
+.flows{display:grid;gap:4px;margin-top:8px}
+.flow{display:grid;grid-template-columns:3.9em minmax(0,1fr) auto auto;gap:8px;align-items:baseline;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:var(--r-s);padding:7px 10px;font:400 13px/1.3 var(--f-display);color:var(--ink-2);cursor:pointer;transition:background-color .2s,border-color .2s}
+.flow:hover,.flow[data-on="1"]{background:var(--sunk);border-color:var(--rule)}
+.flow-f{font:500 16px/1 var(--f-text);color:var(--ink)}
+.flow output{font:500 14px/1 var(--f-mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.flow-u{font-size:12px;color:var(--ink-3)}
+.tank-ctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:10px;padding-top:12px;border-top:1px solid var(--rule)}
+.tank-day{font:500 13.5px/1 var(--f-mono);min-width:7ch;text-align:right;font-variant-numeric:tabular-nums}
+
+/* reproduction number */
+.r0{margin-top:clamp(28px,4vw,44px)}
+.r0-grid{display:grid;grid-template-columns:270px minmax(0,1fr) minmax(0,.9fr);gap:22px 34px;align-items:start}
+.r0-ctl{display:grid;gap:16px;align-content:start}
+.r0-ctl .btn{justify-self:start}
+.r0-out{min-width:0}
+.r0-eq{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.r0-lhs{font-size:22px}
+.r0-eq output{font:600 clamp(40px,4.4vw,58px)/1 var(--f-display);font-stretch:112%;letter-spacing:-.035em}
+.r0-verdict{flex-basis:100%;font:500 14.5px/1.35 var(--f-display);color:var(--ink-2)}
+.r0-line{margin-top:14px;height:96px;position:relative}
+.r0-line svg{display:block;width:100%;height:100%;overflow:visible}
+.r0-line text{font:500 11.5px/1 var(--f-display);fill:var(--ink-3)}
+.r0-line .ax{stroke:var(--rule-2);stroke-width:1.5;stroke-linecap:round}
+.r0-line .ax.on{stroke:var(--ink)}
+.r0-line .tk{stroke:var(--rule-2);stroke-width:1}
+.r0-line .th{stroke:var(--ink);stroke-width:1.5}
+.r0-line .ref line{stroke:var(--ink-3);stroke-width:1}
+.r0-line .ref text{fill:var(--ink-2)}
+.r0-line .zone{fill:var(--ink-2);font-weight:600}
+.r0-line .hd{fill:var(--ink);stroke:var(--surface);stroke-width:3}
+.r0-plot{min-width:0}
+.r0-plot .plot-host{height:176px}
+
+/* code */
+.code{overflow:hidden}
+.code-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--rule)}
+.code-view{position:relative;max-height:min(46vh,480px);overflow:auto;outline-offset:-3px}
+.code-pre{margin:0;padding:12px 0;font:400 12.5px/1.65 var(--f-mono);tab-size:4;color:var(--ink);width:max-content;min-width:100%}
+.code-pre code{font:inherit;display:block}
+.code-pre .l{display:block;padding-right:18px;min-height:1.65em}
+.code-pre .l::before{content:attr(data-n);display:inline-block;width:3.3em;padding-right:1.2em;text-align:right;color:var(--ink-3);-webkit-user-select:none;user-select:none}
+.code-pre .l[data-on="1"]{background:var(--sunk)}
+.tk-c{color:var(--ink-3);font-style:italic}
+.tk-k,.tk-f{font-weight:600}
+.tk-s{color:var(--ink-2)}
+.code-out{border-top:1px solid var(--rule);padding:12px 16px 14px;background:var(--sunk)}
+.code-out-h{font:600 12.5px/1 var(--f-display);color:var(--ink-2)}
+.code-out pre{margin:8px 0 0;font:400 12.5px/1.6 var(--f-mono);color:var(--ink);white-space:pre-wrap}
+.code figcaption{margin:0;padding:12px 16px 14px;border-top:1px solid var(--rule)}
+
+/* model variations */
+.variants{display:grid;gap:14px;justify-items:start}
+.v-svg{display:block;width:100%;height:auto;overflow:visible}
+.v-all,.v-node,.v-back,.v-back-h{transition:transform .65s var(--ease),opacity .4s}
+.v-node rect{fill:var(--surface);stroke:var(--ink);stroke-width:1.5}
+.v-node text{font:italic 500 23px var(--f-text);fill:var(--ink);text-anchor:middle}
+.v-node line,.v-back{fill:none;stroke:var(--ink);stroke-width:1.5}
+.v-node polygon,.v-back-h{fill:var(--ink)}
+.v-all{transform:translate(100px,56px)}
+.n-s{transform:translateX(0)}
+.n-e{transform:translateX(40px);opacity:0}
+.n-i{transform:translateX(100px)}
+.n-r{transform:translateX(200px)}
+.v-back,.v-back-h{opacity:0}
+[data-model="seir"] .v-all{transform:translate(50px,56px)}
+[data-model="seir"] .n-e{transform:translateX(100px);opacity:1}
+[data-model="seir"] .n-i{transform:translateX(200px)}
+[data-model="seir"] .n-r{transform:translateX(300px)}
+[data-model="sirs"] .v-back,[data-model="sirs"] .v-back-h{opacity:1}
+[data-model="si"] .v-all{transform:translate(150px,56px)}
+[data-model="si"] .n-r{transform:translateX(240px);opacity:0}
+.v-desc{margin:0;font:400 14.5px/1.5 var(--f-display);color:var(--ink);min-height:4.5em}
+.v-desc b{font-weight:600}
+.variants figcaption{margin-top:0;padding-top:12px;border-top:1px solid var(--rule);justify-self:stretch}
+.plot .mk .callout{fill:var(--ink)}
+
+/* references and footer */
+.refs{list-style:none;margin:0;padding:0;columns:2;column-gap:clamp(32px,5vw,72px);font:400 15px/1.5 var(--f-display);color:var(--ink-2)}
+.refs li{display:grid;grid-template-columns:2.7em minmax(0,1fr);break-inside:avoid;padding:6px 6px 12px 0;border-radius:var(--r-s);scroll-margin-top:calc(var(--nav-h) + 24px)}
+.refs p{margin:0;overflow-wrap:anywhere}
+.rn{font:500 13.5px/1.7 var(--f-mono);color:var(--ink-3)}
+.refs a{color:var(--ink);text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--rule-2)}
+.refs a:hover{text-decoration-color:var(--ink)}
+.foot{display:grid;grid-template-columns:minmax(0,var(--measure)) minmax(0,1fr);gap:28px clamp(36px,5.5vw,84px);align-items:start;padding-block:0 72px}
+.foot > *{padding-top:28px;border-top:1px solid var(--ink)}
+.bio p{margin:0;font-size:17px;line-height:1.55}
+.colophon{font:400 14px/1.55 var(--f-display);color:var(--ink-2);display:grid;gap:16px;justify-items:start}
+.colophon p{margin:0;max-width:34em}
+.pop{position:absolute;z-index:40;max-width:min(360px,calc(100vw - 32px));background:var(--ink);color:var(--paper);font:400 13px/1.45 var(--f-display);padding:10px 12px;border-radius:var(--r-s);pointer-events:none;overflow-wrap:anywhere}
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion: no-preference){
+  .hero-text > *{animation:rise .7s var(--ease) both}
+  .hero-text > :nth-child(2){animation-delay:.05s}
+  .hero-text > :nth-child(3){animation-delay:.1s}
+  .hero-text > :nth-child(4){animation-delay:.15s}
+  .hero-vis{animation:rise .9s var(--ease) .1s both}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}}
+  .pipe-m{animation:march .7s linear infinite}
+  @keyframes march{to{stroke-dashoffset:-7.1}}
+  @supports (animation-timeline: scroll()){
+    .progress{animation:prog linear both;animation-timeline:scroll(root block)}
+    @keyframes prog{to{transform:scaleX(1)}}
+  }
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:1300px){
+  :root{--measure:29em}
+}
+@media (max-width:1100px){
+  .r0-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+  .r0-plot{grid-column:1 / -1}
+}
+@media (max-width:1120px){
+  :root{--measure:31em}
+  .two,.two.flip{grid-template-columns:minmax(0,1fr)}
+  .two > .p1,.two > .p2,.two > .track-b,.two.flip > .p1,.two.flip > .p2,.two.flip > .track-b{grid-column:1;grid-row:auto}
+  .two > .track-b{margin-block:26px 4px}
+  .two > .track-b > *{position:static}
+  .two > .p2,.two.eqs > .p2,.two.methods > .p2{margin-top:1.4em}
+  .two > .side{margin-top:28px;padding-top:22px;border-top:1px solid var(--rule);max-width:var(--measure)}
+  .foot{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:960px){
+  .nav-links{display:none}
+  .nav-menu{display:block}
+}
+@media (max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:36px}
+  #hero-canvas{width:min(100%,60vh,440px)}
+  .fig-grid{grid-template-columns:minmax(0,1fr)}
+  .fig-rail{padding-left:0;border-left:0;padding-top:18px;border-top:1px solid var(--rule);grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px}
+  .fig-rail .rail-h,.fig-rail .derived,.fig-rail .btn{grid-column:1 / -1}
+  .assume{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .assume li,.assume li:nth-child(n+5){grid-column:auto}
+  .assume li:last-child{grid-column:1 / -1}
+}
+@media (max-width:780px){
+  .n-grid,.g-grid{grid-template-columns:minmax(0,1fr)}
+  .n-key{padding:0 0 10px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px 22px}
+  .n-key .legend.col{flex-direction:row;flex-wrap:wrap}
+  .n-key .plot-note{flex-basis:100%}
+  .n-cell,.g-cell{padding:12px 8px}
+  .t1 th:first-child{width:38%}
+  .refs{columns:1}
+  .r0-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+  body{font-size:17.5px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fig-rail{grid-template-columns:minmax(0,1fr)}
+  .gloss{grid-template-columns:minmax(0,1fr)}
+  .assume{grid-template-columns:minmax(0,1fr)}
+  .assume li:last-child{grid-column:auto}
+  .hero-meta span:first-child{flex-basis:100%}
+  .hero-meta span:nth-child(2){margin-left:0;padding-left:0;border-left:0}
+  .field-counts{gap:12px}
+  .field-counts dd{font-size:13.5px;min-width:0}
+  .eq{gap:8px;padding-inline:0}
+  .eq-b{font-size:1.04em}
+  .t1{font-size:13px}
+  .t1 td{font-size:13px;padding-inline:6px}
+  .t1 thead th{padding-inline:6px}
+  .seg span{padding-inline:11px}
+  .flow{grid-template-columns:3.6em minmax(0,1fr) auto}
+  .flow-u{display:none}
+}
+</style>
+<style>
+/* What this explainer adds to the shared look. Colour always means the same thing here:
+   blue is light travelling in the fiber, red is light that is lost (and the output voltage it
+   raises), green is the critical angle. Water is a pale wash of the blue. */
+.site-strip{background:var(--sunk);border-bottom:1px solid var(--rule);font:500 13px/1 var(--f-display)}
+.site-strip a{display:inline-flex;align-items:center;gap:8px;min-height:40px;color:var(--ink-2);text-decoration:none}
+.site-strip a:hover{color:var(--ink)}
+.site-strip svg{width:15px;height:15px;fill:currentColor;flex:none}
+.brand-mark .bm-fiber{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round}
+.brand-mark .bm-water{fill:none;stroke:var(--s);stroke-width:2;stroke-linecap:round}
+.lk-light{border-color:var(--s)} .lk-lost,.lk-mean{border-color:var(--i)} .lk-crit{border-color:var(--r)}
+.lk-max{border-color:var(--i);border-top-style:dashed;width:18px}
+.field-day > span:last-child{margin-left:-2px}
+.field-counts dd{padding-left:23px;min-width:8ch}
+h4 .num{color:var(--ink-3);font-weight:400;margin-right:.36em}
+.prose h4{margin-top:1.5em}
+.prose > h4:first-child,.prose > p + h4:first-of-type:first-child{margin-top:0}
+.gloss.req{margin-top:2px}
+.gloss.req div{grid-template-columns:5.4em minmax(0,1fr)}
+.prose.ack{margin-bottom:clamp(34px,5vw,60px)}
+
+/* ---------- hero: the sensor in its container ---------- */
+#hero-svg{display:block;width:min(100%,62vh,520px);height:auto;overflow:visible}
+#hero-svg text{font:500 12px/1 var(--f-display);fill:var(--ink)}
+#hero-svg .h-sub{font-weight:400;font-size:11.5px;fill:var(--ink-3)}
+#hero-svg .h-part{font:600 11px/1 var(--f-mono);fill:var(--ink-2)}
+.h-wall{fill:none;stroke:var(--ink-2);stroke-width:2;stroke-linecap:round}
+.h-plate{fill:var(--sunk);stroke:var(--rule-2);stroke-width:1}
+.h-ticks line{stroke:var(--ink-3);stroke-width:1}
+#hero-svg .h-ticks text{font:500 10.5px/1 var(--f-mono);fill:var(--ink-3)}
+.h-water{fill:var(--s);opacity:calc(var(--wash) + .08)}
+.h-surface{stroke:var(--s);stroke-width:1.75}
+.h-zero{stroke:var(--ink-3);stroke-width:1;stroke-dasharray:3 4}
+.h-lead{stroke:var(--ink-3);stroke-width:1}
+.h-jacket{fill:none;stroke:var(--ink);stroke-width:7;stroke-linecap:round}
+.h-core{fill:none;stroke:var(--ghost);stroke-width:3.6}
+.h-light{fill:none;stroke:var(--s);stroke-width:2;stroke-linecap:round;stroke-dasharray:3 10;transition:opacity .4s}
+.h-box{fill:var(--surface);stroke:var(--ink-2);stroke-width:1.25}
+.h-leak{opacity:0;transition:opacity .35s}
+.h-leak[data-on="1"]{opacity:1}
+.h-leak line{stroke:var(--i);stroke-width:1.8;stroke-linecap:round}
+.h-tag line{stroke:var(--s);stroke-width:1.75}
+#hero-svg .h-tag text{font:600 12.5px/1 var(--f-mono);fill:var(--ink)}
+#hero-mini .mini-mean{stroke:var(--i)}
+#hero-mini .mini-max{stroke:var(--i);stroke-dasharray:3 3;opacity:.7}
+
+/* ---------- drawn diagrams ---------- */
+.diagram{display:block;width:100%;height:auto;overflow:hidden;border-radius:var(--r-s)}
+.diagram text{font:500 12.5px/1 var(--f-display);fill:var(--ink-2)}
+.diagram .d-lbl.quiet{font-weight:400;fill:var(--ink-3)}
+.d-outside{fill:var(--s);opacity:0;transition:opacity .35s}
+.d-outside[data-medium="water"]{opacity:calc(var(--wash) + .04)}
+.d-fiber{fill:var(--sunk)}
+.d-edge{fill:none;stroke:var(--ink);stroke-width:1.75;stroke-linejoin:round}
+.d-normal{stroke:var(--ink-3);stroke-width:1;stroke-dasharray:4 5}
+.d-crit{stroke:var(--r);stroke-width:2;stroke-dasharray:6 5;stroke-linecap:round}
+.d-ray{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.d-ray.thin{stroke-width:1.8}
+.d-ray.in{stroke:var(--s)} .d-ray.lost{stroke:var(--i)}
+.d-head.in{fill:var(--s)} .d-head.lost{fill:var(--i)}
+.d-arc{fill:none;stroke:var(--ink-2);stroke-width:1.25}
+.d-arc.lost{stroke:var(--i)}
+.diagram .d-ang{font:italic 500 15px/1 var(--f-text);fill:var(--ink)}
+.diagram .d-ang.crit{fill:var(--r)}
+.diagram .d-ang.lost{fill:var(--i)}
+.d-ray.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:f3draw 1.5s var(--ease) forwards}
+.f3-out{opacity:0;animation:f3show .4s var(--ease) forwards}
+@keyframes f3draw{to{stroke-dashoffset:0}}
+@keyframes f3show{to{opacity:1}}
+
+.f2-verdict{margin:0;font:600 13.5px/1.3 var(--f-display);color:var(--s)}
+.f2-verdict[data-lost="1"]{color:var(--i)}
+.f2-angle,.f5-level{margin-top:14px}
+.band{margin-top:6px}
+.band-svg{display:block;width:100%;height:auto;overflow:visible}
+.band-svg text{font:500 11.5px/1 var(--f-display);fill:var(--ink-3);font-variant-numeric:tabular-nums}
+.band-svg .b-name{fill:var(--ink-2)}
+.band-svg .b-in{font-size:11px;fill:var(--ink)}
+.b-lost{fill:var(--i);opacity:.22} .b-kept{fill:var(--s);opacity:.22}
+.b-row{opacity:.45;transition:opacity .25s} .b-row[data-on="1"]{opacity:1}
+.b-tick{stroke:var(--rule-2);stroke-width:1}
+.b-mark{stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+#fig2 .stats.compact,#fig3 .stats.compact,#fig5 .stats.compact{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* ---------- circuits ---------- */
+.c-wire{fill:none;stroke:var(--ink);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.c-wire.thick{stroke-width:3.2}
+.c-part{fill:var(--surface);stroke:var(--ink);stroke-width:1.75;stroke-linejoin:round}
+.c-term{fill:var(--surface);stroke:var(--ink);stroke-width:1.5}
+.c-node,.c-arrow{fill:var(--ink)}
+.diagram .c-lbl{font:500 13px/1 var(--f-display);fill:var(--ink)}
+.diagram .c-sub{font:400 12px/1 var(--f-display);fill:var(--ink-3)}
+.diagram .c-title{font:600 13.5px/1 var(--f-display);fill:var(--ink)}
+.diagram .c-live{font:600 15px/1 var(--f-mono);fill:var(--i)}
+.c-fiber{fill:none;stroke:var(--s);stroke-width:2;stroke-dasharray:3 9;stroke-linecap:round;transition:opacity .35s}
+.c-light{transition:opacity .35s}
+
+/* ---------- photographs ---------- */
+.fig.photo{padding:10px}
+.fig.photo img{display:block;width:100%;height:auto;border-radius:var(--r-s)}
+.fig.photo figcaption{margin:10px 4px 4px}
+#fig4{max-width:400px}
+.photos{display:grid;gap:18px}
+
+/* ---------- Fig. 8 ---------- */
+.plot .s-mean{stroke:var(--i);stroke-width:2.25}
+.plot .s-max{stroke:var(--i);stroke-width:1.75;stroke-dasharray:5 5}
+.plot .p-mean{fill:var(--i)}
+.plot .p-max{fill:var(--surface);stroke:var(--i) !important;stroke-width:1.75 !important}
+.plot .mk .p-mean{stroke:var(--surface);stroke-width:1.5}
+.f8-span{fill:var(--ink);opacity:.05}
+.f8-chord{stroke:var(--ink);stroke-width:1.25;stroke-dasharray:2 4}
+.f8-bar{fill:var(--rule-2);transition:fill .2s}
+.f8-bar[data-on="1"]{fill:var(--i)}
+.f8-avg{stroke:var(--ink);stroke-width:1;stroke-dasharray:4 4}
+.plot .lbl.strong{fill:var(--ink);font-weight:600}
+.steps{margin-top:18px;padding-top:14px;border-top:1px solid var(--rule)}
+.steps-svg{cursor:default}
+.f8-empty{margin:0;padding:64px 16px;text-align:center;font:400 15px/1.5 var(--f-display);color:var(--ink-2);border:1px dashed var(--rule-2);border-radius:var(--r-s);text-wrap:balance}
+#fig8 .fig-rail .seg{justify-self:start}
+#fig8 .rail-h + .seg{margin-top:-6px}
+
+@media (prefers-reduced-motion: no-preference){
+  .h-light,.c-fiber{animation:flow 1s linear infinite}
+  @keyframes flow{to{stroke-dashoffset:-13}}
+  .h-leak[data-on="1"] line{animation:leak 1.8s ease-in-out infinite;animation-delay:inherit}
+  @keyframes leak{50%{opacity:.35}}
+}
+@media (max-width:1120px){
+  #fig4{max-width:360px}
+  .photos{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+}
+@media (max-width:600px){
+  .photos{grid-template-columns:minmax(0,1fr)}
+  #hero-svg text{font-size:13px}
+}
+@media (max-width:600px){
+  .hero-meta span{flex-basis:100%}
+  .hero-meta span + span{margin-left:0;padding-left:0;border-left:0}
+  .diagram text{font-size:14.5px}
+  .diagram .c-lbl{font-size:14.5px}
+  .diagram .c-sub{font-size:13.5px}
+  .diagram .c-live{font-size:16px}
+  .diagram .d-ang{font-size:19px}
+  .band-svg text{font-size:15px}
+  .band-svg .b-in{font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#abstract">Skip to the report</a>
+
+<div class="site-strip"><div class="wrap"><a href="/work/fibre-sensor/"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg><span>Rhydham Patel, about this project</span></a></div></div>
+
+<header class="nav" id="top">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Fiber level sensor, back to top">
+      <svg class="brand-mark" viewBox="0 0 40 16" aria-hidden="true"><path class="bm-water" d="M2 9.5h36"/><path class="bm-fiber" d="M13 1v7a7 7 0 0 0 14 0V1"/></svg>
+      <span>Fiber Level Sensor</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections of the report">
+      <a href="#introduction">Introduction</a>
+      <a href="#requirements">Requirements</a>
+      <a href="#principle">Principle</a>
+      <a href="#build">Build</a>
+      <a href="#testing">Testing</a>
+      <a href="#conclusions">Conclusions</a>
+      <a href="#references">References</a>
+    </nav>
+    <details class="nav-menu">
+      <summary><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M228,128a12,12,0,0,1-12,12H40a12,12,0,0,1,0-24H216A12,12,0,0,1,228,128ZM40,76H216a12,12,0,0,0,0-24H40a12,12,0,0,0,0,24ZM216,180H40a12,12,0,0,0,0,24H216a12,12,0,0,0,0-24Z"/></svg><span>Contents</span></summary>
+      <div class="nav-pop">
+        <a href="#introduction">Introduction</a>
+        <a href="#requirements">Requirements</a>
+        <a href="#principle">Principle</a>
+        <a href="#build">Build</a>
+        <a href="#testing">Testing</a>
+        <a href="#conclusions">Conclusions</a>
+        <a href="#references">References</a>
+      </div>
+    </details>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+
+<main>
+
+<!-- ============================== HERO ============================== -->
+<section class="hero wrap" aria-labelledby="title">
+  <div class="hero-text">
+    <p class="hero-meta"><span>Rhydham C. Patel</span><span>MME 9729 Optomechatronic Systems</span><span>December 2024</span></p>
+    <h1 id="title">Low-Cost Plastic Fiber Optic Liquid Level Sensor</h1>
+    <p class="hero-sub">A liquid level sensor built from a plastic optical fiber, an LED and a phototransistor, with every figure made live.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#fig1" data-fig="fig1" data-set='{"play":true}'>Fill the container</a>
+      <a class="btn ghost" href="#fig8" data-fig="fig8" data-set='{"reset":true}'>See the results</a>
+    </div>
+  </div>
+
+  <div class="hero-vis" id="fig1">
+    <div class="field-head">
+      <div class="field-day"><span>Water level</span><output id="hero-level" for="hero-t">0.0</output><span>cm</span></div>
+      <dl class="field-counts">
+        <div><dt><span class="lk lk-mean"></span>Mean output</dt><dd id="hero-mean">92.15 mV</dd></div>
+        <div><dt><span class="lk lk-max"></span>Max output</dt><dd id="hero-max">93.42 mV</dd></div>
+      </dl>
+    </div>
+    <div class="field"><svg id="hero-svg" viewBox="0 0 458 440" role="img" aria-label="A container of water with a U-shaped optical fiber fixed to a plate. A stripped length of the fiber starts at the zero mark. As the water rises over it, more light leaks out and the output voltage goes up."></svg></div>
+    <div class="scrub">
+      <button class="icon-btn" id="hero-play" type="button" aria-label="Fill the container"><span class="i-play"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg></span><span class="i-pause"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z"/></svg></span></button>
+      <div class="scrub-track">
+        <svg id="hero-mini" aria-hidden="true"></svg>
+        <div class="scrub-head" aria-hidden="true"></div>
+        <input type="range" id="hero-t" min="0" max="12" step="1" value="0" aria-label="Water level above the zero mark, in half centimetres">
+      </div>
+    </div>
+    <p class="field-cap">The drawing is a schematic. The voltages are the report's measurements, one for each half centimetre of water above the zero mark.</p>
+  </div>
+</section>
+
+<!-- ============================== ABSTRACT ============================== -->
+<section class="sec wrap" id="abstract" data-spy="abstract">
+  <div class="two">
+    <div class="prose lead">
+      <h2 class="h-quiet">Abstract</h2>
+      <p>This report presents a fiber optic based sensing system for the detection of liquid levels. The main applications of this technology would be in chemical tank monitoring in plant operations which is useful across multiple industries. The proposed sensor offers benefits such as cost, flexibility, and safety in hazardous environments over the current technologies being utilized. The system is built from plastic optical fiber and basic electrical components. The operating mechanism of the sensor relies on the light loss (scattering) due to the interaction of light at the fiber and air/water interface. Since there is more scattering when the fiber interacts with water, the change in voltage at the phototransistor can be measured when liquid level changes. To fabricate the sensor, the optical fiber was stripped of its jacketing at the intended region of fiber/liquid interaction, then connected to the emitter and receiver circuits. The sensor achieves a resolution of 0.5 cm and a sensitivity of 0.0973 mV/mm. The resolution is acceptable for most applications, but the sensitivity needs improvement if the sensor is to be used under dynamic conditions.</p>
+    </div>
+    <aside class="side">
+      <h3 class="side-h">Index terms</h3>
+      <ul class="terms">
+        <li>Fiber Optic Sensor (FOS)</li>
+        <li>Liquid Level Sensor</li>
+        <li>Fiber Optics</li>
+        <li>Light Intensity</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<!-- ============================== I. INTRODUCTION ============================== -->
+<section class="sec wrap" id="introduction" data-spy="introduction">
+  <h2 class="chapter"><span class="num">I.</span> Introduction</h2>
+  <div class="two">
+    <div class="prose">
+      <p class="first"><span class="sc">Liquid</span> level sensors are crucial for monitoring liquid tanks in many fields of engineering. Many applications for them include continuous monitoring of tank liquid levels in chemical plant operations. This is important in industries such as petroleum plants, water treatment, and the food industry. Currently, designs incorporate electrical, ultrasonic, or mechanical measurement techniques <a class="cite" href="#ref-1">[1]</a>.</p>
+      <p>Current methods can be limited by size, point measurement, and safety concerns for use in flammable conditions <a class="cite" href="#ref-1">[1]</a>. Optical sensing methods can provide flexible, safe, continuous, and cost-effective sensing. This project aims to develop a simple, robust, and cost-effective liquid level sensor. In continuous sensing, the resolution of the sensor is important since it determines the minimum change in stimulus that it can detect. Furthermore, the design should use only basic components to minimize the cost and size of the sensor. The proposed design will use a plastic optical fiber (POF) alongside an emitter (LED) and receiver (phototransistor) circuit. The design will employ a light intensity-based sensing principle. The design will be evaluated using a simple benchtop setup to determine the performance (resolution and sensitivity) of the system.</p>
+    </div>
+    <aside class="side guide">
+      <h3 class="side-h">Reading the live figures</h3>
+      <ul class="guide-list">
+        <li>Drag the water level, or press play, and every figure that depends on it follows.</li>
+        <li>The switches and sliders beside a figure change what it shows. Nothing is sent anywhere.</li>
+        <li>Figure references in the text, such as <a class="figref" href="#fig8" data-fig="fig8" data-set='{"reset":true}'>Fig. 8</a>, take you to that figure and set it to the state being described.</li>
+      </ul>
+      <ul class="guide-key" aria-label="Colour key used in every figure">
+        <li><span class="lk lk-light"></span>Light in the fiber</li>
+        <li><span class="lk lk-lost"></span>Light lost, and the output it raises</li>
+        <li><span class="lk lk-crit"></span>Critical angle</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<!-- ============================== II. DISCUSSION ============================== -->
+<section class="sec wrap" id="discussion">
+  <h2 class="chapter"><span class="num">II.</span> Discussion</h2>
+
+  <!-- A. requirements -->
+  <div class="sub" id="requirements" data-spy="requirements">
+    <h3><span class="num">A.</span> Product Design Requirements</h3>
+    <div class="two">
+      <div class="prose">
+        <p>The design will be made up of a communication system involving electrical circuitry connected by the POF. The electrical components required for the sensing system will be an emitter (LED), receiver (phototransistor), and load resistors. The circuitry will be attached to DC voltage sources. Similar work done in <a class="cite" href="#ref-2">[2]</a> proposes a sensor with V-grooves molded into the POF which achieved a resolution of 2.5mm. In the experiment in this report, a target resolution of 5mm is desired. The techniques available for preparing the POF used in <a class="cite" href="#ref-2">[2]</a> are not available so alternative by-hand techniques are used. The proposed sensor should operate in a low voltage (0V to 5V) range to minimize energy usage during continuous operation.</p>
+        <p>The optical fiber used will be POF due to the flexibility they provide over glass optical fibers, and their low cost. They are easily formed into many shapes and thus can be implemented in containers of varying geometries. The fiber must be secured in place once during operation to ensure reliable output readings. The reason is the bending of the optical fiber affects the amount of light lost between the emitting and receiving ends. Once the sensor has been calibrated, significantly altering the bending path would require the sensor to be recalibrated.</p>
+        <p>The sensing principle employed in this project is light intensity based. Light intensity-based sensing was chosen due to the ease of implementation in comparison to a fiber Bragg grating (FBG) mechanism which comes with higher costs due to complex fabrication requirements. The POF used for the experiment is bent into a simple U-shape and a portion of the jacketing is stripped to reveal the cladding underneath. A system diagram is shown in <a class="figref" href="#fig1" data-fig="fig1" data-set='{"level":6}'>Fig. 1</a>, showcasing the light path through the optical fiber for sensing at the receiver end.</p>
+      </div>
+      <aside class="side">
+        <h3 class="side-h">The requirements at a glance</h3>
+        <dl class="gloss vals req">
+          <div><dt>Resolution</dt><dd><b>5 mm</b> target</dd></div>
+          <div><dt>Supply</dt><dd><b>0 V to 5 V</b></dd></div>
+          <div><dt>Fiber</dt><dd>Plastic (POF), in a U-shape</dd></div>
+          <div><dt>Principle</dt><dd>Light intensity</dd></div>
+          <div class="wide"><dt>Parts</dt><dd>An LED, a phototransistor and load resistors</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+
+  <!-- B. conceptual design -->
+  <div class="sub" id="principle" data-spy="principle">
+    <h3><span class="num">B.</span> Conceptual Design Development and Evaluation</h3>
+
+    <div class="two" id="tir">
+      <div class="prose p1">
+        <h4><span class="num">1)</span> Total Internal Reflection</h4>
+        <p>The system proposed in this report functions due to the change in light intensity at the receiver due to the interaction between the exposed portion of the fiber and the outside environment (air or water). Assuming the refractive index of air to be approximately 1.0, the refractive index of water to be 1.33, it can be shown that the two types of interfaces (cladding-air, cladding-water) will have different critical angles (<var>θ</var><sub>crit</sub>) for total internal reflection (TIR). The critical angle refers to the angle of incidence (<var>θ</var><sub>i</sub>) that causes a 90° angle of refraction. TIR refers to when the incident angle of a light ray is greater than the critical angle causing all light with an angle greater than the critical angle to be reflected internally back inside the medium as opposed to undergoing refraction at the interface between two mediums. For TIR to occur, the original medium the light is travelling through (<var>n</var><sub>1</sub>) must have a greater refractive index than the medium it is travelling towards (<var>n</var><sub>2</sub>). The critical angle for TIR can be found using Snell&rsquo;s law <a class="cite" href="#ref-3">[3]</a>.</p>
+        <div class="eq" id="eq1"><div class="eq-b"><span class="w"><span class="op">sin</span>(<var>θ</var><sub>crit</sub>)(<var>n</var><sub>1</sub>)</span><span class="op">=</span><span class="w"><span class="op">sin</span>(<var>θ</var><sub>2</sub>)(<var>n</var><sub>2</sub>)</span></div><span class="eq-n">(1)</span></div>
+        <div class="eq" id="eq2"><div class="eq-b"><span class="w"><span class="op">sin</span>(<var>θ</var><sub>crit</sub>)(<var>n</var><sub>1</sub>)</span><span class="op">=</span><span class="w"><span class="op">sin</span>(90°)(<var>n</var><sub>2</sub>)</span></div><span class="eq-n">(2)</span></div>
+        <div class="eq" id="eq3"><div class="eq-b"><span class="w"><var>θ</var><sub>crit</sub></span><span class="op">=</span><span class="w"><span class="op">sin</span><sup>−1</sup><span class="par l">(</span><span class="fr"><span><var>n</var><sub>2</sub></span><span><var>n</var><sub>1</sub></span></span><span class="par r">)</span></span></div><span class="eq-n">(3)</span></div>
+      </div>
+      <div class="prose p2">
+        <p>Equation <a class="eqref" href="#eq3">(3)</a> shows the relationship between the ratio of refractive indices and the critical angle. If the refractive index <var>n</var><sub>1</sub> is assumed to be the refractive index of the fiber, then the refractive index (<var>n</var><sub>2</sub>) is the refractive index or either air (1.0) or water (1.33). The refractive index of the optical fiber is assumed to be greater than the refractive index of water and air (<var>n</var><sub>1</sub> &gt; 1.33 &gt; 1.0) due to the requirements for TIR. From <a class="eqref" href="#eq3">(3)</a>, it can be found that increasing the difference between refractive indices <var>n</var><sub>1</sub> (fiber) and <var>n</var><sub>2</sub> (air or water) can change the critical angle. <a class="figref act" href="#fig2" data-fig="fig2" data-set='{"medium":"air"}'>When the fiber is exposed to air</a>, the difference in refractive indices is higher than when exposed to water. This means that the argument for the arcsine function in <a class="eqref" href="#eq3">(3)</a> will be lower, leading to a smaller critical angle. <a class="figref act" href="#fig2" data-fig="fig2" data-set='{"medium":"water"}'>When the fiber is exposed to water</a>, the critical angle will be larger than if the fiber were exposed to air. This means that less light rays will be able to undergo TIR, leading to a loss of light. A diagram of TIR is shown in <a class="figref" href="#fig2" data-fig="fig2" data-set='{"reset":true}'>Fig. 2</a>.</p>
+        <p>From <a class="figref" href="#fig2" data-fig="fig2" data-set='{"medium":"air","angle":30}'>Fig. 2</a>, if the critical angle is small, then more light rays will be able to achieve TIR. In this sensor, when water levels rise, the loss of light due to the change in critical angle will cause a change in voltage at the receiver end.</p>
+      </div>
+      <div class="track-b">
+        <figure class="fig" id="fig2">
+          <div class="fig-top">
+            <div class="seg" role="radiogroup" aria-label="What is outside the fiber">
+              <label><input type="radio" name="f2-medium" value="air"><span>Air, <var>n</var><sub>2</sub> = 1.0</span></label>
+              <label><input type="radio" name="f2-medium" value="water" checked><span>Water, <var>n</var><sub>2</sub> = 1.33</span></label>
+            </div>
+            <p class="f2-verdict" id="f2-verdict" aria-live="polite"></p>
+          </div>
+          <svg class="diagram" id="f2-svg" viewBox="0 0 520 330" role="img" aria-label="A ray of light inside the fiber meets its surface. Past the critical angle it is reflected back inside. Below it, the ray is refracted out and lost."></svg>
+          <div class="field-row f2-angle">
+            <label for="f2-angle">Angle of incidence <var>θ</var><sub>i</sub></label>
+            <output id="f2-angle-o" for="f2-angle">55.0°</output>
+            <input class="rng" type="range" id="f2-angle" min="5" max="85" step="0.5" value="55">
+          </div>
+          <div class="band" id="f2-band" aria-hidden="true"></div>
+          <dl class="stats compact" id="f2-stats">
+            <div><dt>Critical angle in air</dt><dd><output id="f2-ca">42.2°</output></dd></div>
+            <div><dt>Critical angle in water</dt><dd><output id="f2-cw">63.2°</output></dd></div>
+            <div><dt>Angle of refraction <var>θ</var><sub>2</sub></dt><dd><output id="f2-t2">66.6°</output></dd></div>
+            <div><dt>This ray</dt><dd><output id="f2-out">Leaves the fiber</output></dd></div>
+          </dl>
+          <figcaption><b>Fig. 2, live.</b> Total internal reflection, with the critical angle in green. The angles come from equation (3) with the report&rsquo;s values: 1.49 for the fiber, 1.0 for air and 1.33 for water. Rays between the two critical angles stay inside in air and leak out in water.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="two flip" id="roughening">
+      <div class="prose p1">
+        <h4><span class="num">2)</span> Surface Roughening</h4>
+        <p>A method of decreasing TIR, leading to light loss, is creating surface roughness on the POF. Roughening the surface using either chemical or mechanical methods can allow for a greater amount of light loss per unit length of fiber. This can be beneficial when a polished fiber surface does not provide adequate light loss to see a change in output voltage. Creating roughness on the surface of the fiber allows for more scattering of light since there will be a greater number of interfaces where the conditions for TIR are not met along the fiber. In <a class="figref" href="#fig3" data-fig="fig3" data-set='{"surface":"rough","medium":"water"}'>Fig. 3</a>, it is illustrated that with surface roughness, light collides head on with more interfaces at angles lower than the critical angle, leading to scattering.</p>
+        <p>The incident light (shown in blue) in Fig. 3, will not be reflected into the fiber. It will be refracted into the surrounding medium since it does not undergo TIR.</p>
+      </div>
+      <div class="track-b">
+        <figure class="fig" id="fig3">
+          <div class="fig-top">
+            <div class="seg" role="radiogroup" aria-label="Fiber surface">
+              <label><input type="radio" name="f3-surface" value="polished"><span>Polished</span></label>
+              <label><input type="radio" name="f3-surface" value="rough" checked><span>Roughened</span></label>
+            </div>
+            <div class="seg" role="radiogroup" aria-label="What is outside the fiber">
+              <label><input type="radio" name="f3-medium" value="air"><span>In air</span></label>
+              <label><input type="radio" name="f3-medium" value="water" checked><span>In water</span></label>
+            </div>
+          </div>
+          <svg class="diagram" id="f3-svg" viewBox="0 0 640 230" role="img" aria-label="Rays travelling along a length of fiber. On a polished surface they all stay inside. On a roughened surface some meet a tilted facet below the critical angle and leave, more of them in water than in air."></svg>
+          <dl class="stats compact" id="f3-stats">
+            <div><dt>Rays sent in</dt><dd><output id="f3-in">7</output></dd></div>
+            <div><dt>Rays that reach the far end</dt><dd><output id="f3-kept">2</output></dd></div>
+            <div><dt>Rays lost through the surface</dt><dd><output id="f3-lost">5</output></dd></div>
+            <div><dt>Critical angle outside</dt><dd><output id="f3-crit">63.2°</output></dd></div>
+          </dl>
+          <figcaption><b>Fig. 3, live.</b> The effect of surface roughening on incident rays. This is an illustration of the idea, not a simulation of the fiber that was tested: each ray is lost when it meets a facet at less than the critical angle.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+  <!-- C. product generation -->
+  <div class="sub" id="build" data-spy="build">
+    <h3><span class="num">C.</span> Product Generation</h3>
+    <div class="two">
+      <div class="prose p1">
+        <p>To create a prototype of the product, POF fiber, an LED, phototransistor, and load resistors were needed. The parts used for this project were provided by Dr. George Knopf and the laboratory supervisor Mohamed Bognash in the Department of Mechanical and Materials Engineering at the University of Western Ontario. Since the project is not funded, the available parts are composed of components which are already at the laboratory.</p>
+        <h4><span class="num">1)</span> System Overview</h4>
+        <p>The system functions through the change in transmission of light through a POF which has been partially stripped of its jacketing. A schematic of the system is provided in <a class="figref" href="#fig1" data-fig="fig1" data-set='{"level":6}'>Fig. 1</a>.</p>
+        <p>In this system, when the light is transmitted by the LED, the light interacts with the air and water at the exposed portion of the fiber. Depending on the liquid level, water will interact with the surface of the fiber to cause a loss of light. This output is converted from light to current by the phototransistor and will change the voltage reading at the output of the phototransistor circuit.</p>
+        <h4><span class="num">2)</span> Component Selection</h4>
+        <p>The POF used was the ESKA SH 4001 optical fiber. It is 1000 micrometers in diameter without the polyethylene jacketing (stripped section of fiber) and 2000 micrometers in diameter with the jacketing, with a core refractive index of 1.49. Therefore, the refractive index requirements for TIR can be met using this fiber.</p>
+        <p>Using a flexible optical fiber allows for many configurations, but the one chosen is a simple U-shape configuration as shown in <a class="figref" href="#fig4">Fig. 4</a>. Since the fiber is prone to bending, it must be fixed in place during the testing of the product. If the fiber does not remain fixed, then the calibration of the system would need to be performed again because varying the geometry of the fiber bend alters the amount of light that can be transmitted to the other side. To fix the fiber in place, a simple solution using a metal plate and electrical tape was used. In <a class="figref" href="#fig4">Fig. 4</a>, the fixture for the fiber is shown.</p>
+      </div>
+      <div class="track-b">
+        <figure class="fig photo" id="fig4">
+          <img src="img/fig4-fixture.jpg" width="426" height="530" loading="lazy" alt="A photograph looking down into a plastic container of water. A metal ruler stands in it with a black optical fiber taped along its length and curving round its lower end.">
+          <figcaption><b>Fig. 4.</b> Fixture to hold POF in place.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="two flip" id="circuits">
+      <div class="prose p1">
+        <p>For the circuitry, a simple receiver and emitter circuit was designed using resistors, an LED, and a phototransistor. The specific values of components were chosen by considering circuit designs from previous coursework. On the emitter side, a 100 Ohm resistor was connected to IF E91A near infrared (NIR) LED. This LED was chosen since it emits a peak wavelength of 940 nm, which matches the peak wavelength sensitivity of the phototransistor (also 940 nm) <a class="cite" href="#ref-4">[4]</a>, <a class="cite" href="#ref-5">[5]</a>. On the emitter side, the SDP8436 transistor was connected to a 100 Ohm load resistor in a common emitter configuration, which causes an increase in voltage as the amount of light received decreases <a class="cite" href="#ref-6">[6]</a>. A schematic showing circuit configurations for the emitter and receiver are shown in <a class="figref" href="#fig5" data-fig="fig5" data-set='{"level":0}'>Fig. 5</a>.</p>
+        <p>To avoid LED burnout, the voltage V<sub>C</sub> across the emitter circuit was taken to be 3V through suggestion by the laboratory supervisor Mr. Bognash. The voltage V<sub>CC</sub> across the receiver circuit was chosen to be 1V. This voltage was chosen so that the phototransistor may operate in active mode <a class="cite" href="#ref-6">[6]</a>.</p>
+      </div>
+      <div class="track-b">
+        <figure class="fig" id="fig5">
+          <svg class="diagram" id="f5-svg" viewBox="0 0 520 330" role="img" aria-label="Two circuits. On the left, the emitter: 3 volts across a 100 ohm resistor and an infrared LED. On the right, the receiver: 1 volt across a 100 ohm load resistor and a phototransistor, with the output voltage taken between them."></svg>
+          <div class="field-row f5-level">
+            <label for="f5-level">Water level above the zero mark</label>
+            <output id="f5-level-o" for="f5-level">0.0 cm</output>
+            <input class="rng" type="range" id="f5-level" min="0" max="12" step="1" value="0">
+          </div>
+          <dl class="stats compact" id="f5-stats">
+            <div><dt>Emitter supply V<sub>C</sub></dt><dd><output>3 V</output></dd></div>
+            <div><dt>Receiver supply V<sub>CC</sub></dt><dd><output>1 V</output></dd></div>
+            <div><dt>Both resistors</dt><dd><output>100 Ω</output></dd></div>
+            <div><dt>Measured V<sub>OUT</sub></dt><dd><output id="f5-vout">92.15 mV</output></dd></div>
+          </dl>
+          <figcaption><b>Fig. 5, live.</b> Emitter (left) and receiver (right) circuit diagrams. As water covers more of the fiber, less light reaches the phototransistor and the output voltage rises. The value shown is the report&rsquo;s averaged mean reading at that level.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+  <!-- D. testing -->
+  <div class="sub" id="testing" data-spy="testing">
+    <h3><span class="num">D.</span> Performance Testing and Critique</h3>
+
+    <div class="two" id="setup">
+      <div class="prose p1">
+        <h4><span class="num">1)</span> Experimental Setup</h4>
+        <p>Using basic equipment provided in the laboratory, testing of the POF liquid level sensing system was conducted. Other than the system components discussed in section C, two DC power supplies and an oscilloscope were used to conduct the testing and probing of the system. Pictures of the setup are shown in <a class="figref" href="#fig6">Fig. 6</a> and <a class="figref" href="#fig7">Fig. 7</a>.</p>
+        <p>There are two breadboards, each connected to a separate DC power supply. The breadboards are used for the emitter and receiver circuitry. The fiber optic cable is connected using the mechanism given on the LED at the emitting end. At the receiving end, the fiber optic cable is connected to the transistor using tape and black foam pad. The fiber fixture was submerged in a plastic container and a measuring cup was used alongside a ruler to control the amount of water inside the container during the experiment. During the experiment, an oscilloscope was used to probe the output voltage as the water level was increased.</p>
+      </div>
+      <div class="track-b">
+        <div class="photos">
+          <figure class="fig photo" id="fig6">
+            <img src="img/fig6-setup.jpg" width="906" height="491" loading="lazy" alt="A lab bench with a laptop, an oscilloscope, two DC power supplies, two breadboards on a shelf, a measuring cup of water and the plastic container holding the ruler and fiber.">
+            <figcaption><b>Fig. 6.</b> Full experimental setup.</figcaption>
+          </figure>
+          <figure class="fig photo" id="fig7">
+            <img src="img/fig7-setup-close.jpg" width="684" height="513" loading="lazy" alt="A closer view of the bench: the two breadboards above, and below them the container with the ruler and fiber standing in water beside a measuring cup.">
+            <figcaption><b>Fig. 7.</b> Zoomed in view of experimental setup.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="two" id="methods">
+      <div class="prose p1">
+        <h4><span class="num">2)</span> Testing Methods</h4>
+        <p>To analyze the system, the change in the output voltage was measured using the oscilloscope. Specifically, the mean output voltage and the maximum output voltage were measured at each water level. Due to the nature of the instrumentation and interference (caused by other IR signals) affecting the transistor, multiple readings of the mean and max output voltages were taken and averaged. For each level, 5 data points were collected. In the common emitter configuration, the phototransistor circuit results in an increase of the output voltage as the amount of light reaching the transistor decreases. The fiber is mounted to a metal plate, where the stripped portion of the U-shape geometry lies above the bottom of the container. This means that the zero reference point of the water level will be higher than the bottom of the container. In this setup, the zero point of the sensor is measured using a ruler to be 5 cm above the bottom of the container. Water is added to the container until it reaches the 5cm high zero reference point.</p>
+        <p>Once the system was ready, the zero reference point was tested first, then the water level was increased in 0.5 cm increments up to a water level of 6 cm from the zero reference point (11 cm from container bottom).</p>
+      </div>
+      <aside class="side">
+        <h3 class="side-h">The procedure in numbers</h3>
+        <dl class="gloss vals req">
+          <div><dt>Zero mark</dt><dd><b>5 cm</b> above the bottom</dd></div>
+          <div><dt>Step</dt><dd><b>0.5 cm</b> of water</dd></div>
+          <div><dt>Range</dt><dd><b>0 to 6 cm</b></dd></div>
+          <div><dt>Levels</dt><dd><b>13</b> in all</dd></div>
+          <div class="wide"><dt>Readings</dt><dd><b>5</b> averaged at each level, for the mean and for the max</dd></div>
+        </dl>
+      </aside>
+    </div>
+
+    <div class="block" id="results">
+      <div class="prose">
+        <h4><span class="num">3)</span> Testing Results</h4>
+        <p><a class="figref act" href="#fig8" data-fig="fig8" data-set='{"run":"before"}'>During initial testing, there was no change in the output voltage measured.</a> The reason was considered to be that there was not enough light loss caused by the interaction of water at the fiber surface. As a result, the surface was roughened to increase the amount of light lost by increasing scattering effects at the interface between the fiber and air/water. After the fiber surface was modified using sandpaper, the system was tested again. The results of the testing are shown below, in <a class="figref" href="#fig8" data-fig="fig8" data-set='{"reset":true}'>Fig. 8</a>.</p>
+      </div>
+
+      <figure class="fig fig-main" id="fig8">
+        <div class="fig-grid">
+          <div class="fig-chart">
+            <div class="fig-top">
+              <div class="legend" id="f8-legend">
+                <span class="it"><span class="lk lk-mean"></span>Averaged output mean <b id="f8-lg-mean"></b></span>
+                <span class="it"><span class="lk lk-max"></span>Averaged max values <b id="f8-lg-max"></b></span>
+              </div>
+              <div class="fig-tools">
+                <button class="btn ghost sm" type="button" id="f8-table-btn" aria-pressed="false"><span>Table</span></button>
+              </div>
+            </div>
+            <div class="plot-host tall" id="f8-plot"></div>
+            <p class="f8-empty" id="f8-empty" hidden>No change in the output voltage was measured in this first run. The report records no values for it.</p>
+            <div class="fig-table" id="f8-table" hidden></div>
+          </div>
+          <div class="fig-rail">
+            <p class="rail-h">Which run</p>
+            <div class="seg" role="radiogroup" aria-label="Which test run">
+              <label><input type="radio" name="f8-run" value="before"><span>Before sanding</span></label>
+              <label><input type="radio" name="f8-run" value="after" checked><span>After sanding</span></label>
+            </div>
+            <p class="rail-h">Sensitivity between two levels</p>
+            <div class="field-row">
+              <label for="f8-from">From</label>
+              <output id="f8-from-o" for="f8-from">0.0 cm</output>
+              <input class="rng" type="range" id="f8-from" min="0" max="12" step="1" value="0">
+            </div>
+            <div class="field-row">
+              <label for="f8-to">To</label>
+              <output id="f8-to-o" for="f8-to">6.0 cm</output>
+              <input class="rng" type="range" id="f8-to" min="0" max="12" step="1" value="12">
+            </div>
+            <dl class="derived">
+              <div><dt>Change in mean output</dt><dd id="f8-dv">5.84 mV</dd></div>
+              <div><dt>Change in level</dt><dd id="f8-dl">60 mm</dd></div>
+              <div><dt>Sensitivity</dt><dd id="f8-sens">0.0973 mV/mm</dd></div>
+              <div><dt>For every 5 mm</dt><dd id="f8-per5">0.487 mV</dd></div>
+            </dl>
+            <button class="btn ghost sm" type="button" id="f8-reset" disabled><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M228,128a100,100,0,0,1-98.66,100H128a99.39,99.39,0,0,1-68.62-27.29,12,12,0,0,1,16.48-17.45,76,76,0,1,0-1.57-109c-.13.13-.25.25-.39.37L54.89,92H72a12,12,0,0,1,0,24H24a12,12,0,0,1-12-12V56a12,12,0,0,1,24,0V76.72L57.48,57.06A100,100,0,0,1,228,128Z"/></svg><span>Reset to the report</span></button>
+          </div>
+        </div>
+        <dl class="stats" id="f8-stats">
+          <div><dt>Resolution</dt><dd><output>0.5 cm</output><small>the 5 mm target is met</small></dd></div>
+          <div><dt>Average sensitivity</dt><dd><output>0.0973</output><small>mV per mm, over 0 to 6 cm</small></dd></div>
+          <div><dt>For every 5 mm of water</dt><dd><output>0.486 mV</output><small>the report&rsquo;s figure</small></dd></div>
+          <div><dt>Largest single step</dt><dd><output id="f8-jump">2.23 mV</output><small>from 1.5 cm to 2 cm</small></dd></div>
+        </dl>
+        <div class="steps" id="f8-steps" aria-label="Change in mean output for each half centimetre step"></div>
+        <figcaption><b>Fig. 8, live.</b> Change in output voltage due to water level. The points are read from the chart in the report, to within about 0.05 mV, and they reproduce its sensitivity of 0.0973 mV/mm. The bars underneath show how much the mean output moved at each half centimetre step.</figcaption>
+      </figure>
+
+      <div class="prose">
+        <p>In Fig. 8, a roughly linear relationship between the output voltage and liquid level are shown. A clear difference between the output voltage at different water levels is shown which means that the proposed system can detect a minimum water level change (resolution of sensor) of 0.5 cm. <a class="figref act" href="#fig8" data-fig="fig8" data-set='{"from":3,"to":4}'>At 1.5 cm to 2 cm, there is a large jump in the output voltage.</a> This occurrence as well as other non-linearities in the chart are considered to be a result of varying degrees of roughness throughout the surface of the fiber. A greater amount of roughness will cause more light to be lost while interacting with air/water. The sensitivity was calculated by determining the change in voltage caused by every 0.5 cm increase in water level. <a class="figref act" href="#fig8" data-fig="fig8" data-set='{"reset":true}'>On average, the sensitivity of the sensor is 0.0973 mV/mm or 0.486 mV for every 5-millimeter increase of water.</a> Per millimeter, the sensitivity is very small and would not cause the oscilloscope to show a noticeable change in the output voltage. The sensitivity per 5 millimeters can show a noticeable change.</p>
+      </div>
+    </div>
+
+    <div class="two" id="critique">
+      <div class="prose p1">
+        <h4><span class="num">4)</span> Critique</h4>
+        <p>The main critiques of the system are sensitivity, resolution, susceptibility to IR signals, and the improvised mechanical fixture for the POF. The sensitivity of the system is only 0.0973 mV/mm which is difficult to resolve using the oscilloscope. Furthermore, even though a target resolution of 5 mm is obtained, the resolution is limited by the poor sensitivity of the system. The poor sensitivity also requires that multiple sample points be taken and averaged to determine a change in the output voltage which slows the process of detection. In a situation where the sensitivity is increased, the measurement instrumentation detects larger changes to the output allowing for quick sensing times. The system is also susceptible to IR signals such as facial ID scanners in smartphones, this can be fixed easily using a cardboard box to enclose the phototransistor.</p>
+      </div>
+      <aside class="side">
+        <h3 class="side-h">The four critiques</h3>
+        <ul class="terms">
+          <li>Sensitivity: 0.0973 mV/mm is hard to resolve on the oscilloscope</li>
+          <li>Resolution: met, but limited by the sensitivity</li>
+          <li>Stray infrared reaches the phototransistor</li>
+          <li>The fixture for the fiber is improvised</li>
+        </ul>
+      </aside>
+    </div>
+
+    <div class="two" id="recommendations">
+      <div class="prose p1">
+        <h4><span class="num">5)</span> Recommendations</h4>
+        <p>First, recommendations in relation to components are proposed to address the sensitivity and IR signal interference issues. To increase sensitivity, the surface could be roughened further using sandpaper. The amount of surface roughness per unit length of the exposed portion of fiber will affect the amount of light lost per millimeter. Increasing the surface roughness will lead to more light being lost, thus creating a greater difference in voltage between water levels. If the sensitivity is increased, then the resolution will benefit as well because there will be a more detectable voltage change for a smaller increase in water level. To decrease the amount of interference observed, the test should be done with the phototransistor enclosed in a cardboard box. Another method would be to use visible wavelength operating range parts for the LED and phototransistor, then to enclose them so light other than the transmitted light from the fiber, does not interact with the phototransistor.</p>
+        <p>Next, some suggestions for further testing will be made. To confirm reproducibility of the fiber sensing system, the tests should be performed on multiple fiber samples which have gone through a standardized fabrication process. In this project, sandpaper was used to mechanically create roughness on the fiber surface. This method makes it difficult to recreate the same degree of roughness on a new fiber sample. To ensure that the fiber is fixed during operation, a custom housing could be 3D printed using a thermoplastic material by fused deposition modelling. This would ensure that testing conditions and fiber/sensor alignments are consistent.</p>
+      </div>
+      <div class="prose p2">
+        <p>The testing conducted was done only when water was being added to the system. To develop a hysteresis curve, the behaviour of the sensor when the water level is decreasing should be considered. When water levels increase and decrease, there may be adhesion of water droplets on the roughened fiber surface. This would cause a difference in output voltages measured during increasing and decreasing water level conditions. Another useful study would be to analyze fibers with varying degrees of roughness to study how the amount of roughness is affecting the sensitivity of the sensor. Although, this would require instrumentation to analyze the surface roughness which the laboratory did not have. After a fiber with better sensitivity has been achieved, dynamic testing can be done to study the response time of the sensor to increasing water levels. To do this, multiple iterations of a test can be done where water is added at a constant rate (rates vary between iterations) while the output voltage is measured. This can indicate the performance of a sensor during dynamic conditions where fast sensing times may be required for some applications. Finally, a study of the effect that refractive index can have should be done for all fiber samples. Fibers with different degrees of surface roughness will be useful in different mediums. In some mediums, the refractive index will cause less loss of light for the same components and fiber sample used in a system intended for operation in air/water. A system which is insensitive in one medium could be more sensitive in another medium.</p>
+      </div>
+      <aside class="side">
+        <h3 class="side-h">Further tests proposed</h3>
+        <ul class="terms">
+          <li>Several fiber samples made by one standard process</li>
+          <li>A 3D printed housing to hold the fiber</li>
+          <li>Falling water levels, for a hysteresis curve</li>
+          <li>Fibers of different roughness</li>
+          <li>Water added at a constant rate, for response time</li>
+          <li>Liquids of other refractive indices</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== III. CONCLUSIONS ============================== -->
+<section class="sec wrap" id="conclusions" data-spy="conclusions">
+  <h2 class="chapter"><span class="num">III.</span> Conclusions</h2>
+  <div class="prose closing">
+    <p>In this project, a fiber optic sensor for the detection of liquid levels is proposed. This technology can be useful across many industries to monitor chemical plant tanks, wastewater, or food and beverage operations <a class="cite" href="#ref-1">[1]</a>. The existing methods (electrical, ultrasonic, mechanical) can be limited by size, high cost, point measurement, and safety concerns in harsh conditions. A fiber optic based sensor can overcome these hurdles and provide a flexible, accurate, and low cost solution which can be implemented in most operating conditions.</p>
+    <p>In this project, a POF and basic electrical components were used to fabricate a simple benchtop sensing system. The sensor shows good resolution but is not very sensitive, limiting its use cases to more static measurement conditions. Improvements to the fabrication process and further testing of the system are needed to validate the usage of the sensor in dynamic conditions. While the proposed sensor reaches the target resolution of 5 mm, the benefits of using an optical fiber-based sensing system are not fully realized with this design. The project provides a proof of concept for this type of system. Further work is needed before the technology can be implemented in real world applications.</p>
+  </div>
+</section>
+
+<!-- ============================== REFERENCES ============================== -->
+<section class="sec wrap" id="references" data-spy="references">
+  <h2 class="chapter small">Acknowledgements</h2>
+  <div class="prose ack">
+    <p>I would like to acknowledge the help given by laboratory supervisor Mohamed Bognash in troubleshooting circuitry related issues.</p>
+  </div>
+  <h2 class="chapter small refs-h">References</h2>
+  <ol class="refs">
+    <li id="ref-1"><span class="rn">[1]</span><p>A. S. Rajamani, D. M, and V. V. R. Sai, &ldquo;Plastic fiber optic sensor for continuous liquid level monitoring,&rdquo; <i>Sensors and Actuators A: Physical</i>, vol. 296, pp. 192-199, Sep. 2019. <a href="https://doi.org/10.1016/j.sna.2019.07.021" rel="noopener">doi:10.1016/j.sna.2019.07.021</a></p></li>
+    <li id="ref-2"><span class="rn">[2]</span><p>C. Teng <i>et al.</i>, &ldquo;Liquid level sensor based on a V-groove structure plastic optical fiber,&rdquo; <i>Sensors</i>, vol. 18, no. 9, p. 3111, Sep. 2018. <a href="https://doi.org/10.3390/s18093111" rel="noopener">doi:10.3390/s18093111</a></p></li>
+    <li id="ref-3"><span class="rn">[3]</span><p>Snell&rsquo;s law -- the law of refraction, <a href="https://personal.math.ubc.ca/~cass/courses/m309-01a/chu/Fundamentals/snell.htm" rel="noopener">personal.math.ubc.ca/~cass/courses/m309-01a/chu/Fundamentals/snell.htm</a> (accessed Dec. 1, 2024).</p></li>
+    <li id="ref-4"><span class="rn">[4]</span><p>&ldquo;Fiber Optic IR led if E91a - industrial fiber optics,&rdquo; Industrial Fiber Optics, <a href="https://i-fiberoptics.com/pdf/ife91a-2-20.pdf" rel="noopener">i-fiberoptics.com/pdf/ife91a-2-20.pdf</a> (accessed Dec. 5, 2024).</p></li>
+    <li id="ref-5"><span class="rn">[5]</span><p>&ldquo;SDP8436,&rdquo; Mouser, <a href="https://www.mouser.com/datasheet/2/187/HWSC_S_A0001406866_1-3073259.pdf" rel="noopener">mouser.com/datasheet/2/187/HWSC_S_A0001406866_1-3073259.pdf</a> (accessed Dec. 5, 2024).</p></li>
+    <li id="ref-6"><span class="rn">[6]</span><p>Karl, &ldquo;Using phototransistors,&rdquo; g7smy.co.uk, <a href="https://www.g7smy.co.uk/2017/09/using-phototransistors/" rel="noopener">g7smy.co.uk/2017/09/using-phototransistors</a> (accessed Dec. 5, 2024).</p></li>
+  </ol>
+</section>
+
+</main>
+
+<footer class="foot wrap">
+  <div class="bio">
+    <p><b>Rhydham C. Patel</b> received a Bachelor of Applied Sciences (BASc) in Nanotechnology engineering from the University of Waterloo in 2024. Currently, he is a student at the University of Western Ontario working on earning his Master of Engineering (MEng).</p>
+  </div>
+  <div class="colophon">
+    <p>This is the interactive edition of the final project report for MME 9729 Optomechatronic Systems. The text and the photographs are the report&rsquo;s. Figures 1, 2, 3 and 5 are redrawn so they can move: Fig. 2 from equation <a class="eqref" href="#eq3">(3)</a> and the report&rsquo;s refractive indices, Fig. 3 as an illustration. Fig. 8 plots points read from the chart in the report, and they reproduce its sensitivity of 0.0973 mV/mm.</p>
+    <a class="btn ghost sm" href="#top"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M208.49,120.49a12,12,0,0,1-17,0L140,69V216a12,12,0,0,1-24,0V69L64.49,120.49a12,12,0,0,1-17-17l72-72a12,12,0,0,1,17,0l72,72A12,12,0,0,1,208.49,120.49Z"/></svg><span>Back to top</span></a>
+  </div>
+</footer>
+
+<div class="pop" id="pop" role="tooltip" hidden></div>
+
+<script>
+(() => {
+'use strict';
+
+/* ------------------------------------------------------------------ helpers */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const NS = 'http://www.w3.org/2000/svg';
+const S = (tag, attrs, parent) => {
+  const e = document.createElementNS(NS, tag);
+  if (attrs) for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+};
+const T = (parent, x, y, text, attrs) => {
+  const e = S('text', Object.assign({ x, y }, attrs || {}), parent);
+  e.textContent = text;
+  return e;
+};
+// TS(parent, x, y, ['V', ['CC'], ' = 1 V']) writes V with CC as a subscript
+const TS = (parent, x, y, parts, attrs) => {
+  const e = S('text', Object.assign({ x, y }, attrs || {}), parent);
+  let down = false;
+  parts.forEach((p) => {
+    const sub = Array.isArray(p), t = S('tspan', {}, e);
+    t.textContent = sub ? p[0] : p;
+    if (sub) { t.setAttribute('dy', '3'); t.setAttribute('font-size', '0.78em'); down = true; }
+    else if (down) { t.setAttribute('dy', '-3'); down = false; }
+  });
+  return e;
+};
+const H = (tag, cls, text) => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+};
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const rad = (d) => d * Math.PI / 180;
+const deg = (r) => r * 180 / Math.PI;
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+const still = () => reduce.matches;
+const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+
+function tween(ms, step, done) {
+  if (still() || ms <= 0) { step(1); if (done) done(); return () => {}; }
+  let raf = 0, t0 = 0, dead = false;
+  const tick = (now) => {
+    if (dead) return;
+    if (!t0) t0 = now;
+    const x = clamp((now - t0) / ms, 0, 1);
+    step(x);
+    if (x < 1) raf = requestAnimationFrame(tick); else if (done) done();
+  };
+  raf = requestAnimationFrame(tick);
+  return () => { dead = true; cancelAnimationFrame(raf); };
+}
+function setFill(input) {
+  const min = +input.min, max = +input.max;
+  input.style.setProperty('--fill', ((+input.value - min) / (max - min) * 100).toFixed(2) + '%');
+}
+const navH = () => { const n = $('.nav'); return n ? n.offsetHeight : 60; };
+function bring(el, then) {
+  if (!el) return;
+  el.scrollIntoView({ behavior: still() ? 'auto' : 'smooth', block: 'center' });
+  setTimeout(() => {
+    el.classList.remove('flash');
+    void el.offsetWidth;
+    el.classList.add('flash');
+    if (then) then();
+  }, still() ? 0 : 520);
+}
+
+/* ------------------------------------------------------------------ the report's numbers
+   Output voltage at each water level, read from the chart in the report (its Fig. 8).
+   The mean series reproduces the report's sensitivity: (97.99 - 92.15) mV over 60 mm = 0.0973 mV/mm. */
+const LEVELS = [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6];
+const MEAN = [92.15, 93.01, 93.23, 93.42, 95.65, 95.87, 96.06, 96.54, 96.8, 97.17, 97.43, 97.51, 97.99];
+const MAX = [93.42, 94.05, 94.98, 94.9, 97.39, 97.69, 97.91, 98.32, 98.32, 98.96, 99.14, 99.4, 99.85];
+const LAST = LEVELS.length - 1;
+const N_FIBER = 1.49, N_AIR = 1.0, N_WATER = 1.33;
+const crit = (n2) => deg(Math.asin(n2 / N_FIBER));
+const CRIT_AIR = crit(N_AIR), CRIT_WATER = crit(N_WATER);
+const cm = (i) => LEVELS[i].toFixed(1);
+const mv = (v) => v.toFixed(2) + ' mV';
+
+/* One water level is shared by every figure that shows it. */
+let level = 0;
+const levelSubs = [];
+function setLevel(i) {
+  const v = clamp(Math.round(i), 0, LAST);
+  if (v === level) return;
+  level = v;
+  levelSubs.forEach((f) => f(level));
+}
+const figs = {};
+
+/* ------------------------------------------------------------------ hero and Fig. 1: the sensor in its container */
+function heroFig() {
+  const svg = $('#hero-svg');
+  const X0 = 130, X1 = 390, YB = 410, PX = 25;          // container walls, floor, pixels per centimetre
+  const YZ = YB - 5 * PX;                                // the zero mark, 5 cm above the floor
+  const yOf = (c) => YZ - c * PX;
+  const LX = 222, RX = 298, TOP = 34, BEND = 362, R = 38; // the two legs of the U and its bend
+  const STRIP_TOP = yOf(6) - 10;
+
+  const water = S('rect', { class: 'h-water', x: X0 + 1, width: X1 - X0 - 2 }, svg);
+  S('path', { class: 'h-plate', d: `M238 22H282V392H238Z` }, svg);
+  const ticks = S('g', { class: 'h-ticks' }, svg);
+  for (let i = 0; i <= LAST; i++) {
+    const y = yOf(LEVELS[i]), whole = i % 2 === 0;
+    S('line', { x1: whole ? 268 : 274, x2: 282, y1: y, y2: y }, ticks);
+    if (whole) T(ticks, 262, y + 4, String(LEVELS[i]), { 'text-anchor': 'end' });
+  }
+  S('path', { class: 'h-wall', d: `M${X0} 62V${YB - 6}a6 6 0 0 0 6 6H${X1 - 6}a6 6 0 0 0 6 -6V62` }, svg);
+  const surface = S('line', { class: 'h-surface', x1: X0 + 1, x2: X1 - 1 }, svg);
+  S('line', { class: 'h-zero', x1: X0 - 6, x2: X1, y1: YZ, y2: YZ }, svg);
+
+  // the fiber: jacketed, then a stripped length that starts at the zero mark, then jacketed again
+  const rest = `M${LX} ${YZ}V${BEND}A${R} ${R} 0 0 0 ${RX} ${BEND}V${TOP}`;
+  S('path', { class: 'h-jacket', d: `M${LX} ${TOP}V${STRIP_TOP}` }, svg);
+  S('path', { class: 'h-core', d: `M${LX} ${STRIP_TOP}V${YZ}` }, svg);
+  S('path', { class: 'h-jacket', d: rest }, svg);
+  const lightA = S('path', { class: 'h-light' }, svg);
+  const lightB = S('path', { class: 'h-light' }, svg);
+  const leaks = [];
+  for (let i = 1; i <= LAST; i++) {
+    const y = yOf(LEVELS[i]) + PX / 4, g = S('g', { class: 'h-leak' }, svg);
+    S('line', { x1: LX - 5, y1: y, x2: LX - 15, y2: y + 5 }, g);
+    S('line', { x1: LX + 5, y1: y, x2: LX + 15, y2: y + 5 }, g);
+    g.style.animationDelay = (i * 90) + 'ms';
+    leaks.push(g);
+  }
+
+  // parts and labels
+  S('rect', { class: 'h-box', x: LX - 28, y: 8, width: 56, height: 26, rx: 6 }, svg);
+  S('rect', { class: 'h-box', x: RX - 28, y: 8, width: 56, height: 26, rx: 6 }, svg);
+  T(svg, LX, 25, 'LED', { class: 'h-part', 'text-anchor': 'middle' });
+  T(svg, RX, 25, 'PT', { class: 'h-part', 'text-anchor': 'middle' });
+  T(svg, LX - 36, 19, 'Emitter', { 'text-anchor': 'end' });
+  T(svg, LX - 36, 33, '940 nm LED', { class: 'h-sub', 'text-anchor': 'end' });
+  T(svg, RX + 36, 19, 'Receiver');
+  T(svg, RX + 36, 33, 'phototransistor', { class: 'h-sub' });
+  T(svg, X0 - 10, YZ - 3, 'Zero mark', { 'text-anchor': 'end' });
+  T(svg, X0 - 10, YZ + 11, '5 cm above the floor', { class: 'h-sub', 'text-anchor': 'end' });
+  S('line', { class: 'h-lead', x1: X0 - 8, y1: STRIP_TOP + 5, x2: LX - 6, y2: STRIP_TOP + 5 }, svg);
+  T(svg, X0 - 12, STRIP_TOP + 2, 'Stripped fiber', { 'text-anchor': 'end' });
+  T(svg, X0 - 12, STRIP_TOP + 16, 'where light can leak', { class: 'h-sub', 'text-anchor': 'end' });
+  const tag = S('g', { class: 'h-tag' }, svg);
+  S('line', { x1: X1, x2: X1 + 8, y1: 0, y2: 0 }, tag);
+  const tagText = T(tag, X1 + 12, 4, '');
+
+  // readouts and the scrub track
+  const out = $('#hero-level'), oMean = $('#hero-mean'), oMax = $('#hero-max');
+  const input = $('#hero-t'), track = $('.scrub-track'), head = $('.scrub-head'), mini = $('#hero-mini'), play = $('#hero-play');
+  mini.setAttribute('viewBox', '0 0 120 50');
+  mini.setAttribute('preserveAspectRatio', 'none');
+  const mx = (i) => (i / LAST) * 120, my = (v) => 44 - (v - 91) / 10 * 38;
+  const line = (arr) => arr.map((v, i) => (i ? 'L' : 'M') + mx(i).toFixed(1) + ' ' + my(v).toFixed(1)).join('');
+  S('path', { class: 'mini-max', d: line(MAX), 'vector-effect': 'non-scaling-stroke' }, mini);
+  S('path', { class: 'mini-mean', d: line(MEAN), 'vector-effect': 'non-scaling-stroke' }, mini);
+
+  let yNow = YZ, stopTween = () => {};
+  const place = (y) => {
+    yNow = y;
+    water.setAttribute('y', y);
+    water.setAttribute('height', YB - 1 - y);
+    surface.setAttribute('y1', y); surface.setAttribute('y2', y);
+    tag.setAttribute('transform', `translate(0 ${y})`);
+    lightA.setAttribute('d', `M${LX} ${TOP}V${Math.min(y, YZ)}`);
+    lightB.setAttribute('d', `M${LX} ${Math.min(y, YZ)}V${BEND}A${R} ${R} 0 0 0 ${RX} ${BEND}V${TOP}`);
+  };
+  const render = (i) => {
+    out.textContent = cm(i);
+    oMean.textContent = mv(MEAN[i]);
+    oMax.textContent = mv(MAX[i]);
+    tagText.textContent = cm(i) + ' cm';
+    input.value = i;
+    head.style.left = (i / LAST * 100) + '%';
+    lightB.style.opacity = (1 - 0.6 * i / LAST).toFixed(2);
+    leaks.forEach((g, k) => g.setAttribute('data-on', k < i ? '1' : '0'));
+    const from = yNow, to = yOf(LEVELS[i]);
+    stopTween();
+    stopTween = tween(360, (x) => place(from + (to - from) * easeOut(x)));
+  };
+  place(YZ);
+  render(level);
+  levelSubs.push(render);
+
+  // filling: one measured level at a time
+  let timer = 0;
+  const stop = () => { clearInterval(timer); timer = 0; play.dataset.on = '0'; play.setAttribute('aria-label', 'Fill the container'); };
+  const start = () => {
+    if (level >= LAST) setLevel(0);
+    play.dataset.on = '1';
+    play.setAttribute('aria-label', 'Pause');
+    timer = setInterval(() => { if (level >= LAST) stop(); else setLevel(level + 1); }, 620);
+  };
+  play.addEventListener('click', () => (timer ? stop() : start()));
+  input.addEventListener('input', () => { stop(); setLevel(+input.value); });
+  const fromPointer = (e) => {
+    const r = track.getBoundingClientRect();
+    setLevel((e.clientX - r.left) / r.width * LAST);
+  };
+  track.addEventListener('pointerdown', (e) => { stop(); track.setPointerCapture(e.pointerId); fromPointer(e); input.focus({ preventScroll: true }); });
+  track.addEventListener('pointermove', (e) => { if (track.hasPointerCapture(e.pointerId)) fromPointer(e); });
+
+  figs.fig1 = {
+    el: $('#fig1'),
+    set(o) {
+      stop();
+      if (o.play) { setLevel(0); start(); }
+      else if (o.level != null) setLevel(o.level * 2);
+    },
+  };
+}
+
+/* ------------------------------------------------------------------ Fig. 2: total internal reflection */
+function tirFig() {
+  const svg = $('#f2-svg'), slider = $('#f2-angle'), out = $('#f2-angle-o');
+  const PX = 260, PY = 150, DEF = { medium: 'water', angle: 55 };
+  const st = Object.assign({}, DEF);
+
+  const outside = S('rect', { class: 'd-outside', x: 0, y: 0, width: 520, height: PY }, svg);
+  S('rect', { class: 'd-fiber', x: 0, y: PY, width: 520, height: 330 - PY }, svg);
+  S('line', { class: 'd-edge', x1: 0, x2: 520, y1: PY, y2: PY }, svg);
+  S('line', { class: 'd-normal', x1: PX, x2: PX, y1: 14, y2: 316 }, svg);
+  const lblOut = S('g', {}, svg);
+  TS(svg, 16, 312, ['Fiber, n', ['1'], ' = 1.49'], { class: 'd-lbl' });
+  const critLine = S('line', { class: 'd-crit' }, svg);
+  const critLbl = TS(svg, 0, 0, ['θ', ['crit']], { class: 'd-ang crit' });
+  const arcI = S('path', { class: 'd-arc' }, svg);
+  const lblI = TS(svg, 0, 0, ['θ', ['i']], { class: 'd-ang' });
+  const arc2 = S('path', { class: 'd-arc lost' }, svg);
+  const lbl2 = TS(svg, 0, 0, ['θ', ['2']], { class: 'd-ang lost' });
+  const mk = (cls) => ({ l: S('line', { class: 'd-ray ' + cls }, svg), h: S('path', { class: 'd-head ' + cls }, svg) });
+  const rIn = mk('in'), rRef = mk('in'), rOut = mk('lost');
+  const ray = (r, x1, y1, x2, y2, at) => {
+    r.l.setAttribute('x1', x1); r.l.setAttribute('y1', y1); r.l.setAttribute('x2', x2); r.l.setAttribute('y2', y2);
+    const hx = x1 + (x2 - x1) * at, hy = y1 + (y2 - y1) * at, a = deg(Math.atan2(y2 - y1, x2 - x1));
+    r.h.setAttribute('d', 'M-7 -5L5 0L-7 5Z');
+    r.h.setAttribute('transform', `translate(${hx.toFixed(1)} ${hy.toFixed(1)}) rotate(${a.toFixed(1)})`);
+  };
+
+  // the two rows underneath: which angles are kept, in air and in water
+  const band = S('svg', { viewBox: '0 0 520 74', class: 'band-svg' }, $('#f2-band'));
+  const bx = (a) => 64 + a / 90 * 440;
+  const rows = {};
+  [['air', CRIT_AIR, 10, 'In air'], ['water', CRIT_WATER, 32, 'In water']].forEach(([key, c, y, name]) => {
+    const g = S('g', { class: 'b-row' }, band);
+    S('rect', { class: 'b-lost', x: bx(0), y, width: bx(c) - bx(0), height: 16 }, g);
+    S('rect', { class: 'b-kept', x: bx(c), y, width: bx(90) - bx(c), height: 16 }, g);
+    T(g, 56, y + 12, name, { 'text-anchor': 'end', class: 'b-name' });
+    T(g, bx(c / 2), y + 12, 'lost', { 'text-anchor': 'middle', class: 'b-in' });
+    T(g, bx((c + 90) / 2), y + 12, 'kept', { 'text-anchor': 'middle', class: 'b-in' });
+    rows[key] = g;
+  });
+  [[0, '0°'], [CRIT_AIR, CRIT_AIR.toFixed(1) + '°'], [CRIT_WATER, CRIT_WATER.toFixed(1) + '°'], [90, '90°']].forEach(([a, t]) => {
+    S('line', { class: 'b-tick', x1: bx(a), x2: bx(a), y1: 50, y2: 55 }, band);
+    T(band, bx(a), 68, t, { 'text-anchor': 'middle' });
+  });
+  const mark = S('line', { class: 'b-mark', y1: 4, y2: 54 }, band);
+
+  $('#f2-ca').textContent = CRIT_AIR.toFixed(1) + '°';
+  $('#f2-cw').textContent = CRIT_WATER.toFixed(1) + '°';
+
+  const render = () => {
+    const n2 = st.medium === 'water' ? N_WATER : N_AIR, c = crit(n2), a = st.angle, t = rad(a);
+    const tir = a > c;
+    svg.dataset.medium = st.medium;
+    outside.setAttribute('data-medium', st.medium);
+    lblOut.textContent = '';
+    TS(lblOut, 16, 26, [st.medium === 'water' ? 'Water, n' : 'Air, n', ['2'], st.medium === 'water' ? ' = 1.33' : ' = 1.0'], { class: 'd-lbl' });
+    const L = 150, sx = Math.sin(t), cx = Math.cos(t);
+    ray(rIn, PX - L * sx, PY + L * cx, PX, PY, 0.55);
+    ray(rRef, PX, PY, PX + L * sx, PY + L * cx, 0.55);
+    rRef.l.style.opacity = rRef.h.style.opacity = tir ? 1 : 0.28;
+    const tc = rad(c);
+    critLine.setAttribute('x1', PX); critLine.setAttribute('y1', PY);
+    critLine.setAttribute('x2', PX - 168 * Math.sin(tc)); critLine.setAttribute('y2', PY + 168 * Math.cos(tc));
+    critLbl.setAttribute('x', PX - 182 * Math.sin(tc) - 8); critLbl.setAttribute('y', PY + 182 * Math.cos(tc) + 4);
+    critLbl.setAttribute('text-anchor', 'end');
+    arcI.setAttribute('d', `M${PX} ${PY + 46}A46 46 0 0 1 ${(PX - 46 * sx).toFixed(1)} ${(PY + 46 * cx).toFixed(1)}`);
+    const th = rad(a / 2);
+    lblI.setAttribute('x', PX - 64 * Math.sin(th) - 4); lblI.setAttribute('y', PY + 64 * Math.cos(th) + 4);
+    let t2txt = 'None';
+    if (tir) {
+      rOut.l.style.display = rOut.h.style.display = arc2.style.display = lbl2.style.display = 'none';
+    } else {
+      const t2 = Math.asin(clamp(N_FIBER * sx / n2, -1, 1)), s2 = Math.sin(t2), c2 = Math.cos(t2);
+      rOut.l.style.display = rOut.h.style.display = arc2.style.display = lbl2.style.display = '';
+      ray(rOut, PX, PY, PX + 128 * s2, PY - 128 * c2, 0.6);
+      arc2.setAttribute('d', `M${PX} ${PY - 38}A38 38 0 0 1 ${(PX + 38 * s2).toFixed(1)} ${(PY - 38 * c2).toFixed(1)}`);
+      lbl2.setAttribute('x', PX + 56 * Math.sin(t2 / 2) - 4); lbl2.setAttribute('y', PY - 56 * Math.cos(t2 / 2) + 4);
+      t2txt = deg(t2).toFixed(1) + '°';
+    }
+    out.textContent = a.toFixed(1) + '°';
+    slider.value = a; setFill(slider);
+    $('#f2-t2').textContent = t2txt;
+    $('#f2-out').textContent = tir ? 'Stays in the fiber' : 'Leaves the fiber';
+    const v = $('#f2-verdict');
+    v.textContent = tir ? 'Reflected back inside' : 'Refracted out, and lost';
+    v.dataset.lost = tir ? '0' : '1';
+    mark.setAttribute('x1', bx(a)); mark.setAttribute('x2', bx(a));
+    rows.air.dataset.on = st.medium === 'air' ? '1' : '0';
+    rows.water.dataset.on = st.medium === 'water' ? '1' : '0';
+    $$('input[name="f2-medium"]').forEach((r) => { r.checked = r.value === st.medium; });
+  };
+  slider.addEventListener('input', () => { st.angle = +slider.value; render(); });
+  $$('input[name="f2-medium"]').forEach((r) => r.addEventListener('change', () => { st.medium = r.value; render(); }));
+  render();
+  figs.fig2 = {
+    el: $('#fig2'),
+    set(o) {
+      if (o.reset) Object.assign(st, DEF);
+      if (o.medium) st.medium = o.medium;
+      if (o.angle != null) st.angle = o.angle;
+      render();
+    },
+  };
+}
+
+/* ------------------------------------------------------------------ Fig. 3: surface roughening
+   An illustration. Rays travel along the fiber at 72 degrees to the wall's normal. A notch tilts the
+   wall, so a ray that lands on one meets it at 72 degrees less the tilt, and is lost when that is
+   under the critical angle. The notch layout is fixed, so the figure always tells the same story. */
+function roughFig() {
+  const svg = $('#f3-svg');
+  const Y0 = 75, Y1 = 155, XE = 640, TH = 72, M = Math.tan(rad(90 - TH));
+  const NOTCHES = [
+    ['t', 63, 22, 29], ['t', 158, 25, 35], ['t', 212, 24, 25], ['t', 271, 27, 37], ['t', 339, 25, 19], ['t', 392, 24, 41], ['t', 470, 28, 15], ['t', 535, 22, 41],
+    ['b', 63, 25, 23], ['b', 159, 24, 32], ['b', 219, 30, 27], ['b', 298, 26, 21], ['b', 363, 28, 23], ['b', 420, 23, 39], ['b', 488, 24, 21], ['b', 550, 22, 35],
+  ].map(([wall, x, w, tilt]) => ({ wall, x, w, tilt }));
+  const RAYS = [[84, 1], [96, -1], [108, 1], [118, -1], [128, 1], [138, -1], [148, 1]];
+  const DEF = { surface: 'rough', medium: 'water' };
+  const st = Object.assign({}, DEF);
+
+  const above = S('rect', { class: 'd-outside', x: 0, y: 0, width: XE, height: Y0 }, svg);
+  const below = S('rect', { class: 'd-outside', x: 0, y: Y1, width: XE, height: 230 - Y1 }, svg);
+  const body = S('path', { class: 'd-fiber' }, svg);
+  const wallT = S('path', { class: 'd-edge' }, svg), wallB = S('path', { class: 'd-edge' }, svg);
+  const lblOut = T(svg, 14, 24, '', { class: 'd-lbl' });
+  T(svg, 14, 220, 'A length of the stripped fiber, seen from the side', { class: 'd-lbl quiet' });
+  const rays = S('g', {}, svg);
+
+  const wallPts = (wall, rough) => {
+    const y = wall === 't' ? Y0 : Y1, s = wall === 't' ? 1 : -1, pts = [[0, y]];
+    if (rough) NOTCHES.filter((n) => n.wall === wall).forEach((n) => {
+      const depth = Math.min(11, (n.w / 2) * Math.tan(rad(n.tilt)));
+      pts.push([n.x - n.w / 2, y], [n.x, y + s * depth], [n.x + n.w / 2, y]);
+    });
+    pts.push([XE, y]);
+    return pts;
+  };
+  const toPath = (pts) => pts.map((p, k) => (k ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('');
+  const trace = (rough, c) => RAYS.map(([ys, d0]) => {
+    let x = 0, y = ys, d = d0, lost = null;
+    const pts = [[x, y]];
+    for (let k = 0; k < 40; k++) {
+      const wy = d > 0 ? Y1 : Y0, xh = x + Math.abs(wy - y) / M;
+      if (xh >= XE) { pts.push([XE, y + d * (XE - x) * M]); break; }
+      pts.push([xh, wy]); x = xh; y = wy;
+      const n = rough && NOTCHES.find((q) => q.wall === (d > 0 ? 'b' : 't') && Math.abs(q.x - xh) <= q.w / 2);
+      if (n && TH - n.tilt < c) { lost = { x: xh, y: wy, d }; break; }
+      d = -d;
+    }
+    return { pts, lost };
+  });
+
+  const render = () => {
+    const rough = st.surface === 'rough', c = st.medium === 'water' ? CRIT_WATER : CRIT_AIR;
+    above.setAttribute('data-medium', st.medium); below.setAttribute('data-medium', st.medium);
+    lblOut.textContent = st.medium === 'water' ? 'Water outside' : 'Air outside';
+    const top = wallPts('t', rough), bot = wallPts('b', rough);
+    wallT.setAttribute('d', toPath(top)); wallB.setAttribute('d', toPath(bot));
+    body.setAttribute('d', toPath(top.concat(bot.slice().reverse())) + 'Z');
+    rays.textContent = '';
+    const res = trace(rough, c);
+    res.forEach((r, i) => {
+      const d = r.pts.map((p, k) => (k ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('');
+      const path = S('path', { class: 'd-ray in draw', d, pathLength: 1 }, rays);
+      path.style.animationDelay = (i * 60) + 'ms';
+      if (r.lost) {
+        const s = r.lost.d, ex = r.lost.x + 26, ey = r.lost.y + s * 30;
+        const g = S('g', { class: 'f3-out' }, rays);
+        S('line', { class: 'd-ray lost', x1: r.lost.x, y1: r.lost.y, x2: ex, y2: ey }, g);
+        const a = deg(Math.atan2(ey - r.lost.y, ex - r.lost.x));
+        S('path', { class: 'd-head lost', d: 'M-6 -4.5L5 0L-6 4.5Z', transform: `translate(${ex} ${ey}) rotate(${a.toFixed(1)})` }, g);
+        g.style.animationDelay = (500 + r.lost.x * 1.1) + 'ms';
+      }
+    });
+    const lost = res.filter((r) => r.lost).length;
+    $('#f3-in').textContent = RAYS.length;
+    $('#f3-kept').textContent = RAYS.length - lost;
+    $('#f3-lost').textContent = lost;
+    $('#f3-crit').textContent = c.toFixed(1) + '°';
+    $$('input[name="f3-surface"]').forEach((r) => { r.checked = r.value === st.surface; });
+    $$('input[name="f3-medium"]').forEach((r) => { r.checked = r.value === st.medium; });
+  };
+  $$('input[name="f3-surface"]').forEach((r) => r.addEventListener('change', () => { st.surface = r.value; render(); }));
+  $$('input[name="f3-medium"]').forEach((r) => r.addEventListener('change', () => { st.medium = r.value; render(); }));
+  render();
+  figs.fig3 = {
+    el: $('#fig3'),
+    set(o) {
+      if (o.reset) Object.assign(st, DEF);
+      if (o.surface) st.surface = o.surface;
+      if (o.medium) st.medium = o.medium;
+      render();
+    },
+  };
+}
+
+/* ------------------------------------------------------------------ Fig. 5: the two circuits */
+function circuitFig() {
+  const svg = $('#f5-svg'), slider = $('#f5-level');
+  const zig = (x, y0, y1) => {
+    const n = 6, h = (y1 - y0) / n;
+    let d = `M${x} ${y0}`;
+    for (let i = 0; i < n; i++) d += `L${x + (i % 2 ? -8 : 8)} ${(y0 + h * (i + 0.5)).toFixed(1)}`;
+    return d + `L${x} ${y1}`;
+  };
+  const ground = (x, y) => { [[14, 0], [9, 6], [4, 12]].forEach(([w, dy]) => S('line', { class: 'c-wire', x1: x - w, x2: x + w, y1: y + dy, y2: y + dy }, svg)); };
+  const arrow = (x1, y1, x2, y2, cls) => {
+    const g = S('g', { class: cls }, svg);
+    S('line', { class: 'd-ray in thin', x1, y1, x2, y2 }, g);
+    const a = deg(Math.atan2(y2 - y1, x2 - x1));
+    S('path', { class: 'd-head in', d: 'M-6 -4L4 0L-6 4Z', transform: `translate(${x2} ${y2}) rotate(${a.toFixed(1)})` }, g);
+    return g;
+  };
+
+  // emitter
+  const EX = 112;
+  TS(svg, EX, 22, ['V', ['C'], ' = 3 V'], { class: 'c-lbl', 'text-anchor': 'middle' });
+  S('circle', { class: 'c-term', cx: EX, cy: 34, r: 3.5 }, svg);
+  S('path', { class: 'c-wire', d: `M${EX} 38V66` }, svg);
+  S('path', { class: 'c-wire', d: zig(EX, 66, 126) }, svg);
+  T(svg, EX + 20, 100, 'R = 100 Ω', { class: 'c-lbl' });
+  S('path', { class: 'c-wire', d: `M${EX} 126V162` }, svg);
+  S('path', { class: 'c-part', d: `M${EX - 14} 162H${EX + 14}L${EX} 186Z` }, svg);
+  S('line', { class: 'c-wire', x1: EX - 14, x2: EX + 14, y1: 186, y2: 186 }, svg);
+  T(svg, EX - 22, 170, 'IF E91A', { class: 'c-lbl', 'text-anchor': 'end' });
+  T(svg, EX - 22, 184, '940 nm LED', { class: 'c-sub', 'text-anchor': 'end' });
+  S('path', { class: 'c-wire', d: `M${EX} 186V252` }, svg);
+  ground(EX, 252);
+  T(svg, EX, 296, 'Emitter', { class: 'c-title', 'text-anchor': 'middle' });
+
+  // receiver
+  const RX = 330;
+  TS(svg, RX, 22, ['V', ['CC'], ' = 1 V'], { class: 'c-lbl', 'text-anchor': 'middle' });
+  S('circle', { class: 'c-term', cx: RX, cy: 34, r: 3.5 }, svg);
+  S('path', { class: 'c-wire', d: `M${RX} 38V66` }, svg);
+  S('path', { class: 'c-wire', d: zig(RX, 66, 126) }, svg);
+  TS(svg, RX - 20, 100, ['R', ['C'], ' = 100 Ω'], { class: 'c-lbl', 'text-anchor': 'end' });
+  S('path', { class: 'c-wire', d: `M${RX} 126V172` }, svg);
+  S('path', { class: 'c-wire', d: `M${RX} 146H${RX + 62}` }, svg);
+  S('circle', { class: 'c-node', cx: RX, cy: 146, r: 3.5 }, svg);
+  S('circle', { class: 'c-term', cx: RX + 66, cy: 146, r: 3.5 }, svg);
+  TS(svg, RX + 78, 142, ['V', ['OUT']], { class: 'c-lbl' });
+  const vout = T(svg, RX + 78, 164, '', { class: 'c-live' });
+  const vat = T(svg, RX + 78, 180, '', { class: 'c-sub' });
+  S('circle', { class: 'c-part', cx: RX - 4, cy: 196, r: 26 }, svg);
+  S('line', { class: 'c-wire thick', x1: RX - 14, x2: RX - 14, y1: 182, y2: 210 }, svg);
+  S('path', { class: 'c-wire', d: `M${RX} 172L${RX - 14} 188` }, svg);
+  S('path', { class: 'c-wire', d: `M${RX - 14} 204L${RX} 220V252` }, svg);
+  S('path', { class: 'c-arrow', d: 'M-7 -4L3 0L-7 4Z', transform: `translate(${RX - 2} 218) rotate(49)` }, svg);
+  T(svg, RX + 30, 200, 'SDP8436', { class: 'c-lbl' });
+  ground(RX, 252);
+  T(svg, RX, 296, 'Receiver', { class: 'c-title', 'text-anchor': 'middle' });
+
+  // the fiber between them
+  const link = S('path', { class: 'c-fiber', d: `M${EX + 22} 190C${EX + 70} 262 ${RX - 110} 262 ${RX - 44} 204` }, svg);
+  const a1 = arrow(EX + 16, 172, EX + 34, 184, 'c-light'), a2 = arrow(RX - 56, 184, RX - 34, 192, 'c-light');
+  T(svg, (EX + RX) / 2, 268, 'through the fiber', { class: 'c-sub', 'text-anchor': 'middle' });
+
+  const render = (i) => {
+    slider.value = i; setFill(slider);
+    $('#f5-level-o').textContent = cm(i) + ' cm';
+    $('#f5-vout').textContent = mv(MEAN[i]);
+    vout.textContent = mv(MEAN[i]);
+    vat.textContent = 'at ' + cm(i) + ' cm';
+    const o = (1 - 0.6 * i / LAST).toFixed(2);
+    link.style.opacity = o; a2.style.opacity = o;
+  };
+  slider.addEventListener('input', () => setLevel(+slider.value));
+  render(level);
+  levelSubs.push(render);
+  figs.fig5 = { el: $('#fig5'), set(o) { if (o.level != null) setLevel(o.level * 2); } };
+}
+
+/* ------------------------------------------------------------------ Fig. 8: output voltage against water level */
+function resultsFig() {
+  const host = $('#f8-plot'), stepsHost = $('#f8-steps'), tableHost = $('#f8-table'), empty = $('#f8-empty');
+  const iFrom = $('#f8-from'), iTo = $('#f8-to'), reset = $('#f8-reset'), tableBtn = $('#f8-table-btn');
+  const DEF = { run: 'after', from: 0, to: LAST };
+  const st = Object.assign({ table: false }, DEF);
+  const STEPS = MEAN.slice(1).map((v, i) => v - MEAN[i]);
+  const AVG = (MEAN[LAST] - MEAN[0]) / LAST;
+  const jump = STEPS.indexOf(Math.max(...STEPS));
+  $('#f8-jump').textContent = mv(STEPS[jump]);
+
+  // table
+  const tbl = H('table', 'dt');
+  tbl.appendChild(H('caption', '', 'The values plotted, read from the chart in the report'));
+  const hr = H('tr');
+  ['Water level', 'From the floor', 'Mean output', 'Max output', 'Step in mean'].forEach((t) => hr.appendChild(H('th', '', t)));
+  tbl.appendChild(H('thead')).appendChild(hr);
+  const tb = tbl.appendChild(H('tbody'));
+  const trs = LEVELS.map((l, i) => {
+    const tr = H('tr');
+    [l.toFixed(1) + ' cm', (l + 5).toFixed(1) + ' cm', mv(MEAN[i]), mv(MAX[i]), i ? '+' + STEPS[i - 1].toFixed(2) + ' mV' : ''].forEach((t) => tr.appendChild(H('td', '', t)));
+    tb.appendChild(tr);
+    return tr;
+  });
+  tableHost.appendChild(tbl);
+
+  let geo = null;
+  const draw = () => {
+    host.textContent = '';
+    const W = Math.max(280, host.clientWidth), Hh = Math.max(220, host.clientHeight);
+    const m = { l: 46, r: 16, t: 14, b: 38 };
+    const svg = S('svg', { class: 'plot', viewBox: `0 0 ${W} ${Hh}`, width: W, height: Hh, role: 'img', 'aria-label': 'Output voltage in millivolts against water level in centimetres, for the averaged mean and the averaged max readings.' }, host);
+    const x = (l) => m.l + l / 6 * (W - m.l - m.r), y = (v) => m.t + (101 - v) / 10 * (Hh - m.t - m.b);
+    const grid = S('g', { class: 'grid' }, svg);
+    for (let v = 91; v <= 101; v++) {
+      S('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), class: v === 91 ? 'base' : '' }, grid);
+      if (v % 2 === 1 || Hh > 300) T(svg, m.l - 8, y(v) + 4, String(v), { 'text-anchor': 'end' });
+    }
+    for (let l = 0; l <= 6; l++) {
+      S('line', { x1: x(l), x2: x(l), y1: m.t, y2: Hh - m.b }, grid);
+      T(svg, x(l), Hh - m.b + 16, String(l), { 'text-anchor': 'middle' });
+    }
+    T(svg, (m.l + W - m.r) / 2, Hh - 4, 'Liquid level (cm)', { 'text-anchor': 'middle' });
+    T(svg, 12, m.t + (Hh - m.t - m.b) / 2, 'Output voltage (mV)', { 'text-anchor': 'middle', transform: `rotate(-90 12 ${m.t + (Hh - m.t - m.b) / 2})` });
+    const span = S('rect', { class: 'f8-span', y: m.t, height: Hh - m.t - m.b }, svg);
+    const chord = S('line', { class: 'f8-chord' }, svg);
+    const path = (arr) => arr.map((v, i) => (i ? 'L' : 'M') + x(LEVELS[i]).toFixed(1) + ' ' + y(v).toFixed(1)).join('');
+    S('path', { class: 'ln s-max', d: path(MAX) }, svg);
+    S('path', { class: 'ln s-mean', d: path(MEAN) }, svg);
+    const dots = S('g', { class: 'mk' }, svg);
+    MAX.forEach((v, i) => S('circle', { class: 'p-max', cx: x(LEVELS[i]), cy: y(v), r: 3.6 }, dots));
+    MEAN.forEach((v, i) => S('circle', { class: 'p-mean', cx: x(LEVELS[i]), cy: y(v), r: 3.8 }, dots));
+    const cross = S('g', { class: 'cross' }, svg);
+    const cv = S('line', { class: 'v', y1: m.t, y2: Hh - m.b }, cross);
+    const c1 = S('circle', { class: 'p-mean', r: 5.5 }, cross), c2 = S('circle', { class: 'p-max', r: 5.2 }, cross);
+    const tag = S('g', { class: 'tag' }, cross);
+    const tagR = S('rect', { rx: 4, height: 20, y: m.t - 4 }, tag), tagT = T(tag, 0, m.t + 10, '', { 'text-anchor': 'middle' });
+    geo = { svg, x, y, m, W, Hh, span, chord, cv, c1, c2, tagR, tagT };
+    const pick = (e) => {
+      const r = svg.getBoundingClientRect();
+      setLevel(((e.clientX - r.left) / r.width * W - m.l) / (W - m.l - m.r) * LAST);
+    };
+    svg.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' || e.buttons) pick(e); });
+    svg.addEventListener('pointerdown', pick);
+    svg.setAttribute('tabindex', '0');
+    svg.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { setLevel(level + 1); e.preventDefault(); }
+      if (e.key === 'ArrowLeft') { setLevel(level - 1); e.preventDefault(); }
+    });
+
+    // the step bars underneath
+    stepsHost.textContent = '';
+    const SW = Math.max(280, stepsHost.clientWidth || W), SH = 132, sm = { l: 46, r: 16, t: 20, b: 30 };
+    const sv = S('svg', { class: 'plot steps-svg', viewBox: `0 0 ${SW} ${SH}`, width: SW, height: SH, role: 'img', 'aria-label': 'Change in the mean output at each half centimetre step. The step from 1.5 to 2 centimetres is far larger than the rest.' }, stepsHost);
+    const sy = (v) => sm.t + (2.5 - v) / 2.5 * (SH - sm.t - sm.b), bw = (SW - sm.l - sm.r) / LAST;
+    const sg = S('g', { class: 'grid' }, sv);
+    [0, 1, 2].forEach((v) => { S('line', { x1: sm.l, x2: SW - sm.r, y1: sy(v), y2: sy(v), class: v ? '' : 'base' }, sg); T(sv, sm.l - 8, sy(v) + 4, String(v), { 'text-anchor': 'end' }); });
+    geo.bars = STEPS.map((v, i) => {
+      const bx0 = sm.l + i * bw + bw * 0.18;
+      const r = S('rect', { class: 'f8-bar', x: bx0, width: bw * 0.64, y: sy(Math.max(v, 0)), height: Math.max(1, Math.abs(sy(v) - sy(0))), rx: 2 }, sv);
+      if (i % 2 === 1 || SW > 520) T(sv, bx0 + bw * 0.32, SH - sm.b + 15, LEVELS[i + 1].toFixed(1), { 'text-anchor': 'middle' });
+      return r;
+    });
+    S('line', { class: 'f8-avg', x1: sm.l, x2: SW - sm.r, y1: sy(AVG), y2: sy(AVG) }, sv);
+    T(sv, SW - sm.r, sy(AVG) - 6, 'average ' + AVG.toFixed(3) + ' mV', { 'text-anchor': 'end', class: 'lbl' });
+    T(sv, sm.l + jump * bw + bw / 2, sy(STEPS[jump]) - 6, STEPS[jump].toFixed(2), { 'text-anchor': 'middle', class: 'lbl strong' });
+    T(sv, sm.l, 11, 'Step in mean output (mV), by the level reached (cm)', { class: 'lbl' });
+    render();
+  };
+
+  const render = () => {
+    if (!geo) return;
+    const after = st.run === 'after';
+    host.hidden = !after; stepsHost.hidden = !after; empty.hidden = after;
+    tableHost.hidden = !(st.table && after);
+    tableBtn.setAttribute('aria-pressed', String(st.table));
+    tableBtn.disabled = !after;
+    iFrom.disabled = iTo.disabled = !after;
+    $$('input[name="f8-run"]').forEach((r) => { r.checked = r.value === st.run; });
+    const a = Math.min(st.from, st.to), b = Math.max(st.from, st.to);
+    iFrom.value = st.from; iTo.value = st.to; setFill(iFrom); setFill(iTo);
+    $('#f8-from-o').textContent = cm(st.from) + ' cm';
+    $('#f8-to-o').textContent = cm(st.to) + ' cm';
+    if (!after) {
+      ['#f8-dv', '#f8-dl', '#f8-sens', '#f8-per5'].forEach((s) => { $(s).textContent = 'No change measured'; });
+    } else if (a === b) {
+      ['#f8-dv', '#f8-dl', '#f8-sens', '#f8-per5'].forEach((s) => { $(s).textContent = 'Pick two levels'; });
+    } else {
+      const dv = MEAN[b] - MEAN[a], dl = (LEVELS[b] - LEVELS[a]) * 10, sens = dv / dl;
+      $('#f8-dv').textContent = mv(dv);
+      $('#f8-dl').textContent = dl.toFixed(0) + ' mm';
+      $('#f8-sens').textContent = sens.toFixed(4) + ' mV/mm';
+      $('#f8-per5').textContent = (sens * 5).toFixed(2) + ' mV';
+    }
+    const { x, y, span, chord, cv, c1, c2, tagR, tagT, W, m } = geo;
+    span.setAttribute('x', x(LEVELS[a])); span.setAttribute('width', Math.max(0, x(LEVELS[b]) - x(LEVELS[a])));
+    chord.setAttribute('x1', x(LEVELS[a])); chord.setAttribute('y1', y(MEAN[a]));
+    chord.setAttribute('x2', x(LEVELS[b])); chord.setAttribute('y2', y(MEAN[b]));
+    chord.style.display = a === b ? 'none' : '';
+    geo.bars.forEach((r, i) => r.setAttribute('data-on', i >= a && i < b ? '1' : '0'));
+    const px = x(LEVELS[level]);
+    cv.setAttribute('x1', px); cv.setAttribute('x2', px);
+    c1.setAttribute('cx', px); c1.setAttribute('cy', y(MEAN[level]));
+    c2.setAttribute('cx', px); c2.setAttribute('cy', y(MAX[level]));
+    tagT.textContent = cm(level) + ' cm';
+    const tw = 54, tx = clamp(px, m.l + tw / 2, W - m.r - tw / 2);
+    tagR.setAttribute('x', tx - tw / 2); tagR.setAttribute('width', tw); tagT.setAttribute('x', tx);
+    $('#f8-lg-mean').textContent = after ? mv(MEAN[level]) : '';
+    $('#f8-lg-max').textContent = after ? mv(MAX[level]) : '';
+    trs.forEach((tr, i) => tr.setAttribute('data-on', i === level ? '1' : '0'));
+    reset.disabled = st.run === DEF.run && st.from === DEF.from && st.to === DEF.to && !st.table;
+  };
+
+  iFrom.addEventListener('input', () => { st.from = +iFrom.value; render(); });
+  iTo.addEventListener('input', () => { st.to = +iTo.value; render(); });
+  $$('input[name="f8-run"]').forEach((r) => r.addEventListener('change', () => { st.run = r.value; render(); }));
+  tableBtn.addEventListener('click', () => { st.table = !st.table; render(); });
+  reset.addEventListener('click', () => { Object.assign(st, DEF, { table: false }); render(); });
+  levelSubs.push(render);
+  let wNow = 0;
+  const ro = new ResizeObserver(() => { const w = host.clientWidth; if (w && Math.abs(w - wNow) > 1) { wNow = w; draw(); } });
+  ro.observe(host);
+  draw();
+  figs.fig8 = {
+    el: $('#fig8'),
+    set(o) {
+      if (o.reset) Object.assign(st, DEF);
+      if (o.run) st.run = o.run;
+      if (o.from != null) { st.run = 'after'; st.from = o.from; st.to = o.to; setLevel(o.to); }
+      if (st.run === 'before') st.table = false;
+      render();
+    },
+  };
+}
+
+/* ------------------------------------------------------------------ live references in the text */
+function liveRefs() {
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-fig]');
+    if (!a) return;
+    const api = figs[a.dataset.fig];
+    if (!api) return;
+    e.preventDefault();
+    let o = {};
+    try { o = a.dataset.set ? JSON.parse(a.dataset.set) : {}; } catch (err) { o = {}; }
+    if (o.play) bring(api.el, () => api.set(o)); else { api.set(o); bring(api.el); }
+  });
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a.figref:not([data-fig])');
+    if (!a) return;
+    const el = $(a.getAttribute('href'));
+    if (el) { e.preventDefault(); bring(el); }
+  });
+  // citations: show the reference while pointing at its number
+  const pop = $('#pop');
+  const show = (a) => {
+    const li = $(a.getAttribute('href'));
+    if (!li) return;
+    pop.textContent = $('p', li).textContent;
+    pop.hidden = false;
+    const r = a.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight;
+    const x = clamp(r.left + r.width / 2 - pw / 2, 12, document.documentElement.clientWidth - pw - 12);
+    const above = r.top - ph - 10 > navH();
+    pop.style.left = (x + window.scrollX) + 'px';
+    pop.style.top = ((above ? r.top - ph - 8 : r.bottom + 8) + window.scrollY) + 'px';
+  };
+  const hide = () => { pop.hidden = true; };
+  $$('a.cite').forEach((a) => {
+    a.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') show(a); });
+    a.addEventListener('pointerleave', hide);
+    a.addEventListener('focus', () => show(a));
+    a.addEventListener('blur', hide);
+  });
+}
+
+/* ------------------------------------------------------------------ navigation */
+function navSpy() {
+  const links = $$('.nav-links a'), menu = $('.nav-menu');
+  if (menu) $$('a', menu).forEach((a) => a.addEventListener('click', () => { menu.open = false; }));
+  document.addEventListener('click', (e) => { if (menu && menu.open && !menu.contains(e.target)) menu.open = false; });
+  if (!('IntersectionObserver' in window)) return;
+  const seen = new Map();
+  const order = $$('[data-spy]');
+  const io = new IntersectionObserver((es) => {
+    es.forEach((e) => seen.set(e.target, e.isIntersecting));
+    let cur = null;
+    order.forEach((s) => { if (seen.get(s)) cur = s.dataset.spy; });
+    links.forEach((a) => a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + cur)));
+  }, { rootMargin: '-35% 0px -60% 0px' });
+  order.forEach((s) => io.observe(s));
+}
+
+[heroFig, tirFig, roughFig, circuitFig, resultsFig, liveRefs, navSpy].forEach((f) => {
+  try { f(); } catch (err) { console.error(f.name, err); }
+});
+})();
+</script>
+
+</body>
+</html>

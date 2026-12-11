@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { LINKEDIN } from '../site';
 import sirTop from '../assets/sir-top.png';
+import fibreTop from '../assets/fibre-top.png';
 import sirDots from '../assets/sir-dots.png';
 import appSunset from '../assets/app-journal-sunset.png';
 import appTwilight from '../assets/app-notes-twilight.png';
@@ -43,26 +44,38 @@ const next = [
 
   <section class="section shell" id="work">
     <div class="section-head" data-reveal>
-      <h2 class="display h-section">Two you can use right now</h2>
-      <p class="lede">Both run in your browser. Nothing to install, and nothing you type leaves your device.</p>
+      <h2 class="display h-section">Three you can use right now</h2>
+      <p class="lede">All three run in your browser. Nothing to install, and nothing you type leaves your device.</p>
     </div>
 
     <article class="feature-wide">
-      <a class="shot" href="/work/sir-model/" data-reveal aria-label="SIR model explainer, project page">
-        <Image src={sirTop} alt="The opening of the SIR explainer: a town of 100,000 people drawn as dots, part way through an outbreak." widths={[640, 1100, 1600, 2400]} sizes="(max-width: 1240px) 94vw, 1150px" />
+      <a class="shot" href="/work/fibre-sensor/" data-reveal aria-label="Fibre optic level sensor, project page">
+        <Image src={fibreTop} alt="The opening of the sensor explainer: a U-shaped optical fibre in a container of water, with the output voltage read off as the water rises." widths={[640, 1100, 1600, 2400]} sizes="(max-width: 1280px) 94vw, 1190px" />
       </a>
       <div class="feature-wide-body" data-reveal>
         <div class="feature-copy">
           <p class="status">Live</p>
-          <h3 class="display h-item"><a href="/work/sir-model/">SIR model explainer</a></h3>
-          <p>A course report on how an outbreak spreads, rebuilt so that every figure is solved live. Move a slider and the epidemic changes shape in front of you.</p>
-          <a class="text-link" href="/work/sir-model/">About this project<Icon name="arrow-right" size={14} weight="bold" /></a>
+          <h3 class="display h-item"><a href="/work/fibre-sensor/">Fibre optic level sensor</a></h3>
+          <p>A liquid level sensor I built from a plastic optical fibre, an LED and a phototransistor. The first test showed nothing. The explainer shows why, what fixed it, and what the sensor still cannot do.</p>
+          <a class="text-link" href="/work/fibre-sensor/">About this project<Icon name="arrow-right" size={14} weight="bold" /></a>
         </div>
         <dl class="facts">
-          <div><dt>From</dt><dd>MME9656 Dynamical Systems, Western University</dd></div>
-          <div><dt>Shows</dt><dd>Simulation, a parametric study, and explaining both</dd></div>
-          <div><dt>Runs</dt><dd>In the browser, no server</dd></div>
+          <div><dt>From</dt><dd>MME 9729 Optomechatronic Systems, Western University</dd></div>
+          <div><dt>Shows</dt><dd>Building, testing and criticizing a real sensor</dd></div>
+          <div><dt>Result</dt><dd>0.5 cm resolution, 0.0973 mV/mm sensitivity</dd></div>
         </dl>
+      </div>
+    </article>
+
+    <article class="feature-split flip">
+      <a class="shot" href="/work/sir-model/" data-reveal aria-label="SIR model explainer, project page">
+        <Image src={sirTop} alt="The opening of the SIR explainer: a town of 100,000 people drawn as dots, part way through an outbreak." widths={[480, 800, 1200, 1600]} sizes="(max-width: 860px) 94vw, 640px" />
+      </a>
+      <div class="feature-copy" data-reveal>
+        <p class="status">Live</p>
+        <h3 class="display h-item"><a href="/work/sir-model/">SIR model explainer</a></h3>
+        <p>A course report on how an outbreak spreads, rebuilt so that every figure is solved live. Move a slider and the epidemic changes shape in front of you.</p>
+        <a class="text-link" href="/work/sir-model/">About this project<Icon name="arrow-right" size={14} weight="bold" /></a>
       </div>
     </article>
 

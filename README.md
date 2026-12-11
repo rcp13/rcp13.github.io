@@ -15,6 +15,8 @@ It is a static site built with [Astro](https://astro.build) and published with G
 | `src/styles/global.css` | All the styling, in the look of the SIR explainer (cool paper, Archivo headings, STIX text, mono labels, ink pills). Colours and fonts are tokens at the top, for light and dark |
 | `src/assets/` | Screenshots of the real projects, used as pictures on the site |
 | `public/work/sir-model/live/` | The SIR explainer, running as it is |
+| `explainers/` | The source of explainers written for this site. `fibre-sensor/` is the fibre optic level sensor |
+| `public/work/fibre-sensor/live/` | The built sensor explainer and the report's photographs |
 | `public/work/personal-app/app/` | The Personal App demo build, with made-up sample content |
 | `scripts/` | Makes the two live copies from their originals (see below) |
 | `.github/workflows/deploy.yml` | Builds and publishes the site when `main` changes |
@@ -49,6 +51,17 @@ node scripts/build-demos.mjs --sir "path/to/SIR Model for Predicting Disease Spr
   (`personal-app-demo`) and fills itself with the sample content in
   `scripts/personal-app-demo-seed.js` the first time it opens. Opening it with `?reset`
   clears the demo and writes the samples again.
+
+## Explainers written here
+
+The fibre optic sensor explainer is authored in this repo, in `explainers/fibre-sensor/`:
+`source.html` holds the report's text and the figure markup, `extra.css` its own styles and
+`app.js` the code that makes the figures live. `explainers/explainer-base.css` is the look all
+explainers share, taken from the SIR explainer. After changing any of them, rebuild the page:
+
+```bash
+node scripts/build-explainers.mjs
+```
 
 ## Publishing
 
