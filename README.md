@@ -12,7 +12,7 @@ It is a static site built with [Astro](https://astro.build) and published with G
 | `src/pages/` | The pages: home, about, and one page per project under `work/` |
 | `src/layouts/Base.astro` | The frame every page shares: head, header, footer, theme switch |
 | `src/components/` | Header, footer and the icon loader (Phosphor icons) |
-| `src/styles/global.css` | All the styling. Colours and fonts are tokens at the top, for light and dark |
+| `src/styles/global.css` | All the styling, in the look of the SIR explainer (cool paper, Archivo headings, STIX text, mono labels, ink pills). Colours and fonts are tokens at the top, for light and dark |
 | `src/assets/` | Screenshots of the real projects, used as pictures on the site |
 | `public/work/sir-model/live/` | The SIR explainer, running as it is |
 | `public/work/personal-app/app/` | The Personal App demo build, with made-up sample content |

@@ -12,7 +12,7 @@ import sirSim from '../../assets/sir-simulation.png';
       <h1 class="display h-page">SIR model explainer</h1>
       <p class="lede">A course report on how an outbreak spreads, rebuilt as a page where every figure is solved live. Change the population, the infection rate or the recovery time and watch the curves move.</p>
       <div class="actions">
-        <a class="btn btn-primary" href="/work/sir-model/live/">Open the explainer<Icon name="arrow-up-right" size={15} weight="bold" /></a>
+        <a class="btn" href="/work/sir-model/live/">Open the explainer<Icon name="arrow-up-right" size={15} weight="bold" /></a>
       </div>
     </header>
 
@@ -32,35 +32,38 @@ import sirSim from '../../assets/sir-simulation.png';
     <div class="prose">
       <section data-reveal>
         <h2 class="display">What the study found</h2>
-        <div class="body">
+        <div class="track"><div class="body">
           <p>The SIR model splits a population into three groups, susceptible, infected and recovered, and describes how people move between them with three linked equations. I ran a parametric study: change one input at a time and see what it does to the shape and timing of the outbreak.</p>
           <p>One result surprised me. Growing the town from 10,000 people to 1,000,000 moved the peak later but barely changed how bad it got. The peak share of people infected stayed near 17 percent in all three cases (17.29, 17.07 and 17.05 percent).</p>
           <p>My conclusion in the report was a modest one. The model's simplifying assumptions make it a poor tool for accurate prediction, and a good starting point for more complete models.</p>
-        </div>
+        </div></div>
       </section>
 
       <section data-reveal>
         <h2 class="display">What I did, and what I did not</h2>
-        <div class="body">
+        <div class="track"><div class="body">
           <p>The report is mine, and I was its only author. <strong>The base simulation code was not mine.</strong> It came from a source the report cites. I changed the plotting code. The parts that define and solve the equations are unchanged from the original.</p>
           <p>So this is a parametric study on adapted code, not a model I wrote from scratch. The explainer says the same thing in its Methods section.</p>
           <p>The text in the interactive edition is the report's. The live figures were added later with an AI coding assistant, and they agree with the report's printed results to two decimal places.</p>
-        </div>
+        </div></div>
       </section>
 
       <section data-reveal>
         <h2 class="display">Inside the explainer</h2>
-        <div class="body">
-          <a class="shot" href="/work/sir-model/live/#simulation" aria-label="Open the explainer at the simulation section">
-            <Image src={sirSim} alt="The simulation section of the explainer, with the method on the left and the Python code and its output on the right." widths={[640, 1100, 1600]} sizes="(max-width: 760px) 94vw, 640px" />
-          </a>
+        <div class="track"><div class="body">
           <ul>
             <li>A town of 100,000 drawn as dots, so the outbreak is something you watch before you read about it.</li>
             <li>The equations beside the picture they describe, each with a control you can move.</li>
             <li>The original Python and its printed output, so the live figures can be checked against the report.</li>
           </ul>
-          <p><a class="text-link" href="/work/sir-model/live/">Open the explainer<Icon name="arrow-up-right" size={13} weight="bold" /></a></p>
-        </div>
+          <p><a class="text-link" href="/work/sir-model/live/">Open the explainer<Icon name="arrow-right" size={14} weight="bold" /></a></p>
+          </div>
+          <figure>
+            <a class="shot" href="/work/sir-model/live/#simulation" aria-label="Open the explainer at the simulation section">
+              <Image src={sirSim} alt="The simulation section of the explainer, with the method on the left and the Python code and its output on the right." widths={[640, 1100, 1600]} sizes="(max-width: 860px) 94vw, 600px" />
+            </a>
+            <figcaption class="small">The simulation section. The method is on the left, the original Python and its output on the right.</figcaption>
+          </figure></div>
       </section>
     </div>
   </div>
