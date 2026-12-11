@@ -6,15 +6,15 @@
    Shapes: controls are pills, figure panels take 14px corners, small insets 8px.
    Layers: nav 30, citation popover 40, skip link 50. */
 :root{
-  --paper:#f3f7f6; --surface:#fbfdfc; --sunk:#e9eeee;
-  --ink:#0c1619; --ink-2:#3e4a4e; --ink-3:#636e71;
-  --rule:#dbe1e1; --rule-2:#b7bfc0; --ghost:#a4adae;
-  --s:#2966cc; --i:#eb3b29; --r:#009a7b;
+  --paper:#f8f8f6; --surface:#ffffff; --sunk:#eeeeeb;
+  --ink:#131415; --ink-2:#454749; --ink-3:#6e7072;
+  --rule:#e4e4e1; --rule-2:#c4c4c1; --ghost:#b4b4b1;
+  --s:#2f6fd6; --i:#dc4f35; --r:#14967b;
   --s1:#7eaefd; --s2:#528ff7; --s3:#3773d8; --s4:#1b57b9; --s5:#013d97;
   --i1:#fe8674; --i2:#f25542; --i3:#d23525; --i4:#b01003; --i5:#850801;
   --r1:#47c7a5; --r2:#1caa8a; --r3:#0a8c70; --r4:#056e58; --r5:#025240;
   --wash:.10; --tank:.20; --glow:0;
-  --shadow:0 1px 0 rgba(12,22,25,.03),0 22px 44px -32px rgba(12,22,25,.30);
+  --shadow:0 1px 0 rgba(19,20,21,.03),0 22px 44px -32px rgba(19,20,21,.26);
   --f-display:"Archivo","Helvetica Neue",Arial,system-ui,sans-serif;
   --f-text:"STIX Two Text","STIX Two Math","Times New Roman",Times,serif;
   --f-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
@@ -24,10 +24,10 @@
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --paper:#081012; --surface:#10191b; --sunk:#030709;
-    --ink:#ebf0ef; --ink-2:#b7c0c0; --ink-3:#8a9496;
-    --rule:#232c2e; --rule-2:#3a4447; --ghost:#515a5b;
-    --s:#3899f3; --i:#ec5022; --r:#159276;
+    --paper:#0a0f14; --surface:#111820; --sunk:#05080b;
+    --ink:#eef0ee; --ink-2:#b8bfc2; --ink-3:#89939a;
+    --rule:#212a32; --rule-2:#39444d; --ghost:#4a555e;
+    --s:#5b9cf0; --i:#ee6247; --r:#2bb394;
     --s1:#035493; --s2:#0771c1; --s3:#3090e7; --s4:#62b0fd; --s5:#a3cffe;
     --i1:#922702; --i2:#c13605; --i3:#e6572f; --i4:#fe8261; --i5:#feb7a3;
     --r1:#04614d; --r2:#088268; --r3:#1ea384; --r4:#4bc3a2; --r5:#6fe4c2;
@@ -37,10 +37,10 @@
   }
 }
 :root[data-theme="dark"]{
-  --paper:#081012; --surface:#10191b; --sunk:#030709;
-  --ink:#ebf0ef; --ink-2:#b7c0c0; --ink-3:#8a9496;
-  --rule:#232c2e; --rule-2:#3a4447; --ghost:#515a5b;
-  --s:#3899f3; --i:#ec5022; --r:#159276;
+  --paper:#0a0f14; --surface:#111820; --sunk:#05080b;
+  --ink:#eef0ee; --ink-2:#b8bfc2; --ink-3:#89939a;
+  --rule:#212a32; --rule-2:#39444d; --ghost:#4a555e;
+  --s:#5b9cf0; --i:#ee6247; --r:#2bb394;
   --s1:#035493; --s2:#0771c1; --s3:#3090e7; --s4:#62b0fd; --s5:#a3cffe;
   --i1:#922702; --i2:#c13605; --i3:#e6572f; --i4:#fe8261; --i5:#feb7a3;
   --r1:#04614d; --r2:#088268; --r3:#1ea384; --r4:#4bc3a2; --r5:#6fe4c2;

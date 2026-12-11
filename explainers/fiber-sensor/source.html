@@ -7,6 +7,8 @@
 <meta name="description" content="The interactive edition of a course report on a liquid level sensor built from a plastic optical fiber. Every figure is live.">
 <link rel="canonical" href="https://rcp13.github.io/work/fiber-sensor/live/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- The theme picked on the site carries over. With nothing saved, the system setting decides. -->
+<script>(function(){try{var t=localStorage.getItem('site.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap">
 <style>
 {{BASE_CSS}}
@@ -80,10 +82,10 @@
       <div class="scrub-track">
         <svg id="hero-mini" aria-hidden="true"></svg>
         <div class="scrub-head" aria-hidden="true"></div>
-        <input type="range" id="hero-t" min="0" max="12" step="1" value="0" aria-label="Water level above the zero mark, in half centimetres">
+        <input type="range" id="hero-t" min="0" max="12" step="1" value="0" aria-label="Water level above the zero mark, in half centimeters">
       </div>
     </div>
-    <p class="field-cap">The drawing is a schematic. The voltages are the report's measurements, one for each half centimetre of water above the zero mark.</p>
+    <p class="field-cap">The drawing is a schematic. The voltages are the report's measurements, one for each half centimeter of water above the zero mark.</p>
   </div>
 </section>
 
@@ -372,8 +374,8 @@
           <div><dt>For every 5 mm of water</dt><dd><output>0.486 mV</output><small>the report&rsquo;s figure</small></dd></div>
           <div><dt>Largest single step</dt><dd><output id="f8-jump">2.23 mV</output><small>from 1.5 cm to 2 cm</small></dd></div>
         </dl>
-        <div class="steps" id="f8-steps" aria-label="Change in mean output for each half centimetre step"></div>
-        <figcaption><b>Fig. 8, live.</b> Change in output voltage due to water level. The points are read from the chart in the report, to within about 0.05 mV, and they reproduce its sensitivity of 0.0973 mV/mm. The bars underneath show how much the mean output moved at each half centimetre step.</figcaption>
+        <div class="steps" id="f8-steps" aria-label="Change in mean output for each half centimeter step"></div>
+        <figcaption><b>Fig. 8, live.</b> Change in output voltage due to water level. The points are read from the chart in the report, to within about 0.05 mV, and they reproduce its sensitivity of 0.0973 mV/mm. The bars underneath show how much the mean output moved at each half centimeter step.</figcaption>
       </figure>
 
       <div class="prose">

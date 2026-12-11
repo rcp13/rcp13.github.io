@@ -97,7 +97,7 @@ const figs = {};
 /* ------------------------------------------------------------------ hero and Fig. 1: the sensor in its container */
 function heroFig() {
   const svg = $('#hero-svg');
-  const X0 = 130, X1 = 390, YB = 410, PX = 25;          // container walls, floor, pixels per centimetre
+  const X0 = 130, X1 = 390, YB = 410, PX = 25;          // container walls, floor, pixels per centimeter
   const YZ = YB - 5 * PX;                                // the zero mark, 5 cm above the floor
   const yOf = (c) => YZ - c * PX;
   const LX = 222, RX = 298, TOP = 34, BEND = 362, R = 38; // the two legs of the U and its bend
@@ -518,7 +518,7 @@ function resultsFig() {
     host.textContent = '';
     const W = Math.max(280, host.clientWidth), Hh = Math.max(220, host.clientHeight);
     const m = { l: 46, r: 16, t: 14, b: 38 };
-    const svg = S('svg', { class: 'plot', viewBox: `0 0 ${W} ${Hh}`, width: W, height: Hh, role: 'img', 'aria-label': 'Output voltage in millivolts against water level in centimetres, for the averaged mean and the averaged max readings.' }, host);
+    const svg = S('svg', { class: 'plot', viewBox: `0 0 ${W} ${Hh}`, width: W, height: Hh, role: 'img', 'aria-label': 'Output voltage in millivolts against water level in centimeters, for the averaged mean and the averaged max readings.' }, host);
     const x = (l) => m.l + l / 6 * (W - m.l - m.r), y = (v) => m.t + (101 - v) / 10 * (Hh - m.t - m.b);
     const grid = S('g', { class: 'grid' }, svg);
     for (let v = 91; v <= 101; v++) {
@@ -560,7 +560,7 @@ function resultsFig() {
     // the step bars underneath
     stepsHost.textContent = '';
     const SW = Math.max(280, stepsHost.clientWidth || W), SH = 132, sm = { l: 46, r: 16, t: 20, b: 30 };
-    const sv = S('svg', { class: 'plot steps-svg', viewBox: `0 0 ${SW} ${SH}`, width: SW, height: SH, role: 'img', 'aria-label': 'Change in the mean output at each half centimetre step. The step from 1.5 to 2 centimetres is far larger than the rest.' }, stepsHost);
+    const sv = S('svg', { class: 'plot steps-svg', viewBox: `0 0 ${SW} ${SH}`, width: SW, height: SH, role: 'img', 'aria-label': 'Change in the mean output at each half centimeter step. The step from 1.5 to 2 centimeters is far larger than the rest.' }, stepsHost);
     const sy = (v) => sm.t + (2.5 - v) / 2.5 * (SH - sm.t - sm.b), bw = (SW - sm.l - sm.r) / LAST;
     const sg = S('g', { class: 'grid' }, sv);
     [0, 1, 2].forEach((v) => { S('line', { x1: sm.l, x2: SW - sm.r, y1: sy(v), y2: sy(v), class: v ? '' : 'base' }, sg); T(sv, sm.l - 8, sy(v) + 4, String(v), { 'text-anchor': 'end' }); });

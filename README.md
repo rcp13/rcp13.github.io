@@ -12,7 +12,8 @@ It is a static site built with [Astro](https://astro.build) and published with G
 | `src/pages/` | The pages: home, about, and one page per project under `work/`. `work/mems-actuators.astro` carries its own two live figures |
 | `src/layouts/Base.astro` | The frame every page shares: head, header, footer, theme switch |
 | `src/components/` | Header, footer and the icon loader (Phosphor icons) |
-| `src/styles/global.css` | All the styling, in the look of the SIR explainer (cool paper, Archivo headings, STIX text, mono labels, ink pills). Colours and fonts are tokens at the top, for light and dark |
+| `src/styles/global.css` | All the styling, in the locked look of 2026-11-26: soft white paper in light mode and Midnight in dark, Cormorant Garamond headings, STIX text, Archivo labels and controls, ink pills. Colours and fonts are tokens at the top, for light and dark. The explainers use the same tokens and type |
+| `public/fonts/` | Cormorant Garamond, served from the site itself |
 | `src/assets/` | Screenshots of the real projects, used as pictures on the site |
 | `public/work/sir-model/live/` | The SIR explainer, running as it is |
 | `explainers/` | The source of explainers written for this site. `fiber-sensor/` is the fiber optic level sensor |
@@ -56,7 +57,9 @@ node scripts/build-demos.mjs --sir "path/to/SIR Model for Predicting Disease Spr
 The fiber optic sensor explainer is authored in this repo, in `explainers/fiber-sensor/`:
 `source.html` holds the report's text and the figure markup, `extra.css` its own styles and
 `app.js` the code that makes the figures live. `explainers/explainer-base.css` is the look all
-explainers share, taken from the SIR explainer. After changing any of them, rebuild the page:
+explainers share, taken from the SIR explainer and set in the locked colours, and
+`explainers/explainer-type.css` is the locked type on top of it. The SIR copy takes the same
+colours and type when `scripts/build-demos.mjs --sir` builds it from the original. After changing any of them, rebuild the page:
 
 ```bash
 node scripts/build-explainers.mjs

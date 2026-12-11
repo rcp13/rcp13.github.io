@@ -4,7 +4,8 @@
 //
 // An explainer is three files: source.html (the report's text and the figure markup), extra.css
 // (what it adds to the shared look) and app.js (the code that makes its figures live).
-// explainers/explainer-base.css is the look they all share, taken from the SIR explainer.
+// explainers/explainer-base.css is the look they all share, taken from the SIR explainer, and
+// explainers/explainer-type.css sets the locked type on top of it.
 
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs';
 import { dirname, resolve, join } from 'node:path';
@@ -12,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dir = join(root, 'explainers');
-const base = readFileSync(join(dir, 'explainer-base.css'), 'utf8');
+const base = readFileSync(join(dir, 'explainer-base.css'), 'utf8').trim() + '\n' + readFileSync(join(dir, 'explainer-type.css'), 'utf8');
 
 for (const name of readdirSync(dir)) {
   const src = join(dir, name, 'source.html');

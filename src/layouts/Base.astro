@@ -21,12 +21,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
-    <meta name="theme-color" content="#f3f7f6" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#081012" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f8f8f6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0f14" media="(prefers-color-scheme: dark)" />
     <script is:inline>
       // Apply a saved theme before the page paints. With nothing saved, the system setting decides.
       (function () {

@@ -5,8 +5,10 @@
 // Either flag can be left out. The sources live outside this repo (they are the originals);
 // only the copies written by this script are published.
 //
-// SIR explainer: the page as it is, plus a thin "back to the site" strip above its own nav
-//                and a dated line under the author note.
+// SIR explainer: the page's own layout, figures and words, in the site's locked look (its colour
+//                tokens swapped for the locked ones, and explainers/explainer-type.css on top),
+//                plus a thin "back to the site" strip above its own nav and a dated line under
+//                the author note.
 // Personal App:  a demo build. It uses its own database name, so it can never touch a real
 //                install, and it fills itself with made-up sample content on first open.
 
@@ -31,6 +33,16 @@ function write(rel, text) {
 }
 
 /* ---------------- SIR explainer ---------------- */
+// The original's colour tokens, and the locked ones that replace them (light, then dark).
+const LOCKED = {
+  '#f3f7f6': '#f8f8f6', '#fbfdfc': '#ffffff', '#e9eeee': '#eeeeeb', '#0c1619': '#131415', '#3e4a4e': '#454749',
+  '#636e71': '#6e7072', '#dbe1e1': '#e4e4e1', '#b7bfc0': '#c4c4c1', '#a4adae': '#b4b4b1',
+  '#2966cc': '#2f6fd6', '#eb3b29': '#dc4f35', '#009a7b': '#14967b',
+  'rgba(12,22,25,.03)': 'rgba(19,20,21,.03)', 'rgba(12,22,25,.30)': 'rgba(19,20,21,.26)',
+  '#081012': '#0a0f14', '#10191b': '#111820', '#030709': '#05080b', '#ebf0ef': '#eef0ee', '#b7c0c0': '#b8bfc2',
+  '#8a9496': '#89939a', '#232c2e': '#212a32', '#3a4447': '#39444d', '#515a5b': '#4a555e',
+  '#3899f3': '#5b9cf0', '#ec5022': '#ee6247', '#159276': '#2bb394',
+};
 const sirSrc = arg('--sir');
 if (sirSrc) {
   let html = readFileSync(sirSrc, 'utf8');
@@ -40,8 +52,15 @@ if (sirSrc) {
     '<meta charset="utf-8"><title>SIR Model for Predicting Disease Spread | Rhydham Patel</title>'
     + '<meta name="description" content="An interactive edition of a course report on the SIR epidemic model. Every figure is solved live in the browser.">'
     + '<link rel="canonical" href="https://rcp13.github.io/work/sir-model/live/">'
-    + '<link rel="icon" href="/favicon.svg" type="image/svg+xml">',
+    + '<link rel="icon" href="/favicon.svg" type="image/svg+xml">'
+    // The theme picked on the site carries over. With nothing saved, the system setting decides.
+    + "<script>(function(){try{var t=localStorage.getItem('site.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>",
     'SIR head');
+  for (const [from, to] of Object.entries(LOCKED)) {
+    if (!html.includes(from)) throw new Error(`SIR tokens: ${from} not found`);
+    html = html.split(from).join(to);
+  }
+  const type = readFileSync(resolve(root, 'explainers/explainer-type.css'), 'utf8').trim();
   const strip = `
 <style>
 .site-strip{background:var(--sunk);border-bottom:1px solid var(--rule);font:500 13px/1 var(--f-display)}
@@ -49,6 +68,7 @@ if (sirSrc) {
 .site-strip a:hover{color:var(--ink)}
 .site-strip svg{width:15px;height:15px;fill:currentColor;flex:none}
 .bio .bio-dated{margin-top:10px;font:400 13.5px/1.45 var(--f-display);color:var(--ink-2)}
+${type}
 </style>
 <div class="site-strip"><div class="wrap"><a href="/work/sir-model/"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg><span>Rhydham Patel, about this project</span></a></div></div>
 `;

@@ -7,6 +7,8 @@
 <meta name="description" content="The interactive edition of a course report on a liquid level sensor built from a plastic optical fiber. Every figure is live.">
 <link rel="canonical" href="https://rcp13.github.io/work/fiber-sensor/live/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- The theme picked on the site carries over. With nothing saved, the system setting decides. -->
+<script>(function(){try{var t=localStorage.getItem('site.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap">
 <style>
 /* The shared look of the explainers: tokens, type, navigation, controls, report structure and
@@ -17,15 +19,15 @@
    Shapes: controls are pills, figure panels take 14px corners, small insets 8px.
    Layers: nav 30, citation popover 40, skip link 50. */
 :root{
-  --paper:#f3f7f6; --surface:#fbfdfc; --sunk:#e9eeee;
-  --ink:#0c1619; --ink-2:#3e4a4e; --ink-3:#636e71;
-  --rule:#dbe1e1; --rule-2:#b7bfc0; --ghost:#a4adae;
-  --s:#2966cc; --i:#eb3b29; --r:#009a7b;
+  --paper:#f8f8f6; --surface:#ffffff; --sunk:#eeeeeb;
+  --ink:#131415; --ink-2:#454749; --ink-3:#6e7072;
+  --rule:#e4e4e1; --rule-2:#c4c4c1; --ghost:#b4b4b1;
+  --s:#2f6fd6; --i:#dc4f35; --r:#14967b;
   --s1:#7eaefd; --s2:#528ff7; --s3:#3773d8; --s4:#1b57b9; --s5:#013d97;
   --i1:#fe8674; --i2:#f25542; --i3:#d23525; --i4:#b01003; --i5:#850801;
   --r1:#47c7a5; --r2:#1caa8a; --r3:#0a8c70; --r4:#056e58; --r5:#025240;
   --wash:.10; --tank:.20; --glow:0;
-  --shadow:0 1px 0 rgba(12,22,25,.03),0 22px 44px -32px rgba(12,22,25,.30);
+  --shadow:0 1px 0 rgba(19,20,21,.03),0 22px 44px -32px rgba(19,20,21,.26);
   --f-display:"Archivo","Helvetica Neue",Arial,system-ui,sans-serif;
   --f-text:"STIX Two Text","STIX Two Math","Times New Roman",Times,serif;
   --f-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
@@ -35,10 +37,10 @@
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --paper:#081012; --surface:#10191b; --sunk:#030709;
-    --ink:#ebf0ef; --ink-2:#b7c0c0; --ink-3:#8a9496;
-    --rule:#232c2e; --rule-2:#3a4447; --ghost:#515a5b;
-    --s:#3899f3; --i:#ec5022; --r:#159276;
+    --paper:#0a0f14; --surface:#111820; --sunk:#05080b;
+    --ink:#eef0ee; --ink-2:#b8bfc2; --ink-3:#89939a;
+    --rule:#212a32; --rule-2:#39444d; --ghost:#4a555e;
+    --s:#5b9cf0; --i:#ee6247; --r:#2bb394;
     --s1:#035493; --s2:#0771c1; --s3:#3090e7; --s4:#62b0fd; --s5:#a3cffe;
     --i1:#922702; --i2:#c13605; --i3:#e6572f; --i4:#fe8261; --i5:#feb7a3;
     --r1:#04614d; --r2:#088268; --r3:#1ea384; --r4:#4bc3a2; --r5:#6fe4c2;
@@ -48,10 +50,10 @@
   }
 }
 :root[data-theme="dark"]{
-  --paper:#081012; --surface:#10191b; --sunk:#030709;
-  --ink:#ebf0ef; --ink-2:#b7c0c0; --ink-3:#8a9496;
-  --rule:#232c2e; --rule-2:#3a4447; --ghost:#515a5b;
-  --s:#3899f3; --i:#ec5022; --r:#159276;
+  --paper:#0a0f14; --surface:#111820; --sunk:#05080b;
+  --ink:#eef0ee; --ink-2:#b8bfc2; --ink-3:#89939a;
+  --rule:#212a32; --rule-2:#39444d; --ghost:#4a555e;
+  --s:#5b9cf0; --i:#ee6247; --r:#2bb394;
   --s1:#035493; --s2:#0771c1; --s3:#3090e7; --s4:#62b0fd; --s5:#a3cffe;
   --i1:#922702; --i2:#c13605; --i3:#e6572f; --i4:#fe8261; --i5:#feb7a3;
   --r1:#04614d; --r2:#088268; --r3:#1ea384; --r4:#4bc3a2; --r5:#6fe4c2;
@@ -563,6 +565,21 @@ figcaption.has-tools .btn{flex:none}
   .flow{grid-template-columns:3.6em minmax(0,1fr) auto}
   .flow-u{display:none}
 }
+/* The locked type (2026-11-26), set on top of the shared base: Cormorant Garamond for the title,
+   the chapter and section headings and the key numbers. The small line above the title is a
+   label: uppercase and tracked. Layout, figures and controls are untouched. */
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/cormorant.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:300 700;font-display:swap;src:url(/fonts/cormorant-italic.woff2) format("woff2")}
+:root{--f-luxe:"Cormorant Garamond","STIX Two Text","Times New Roman",Times,serif}
+h1{font:400 clamp(42px,5vw,70px)/1.02 var(--f-luxe);letter-spacing:-.022em}
+.chapter{font:400 clamp(34px,3.9vw,52px)/1.05 var(--f-luxe);letter-spacing:-.015em}
+.chapter.small{font-size:clamp(28px,2.8vw,36px)}
+.chapter .num,h3 .num,h4 .num{font-style:italic}
+h3{font:500 clamp(25px,2.4vw,31px)/1.15 var(--f-luxe);letter-spacing:-.01em}
+h4{font:500 23px/1.2 var(--f-luxe);letter-spacing:-.005em}
+h3.side-h{font:600 15px/1.2 var(--f-display);letter-spacing:0}
+.stats output{font:500 clamp(28px,2.7vw,38px)/1 var(--f-luxe);letter-spacing:-.015em}
+.hero-meta{font:500 11.5px/1.3 var(--f-display);font-stretch:108%;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
 </style>
 <style>
 /* What this explainer adds to the shared look. Colour always means the same thing here:
@@ -778,10 +795,10 @@ h4 .num{color:var(--ink-3);font-weight:400;margin-right:.36em}
       <div class="scrub-track">
         <svg id="hero-mini" aria-hidden="true"></svg>
         <div class="scrub-head" aria-hidden="true"></div>
-        <input type="range" id="hero-t" min="0" max="12" step="1" value="0" aria-label="Water level above the zero mark, in half centimetres">
+        <input type="range" id="hero-t" min="0" max="12" step="1" value="0" aria-label="Water level above the zero mark, in half centimeters">
       </div>
     </div>
-    <p class="field-cap">The drawing is a schematic. The voltages are the report's measurements, one for each half centimetre of water above the zero mark.</p>
+    <p class="field-cap">The drawing is a schematic. The voltages are the report's measurements, one for each half centimeter of water above the zero mark.</p>
   </div>
 </section>
 
@@ -1070,8 +1087,8 @@ h4 .num{color:var(--ink-3);font-weight:400;margin-right:.36em}
           <div><dt>For every 5 mm of water</dt><dd><output>0.486 mV</output><small>the report&rsquo;s figure</small></dd></div>
           <div><dt>Largest single step</dt><dd><output id="f8-jump">2.23 mV</output><small>from 1.5 cm to 2 cm</small></dd></div>
         </dl>
-        <div class="steps" id="f8-steps" aria-label="Change in mean output for each half centimetre step"></div>
-        <figcaption><b>Fig. 8, live.</b> Change in output voltage due to water level. The points are read from the chart in the report, to within about 0.05 mV, and they reproduce its sensitivity of 0.0973 mV/mm. The bars underneath show how much the mean output moved at each half centimetre step.</figcaption>
+        <div class="steps" id="f8-steps" aria-label="Change in mean output for each half centimeter step"></div>
+        <figcaption><b>Fig. 8, live.</b> Change in output voltage due to water level. The points are read from the chart in the report, to within about 0.05 mV, and they reproduce its sensitivity of 0.0973 mV/mm. The bars underneath show how much the mean output moved at each half centimeter step.</figcaption>
       </figure>
 
       <div class="prose">
@@ -1260,7 +1277,7 @@ const figs = {};
 /* ------------------------------------------------------------------ hero and Fig. 1: the sensor in its container */
 function heroFig() {
   const svg = $('#hero-svg');
-  const X0 = 130, X1 = 390, YB = 410, PX = 25;          // container walls, floor, pixels per centimetre
+  const X0 = 130, X1 = 390, YB = 410, PX = 25;          // container walls, floor, pixels per centimeter
   const YZ = YB - 5 * PX;                                // the zero mark, 5 cm above the floor
   const yOf = (c) => YZ - c * PX;
   const LX = 222, RX = 298, TOP = 34, BEND = 362, R = 38; // the two legs of the U and its bend
@@ -1681,7 +1698,7 @@ function resultsFig() {
     host.textContent = '';
     const W = Math.max(280, host.clientWidth), Hh = Math.max(220, host.clientHeight);
     const m = { l: 46, r: 16, t: 14, b: 38 };
-    const svg = S('svg', { class: 'plot', viewBox: `0 0 ${W} ${Hh}`, width: W, height: Hh, role: 'img', 'aria-label': 'Output voltage in millivolts against water level in centimetres, for the averaged mean and the averaged max readings.' }, host);
+    const svg = S('svg', { class: 'plot', viewBox: `0 0 ${W} ${Hh}`, width: W, height: Hh, role: 'img', 'aria-label': 'Output voltage in millivolts against water level in centimeters, for the averaged mean and the averaged max readings.' }, host);
     const x = (l) => m.l + l / 6 * (W - m.l - m.r), y = (v) => m.t + (101 - v) / 10 * (Hh - m.t - m.b);
     const grid = S('g', { class: 'grid' }, svg);
     for (let v = 91; v <= 101; v++) {
@@ -1723,7 +1740,7 @@ function resultsFig() {
     // the step bars underneath
     stepsHost.textContent = '';
     const SW = Math.max(280, stepsHost.clientWidth || W), SH = 132, sm = { l: 46, r: 16, t: 20, b: 30 };
-    const sv = S('svg', { class: 'plot steps-svg', viewBox: `0 0 ${SW} ${SH}`, width: SW, height: SH, role: 'img', 'aria-label': 'Change in the mean output at each half centimetre step. The step from 1.5 to 2 centimetres is far larger than the rest.' }, stepsHost);
+    const sv = S('svg', { class: 'plot steps-svg', viewBox: `0 0 ${SW} ${SH}`, width: SW, height: SH, role: 'img', 'aria-label': 'Change in the mean output at each half centimeter step. The step from 1.5 to 2 centimeters is far larger than the rest.' }, stepsHost);
     const sy = (v) => sm.t + (2.5 - v) / 2.5 * (SH - sm.t - sm.b), bw = (SW - sm.l - sm.r) / LAST;
     const sg = S('g', { class: 'grid' }, sv);
     [0, 1, 2].forEach((v) => { S('line', { x1: sm.l, x2: SW - sm.r, y1: sy(v), y2: sy(v), class: v ? '' : 'base' }, sg); T(sv, sm.l - 8, sy(v) + 4, String(v), { 'text-anchor': 'end' }); });
