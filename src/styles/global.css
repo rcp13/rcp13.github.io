@@ -179,6 +179,14 @@ button { font: inherit; color: inherit; }
 /* ---------- pictures and panels ---------- */
 .shot { display: block; border-radius: var(--r-m); border: 1px solid var(--rule); box-shadow: var(--shadow); background: var(--surface); overflow: hidden; }
 .shot img { width: 100%; }
+/* A picture with a light and a dark capture (ThemedImage): show the one that matches the theme. */
+.pic-dark { display: none; }
+:root[data-theme='dark'] .pic-dark { display: block; }
+:root[data-theme='dark'] .pic-light { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .pic-dark { display: block; }
+  :root:not([data-theme='light']) .pic-light { display: none; }
+}
 .phone { display: block; border-radius: var(--r-phone); border: 1px solid var(--rule-2); box-shadow: var(--shadow); overflow: hidden; background: #2a0d10; }
 .phone img { width: 100%; }
 
@@ -257,7 +265,7 @@ button { font: inherit; color: inherit; }
 .fact-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 24px; margin-top: clamp(28px, 4vw, 44px); padding-top: 16px; border-top: 1px solid var(--rule); font-family: var(--f-display); }
 .fact-strip div { display: grid; gap: 6px; align-content: start; min-width: 0; }
 .fact-strip dt { font: 500 11.5px/1.3 var(--f-display); font-stretch: 108%; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); }
-.fact-strip dd { font: 500 20px/1.25 var(--f-luxe); letter-spacing: -.005em; color: var(--ink); }
+.fact-strip dd { font: 500 20px/1.25 var(--f-luxe); font-variant-numeric: lining-nums; letter-spacing: -.005em; color: var(--ink); }
 @media (max-width: 760px) { .fact-strip { grid-template-columns: 1fr 1fr; } }
 .page-figure { margin-top: clamp(28px, 4vw, 48px); }
 

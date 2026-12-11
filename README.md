@@ -11,10 +11,10 @@ It is a static site built with [Astro](https://astro.build) and published with G
 |---|---|
 | `src/pages/` | The pages: home, about, and one page per project under `work/`. `work/mems-actuators.astro` carries its own two live figures |
 | `src/layouts/Base.astro` | The frame every page shares: head, header, footer, theme switch |
-| `src/components/` | Header, footer and the icon loader (Phosphor icons) |
+| `src/components/` | Header, footer, the icon loader (Phosphor icons) and `ThemedImage`, which shows a picture's light or dark capture to match the theme |
 | `src/styles/global.css` | All the styling, in the locked look of 2026-11-26: soft white paper in light mode and Midnight in dark, Cormorant Garamond headings, STIX text, Archivo labels and controls, ink pills. Colours and fonts are tokens at the top, for light and dark. The explainers use the same tokens and type |
 | `public/fonts/` | Cormorant Garamond, served from the site itself |
-| `src/assets/` | Screenshots of the real projects, used as pictures on the site |
+| `src/assets/` | Screenshots of the real projects, used as pictures on the site. Each has a light capture and a `-dark` one. `node scripts/retake-pictures.mjs <preview URL>` retakes them all after a change of look (it needs Playwright, which the build does not) |
 | `public/work/sir-model/live/` | The SIR explainer, running as it is |
 | `explainers/` | The source of explainers written for this site. `fiber-sensor/` is the fiber optic level sensor |
 | `public/work/fiber-sensor/live/` | The built sensor explainer and the report's photographs |

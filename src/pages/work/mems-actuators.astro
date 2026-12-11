@@ -7,10 +7,29 @@ import etaLayout from '../../assets/mems-eta-layout.png';
 ---
 <Base title="MEMS actuators" description="Electrostatic and electrothermal MEMS actuators: lumped model, COMSOL, mask layout, cleanroom fabrication, electrical test and failure analysis.">
   <div class="shell mems">
-    <header class="page-head">
+    <header class="page-head mems-hero">
+      <div class="mems-hero-text">
       <a class="crumb" href="/#work"><Icon name="arrow-left" size={14} weight="bold" />Work</a>
       <h1 class="display h-page">MEMS actuators, from a lumped model to a failure analysis</h1>
       <p class="lede">My part: I wrote the design report as sole author, modelling, simulating and laying out electrostatic and electrothermal actuators, with the parameters revised on TA feedback. Then my group of three fabricated and tested the devices the class had designed, with the metal deposited by lab staff.</p>
+      </div>
+      <figure class="panel" data-pullin>
+        <div class="panel-top">
+          <div class="legend"><span><i class="key"></i>Pull-in voltage</span><span>Open circle: my design</span></div>
+          <button class="btn btn-ghost btn-sm" type="button" data-reset>Reset</button>
+        </div>
+        <div data-fig="pullin"></div>
+        <div class="ctl">
+          <label>Beam length <input type="range" name="L" min="250" max="600" step="10" value="400" /><output data-out="L"></output></label>
+          <label>Gap <input type="range" name="d" min="1" max="5" step="0.1" value="3" /><output data-out="d"></output></label>
+          <label>Beams <input type="range" name="n" min="2" max="8" step="1" value="4" /><output data-out="n"></output></label>
+        </div>
+        <dl class="read">
+          <div><dt>Total stiffness</dt><dd data-out="k"></dd></div>
+          <div><dt>Pull-in voltage</dt><dd data-out="v"></dd></div>
+        </dl>
+        <figcaption class="small"><b>Fig. 1.</b> Pull-in voltage against the gap, from the equations and values in NE 454B report 2.2: aluminum beams 200 um wide and 1.2 um thick, a 250 um square plate. At the design values it returns the report's 1.512 N/m and 4.68 V.</figcaption>
+      </figure>
     </header>
 
     <dl class="fact-strip">
@@ -28,25 +47,8 @@ import etaLayout from '../../assets/mems-eta-layout.png';
             <h3 class="display">The lumped model</h3>
             <p>I started with an electrostatic actuator (ESA): a plate held over a fixed electrode by four guided-end aluminum beams. Treating the beams as springs and the electrodes as a parallel plate capacitor gave a stiffness of 0.378 N/m per beam and 1.512 N/m for all four.<span class="ref">454B 2.2</span></p>
             <p>With a 3 um gap and a 250 um square plate, that sets the pull-in voltage, the point past which the plate snaps down, at 4.68 V. The down-state capacitance, across the nitride, comes to 13.83 pF.<span class="ref">454B 2.2</span></p>
-            <p>The figure runs the same equations. Move the beam length, the gap or the number of beams and watch the pull-in voltage follow. The gap and the beam length both enter cubed, and over these ranges the gap moves it most.</p>
+            <p>The figure at the top of this page runs the same equations. Move the beam length, the gap or the number of beams and watch the pull-in voltage follow. The gap and the beam length both enter cubed, and over these ranges the gap moves it most.</p>
           </div>
-          <figure class="panel" data-pullin>
-            <div class="panel-top">
-              <div class="legend"><span><i class="key"></i>Pull-in voltage</span><span>Open circle: my design</span></div>
-              <button class="btn btn-ghost btn-sm" type="button" data-reset>Reset</button>
-            </div>
-            <div data-fig="pullin"></div>
-            <div class="ctl">
-              <label>Beam length <input type="range" name="L" min="250" max="600" step="10" value="400" /><output data-out="L"></output></label>
-              <label>Gap <input type="range" name="d" min="1" max="5" step="0.1" value="3" /><output data-out="d"></output></label>
-              <label>Beams <input type="range" name="n" min="2" max="8" step="1" value="4" /><output data-out="n"></output></label>
-            </div>
-            <dl class="read">
-              <div><dt>Total stiffness</dt><dd data-out="k"></dd></div>
-              <div><dt>Pull-in voltage</dt><dd data-out="v"></dd></div>
-            </dl>
-            <figcaption class="small"><b>Fig. 1.</b> Pull-in voltage against the gap, from the equations and values in NE 454B report 2.2: aluminum beams 200 um wide and 1.2 um thick, a 250 um square plate. At the design values it returns the report's 1.512 N/m and 4.68 V.</figcaption>
-          </figure>
         </div>
 
         <div class="track">
@@ -156,7 +158,11 @@ import etaLayout from '../../assets/mems-eta-layout.png';
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme='light']) .mems { --wash: .16; }
     }
+    /* The page opens like the explainers: title and summary on the left, the live figure on the right. */
+    .mems .mems-hero { grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: clamp(28px, 5vw, 76px); align-items: center; justify-items: stretch; }
+    .mems .mems-hero-text { display: grid; gap: 22px; justify-items: start; min-width: 0; }
     .mems .page-head .lede { max-width: 38em; }
+    @media (max-width: 860px) { .mems .mems-hero { grid-template-columns: 1fr; } }
     .mems .track + .track { margin-top: clamp(36px, 5vw, 60px); }
     .mems h3 { font-size: 25px; line-height: 1.15; letter-spacing: -.005em; }
     .mems .body h3:not(:first-child) { margin-top: .7em; }
@@ -191,7 +197,7 @@ import etaLayout from '../../assets/mems-eta-layout.png';
     .mems input[type='range'] { width: 100%; accent-color: var(--s); height: 24px; }
     .mems .read { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--rule); font-family: var(--f-display); }
     .mems .read dt { font-size: 12.5px; font-weight: 500; line-height: 1.3; color: var(--ink-2); }
-    .mems .read dd { margin-top: 5px; font: 500 28px/1 var(--f-luxe); letter-spacing: -.01em; color: var(--ink); }
+    .mems .read dd { margin-top: 5px; font: 500 28px/1 var(--f-luxe); font-variant-numeric: lining-nums tabular-nums; letter-spacing: -.01em; color: var(--ink); }
     .mems .read dd small { font: 400 12px/1 var(--f-display); letter-spacing: 0; color: var(--ink-3); }
     .mems .panel figcaption { margin-top: 14px; }
 

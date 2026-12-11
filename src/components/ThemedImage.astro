@@ -1,0 +1,9 @@
+---
+// A picture of a page or a figure, in two captures: one taken in light mode and one in dark.
+// The stylesheet shows the one that matches the theme, so a picture never sits as a light panel
+// on the dark page. Both are lazy, so the hidden one is not downloaded.
+import { Image } from 'astro:assets';
+interface Props { light: ImageMetadata; dark: ImageMetadata; alt: string; widths: number[]; sizes: string; }
+const { light, dark, alt, widths, sizes } = Astro.props;
+---
+<Image src={light} alt={alt} widths={widths} sizes={sizes} class="pic-light" loading="lazy" /><Image src={dark} alt={alt} widths={widths} sizes={sizes} class="pic-dark" loading="lazy" />

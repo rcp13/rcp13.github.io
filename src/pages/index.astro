@@ -1,12 +1,16 @@
 ---
-import { Image } from 'astro:assets';
+import ThemedImage from '../components/ThemedImage.astro';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { LINKEDIN } from '../site';
 import memsTop from '../assets/mems-top.png';
+import memsTopDark from '../assets/mems-top-dark.png';
 import fiberTop from '../assets/fiber-top.png';
+import fiberTopDark from '../assets/fiber-top-dark.png';
 import sirTop from '../assets/sir-top.png';
+import sirTopDark from '../assets/sir-top-dark.png';
 import sirDots from '../assets/sir-dots.png';
+import sirDotsDark from '../assets/sir-dots-dark.png';
 ---
 <Base description="Rhydham Patel is a nanotechnology engineer. Device and lab projects, each shown with live figures and the numbers from his reports.">
   <section class="hero shell">
@@ -21,7 +25,7 @@ import sirDots from '../assets/sir-dots.png';
         </div>
       </div>
       <div class="hero-visual solo">
-        <div class="shot"><Image src={sirDots} alt="From the SIR explainer: a town of 100,000 people drawn as dots on day 45 of an outbreak, with the three curves underneath." widths={[400, 700, 1080]} sizes="(max-width: 860px) 90vw, 30vw" loading="eager" fetchpriority="high" /></div>
+        <div class="shot"><ThemedImage light={sirDots} dark={sirDotsDark} alt="From the SIR explainer: a town of 100,000 people drawn as dots on day 45 of an outbreak, with the three curves underneath." widths={[400, 700, 1080]} sizes="(max-width: 860px) 90vw, 30vw" /></div>
       </div>
     </div>
   </section>
@@ -34,7 +38,7 @@ import sirDots from '../assets/sir-dots.png';
 
     <article class="feature-wide">
       <a class="shot" href="/work/mems-actuators/" data-reveal aria-label="MEMS actuators, project page">
-        <Image src={memsTop} alt="From the MEMS actuators page: the lumped model beside a live figure of pull-in voltage against gap, with the design point at 4.68 volts." widths={[640, 1100, 1600, 2400]} sizes="(max-width: 1280px) 94vw, 1190px" />
+        <ThemedImage light={memsTop} dark={memsTopDark} alt="The opening of the MEMS actuators page: the title beside a live figure of pull-in voltage against gap, with the design point at 4.68 volts." widths={[640, 1100, 1600, 2400]} sizes="(max-width: 1280px) 94vw, 1190px" />
       </a>
       <div class="feature-wide-body" data-reveal>
         <div class="feature-copy">
@@ -53,7 +57,7 @@ import sirDots from '../assets/sir-dots.png';
 
     <article class="feature-split flip">
       <a class="shot" href="/work/fiber-sensor/" data-reveal aria-label="Fiber optic level sensor, project page">
-        <Image src={fiberTop} alt="The opening of the sensor explainer: a U-shaped optical fiber in a container of water, with the output voltage read off as the water rises." widths={[480, 800, 1200, 1600]} sizes="(max-width: 860px) 94vw, 640px" />
+        <ThemedImage light={fiberTop} dark={fiberTopDark} alt="The opening of the sensor explainer: a U-shaped optical fiber in a container of water, with the output voltage read off as the water rises." widths={[480, 800, 1200, 1600]} sizes="(max-width: 860px) 94vw, 640px" />
       </a>
       <div class="feature-copy" data-reveal>
         <p class="status">Live</p>
@@ -65,7 +69,7 @@ import sirDots from '../assets/sir-dots.png';
 
     <article class="feature-split flip mirror">
       <a class="shot" href="/work/sir-model/" data-reveal aria-label="SIR model explainer, project page">
-        <Image src={sirTop} alt="The opening of the SIR explainer: a town of 100,000 people drawn as dots, part way through an outbreak." widths={[480, 800, 1200, 1600]} sizes="(max-width: 860px) 94vw, 640px" />
+        <ThemedImage light={sirTop} dark={sirTopDark} alt="The opening of the SIR explainer: a town of 100,000 people drawn as dots, part way through an outbreak." widths={[480, 800, 1200, 1600]} sizes="(max-width: 860px) 94vw, 640px" />
       </a>
       <div class="feature-copy" data-reveal>
         <p class="status">Live</p>

@@ -1,9 +1,11 @@
 ---
-import { Image } from 'astro:assets';
+import ThemedImage from '../../components/ThemedImage.astro';
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import sirTop from '../../assets/sir-top.png';
+import sirTopDark from '../../assets/sir-top-dark.png';
 import sirSim from '../../assets/sir-simulation.png';
+import sirSimDark from '../../assets/sir-simulation-dark.png';
 ---
 <Base title="SIR model explainer" description="An interactive edition of a course report on the SIR epidemic model. Every figure is solved live in the browser.">
   <div class="shell">
@@ -25,7 +27,7 @@ import sirSim from '../../assets/sir-simulation.png';
 
     <figure class="page-figure">
       <a class="shot" href="/work/sir-model/live/" aria-label="Open the explainer">
-        <Image src={sirTop} alt="The opening of the SIR explainer: a town of 100,000 people drawn as dots, part way through an outbreak." widths={[640, 1100, 1600, 2400]} sizes="(max-width: 1240px) 94vw, 1150px" loading="eager" />
+        <ThemedImage light={sirTop} dark={sirTopDark} alt="The opening of the SIR explainer: a town of 100,000 people drawn as dots, part way through an outbreak." widths={[640, 1100, 1600, 2400]} sizes="(max-width: 1240px) 94vw, 1150px" />
       </a>
     </figure>
 
@@ -60,7 +62,7 @@ import sirSim from '../../assets/sir-simulation.png';
           </div>
           <figure>
             <a class="shot" href="/work/sir-model/live/#simulation" aria-label="Open the explainer at the simulation section">
-              <Image src={sirSim} alt="The simulation section of the explainer, with the method on the left and the Python code and its output on the right." widths={[640, 1100, 1600]} sizes="(max-width: 860px) 94vw, 600px" />
+              <ThemedImage light={sirSim} dark={sirSimDark} alt="The simulation section of the explainer, with the method on the left and the Python code and its output on the right." widths={[640, 1100, 1600]} sizes="(max-width: 860px) 94vw, 600px" />
             </a>
             <figcaption class="small">The simulation section. The method is on the left, the original Python and its output on the right.</figcaption>
           </figure></div>

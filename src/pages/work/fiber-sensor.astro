@@ -1,10 +1,13 @@
 ---
-import { Image } from 'astro:assets';
+import ThemedImage from '../../components/ThemedImage.astro';
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import fiberTop from '../../assets/fiber-top.png';
+import fiberTopDark from '../../assets/fiber-top-dark.png';
 import fiberResults from '../../assets/fiber-results.png';
+import fiberResultsDark from '../../assets/fiber-results-dark.png';
 import fiberTir from '../../assets/fiber-tir.png';
+import fiberTirDark from '../../assets/fiber-tir-dark.png';
 ---
 <Base title="Fiber optic level sensor" description="A liquid level sensor built from a plastic optical fiber, an LED and a phototransistor, shown as an interactive edition of the project report.">
   <div class="shell">
@@ -26,7 +29,7 @@ import fiberTir from '../../assets/fiber-tir.png';
 
     <figure class="page-figure">
       <a class="shot" href="/work/fiber-sensor/live/" aria-label="Open the explainer">
-        <Image src={fiberTop} alt="The opening of the sensor explainer: a U-shaped optical fiber in a container of water, with the output voltage read off as the water rises." widths={[640, 1100, 1600, 2400]} sizes="(max-width: 1280px) 94vw, 1190px" loading="eager" />
+        <ThemedImage light={fiberTop} dark={fiberTopDark} alt="The opening of the sensor explainer: a U-shaped optical fiber in a container of water, with the output voltage read off as the water rises." widths={[640, 1100, 1600, 2400]} sizes="(max-width: 1280px) 94vw, 1190px" />
       </a>
     </figure>
 
@@ -39,7 +42,7 @@ import fiberTir from '../../assets/fiber-tir.png';
         </div>
         <figure>
           <a class="shot" href="/work/fiber-sensor/live/#fig2" aria-label="Open the explainer at the total internal reflection figure">
-            <Image src={fiberTir} alt="A live figure of a light ray meeting the fiber surface, with the critical angle marked and a slider for the angle of incidence." widths={[480, 800, 1080]} sizes="(max-width: 860px) 94vw, 520px" />
+            <ThemedImage light={fiberTir} dark={fiberTirDark} alt="A live figure of a light ray meeting the fiber surface, with the critical angle marked and a slider for the angle of incidence." widths={[480, 800, 1080]} sizes="(max-width: 860px) 94vw, 520px" />
           </a>
           <figcaption class="small">In the explainer you can move the ray and switch between air and water to see which angles are kept and which are lost.</figcaption>
         </figure></div>
@@ -54,7 +57,7 @@ import fiberTir from '../../assets/fiber-tir.png';
         </div>
         <figure>
           <a class="shot" href="/work/fiber-sensor/live/#fig8" aria-label="Open the explainer at the results figure">
-            <Image src={fiberResults} alt="The results figure from the explainer: output voltage rising with water level, with a large step between 1.5 and 2 centimeters." widths={[480, 800, 1200, 1600]} sizes="(max-width: 860px) 94vw, 600px" />
+            <ThemedImage light={fiberResults} dark={fiberResultsDark} alt="The results figure from the explainer: output voltage rising with water level, with a large step between 1.5 and 2 centimeters." widths={[480, 800, 1200, 1600]} sizes="(max-width: 860px) 94vw, 600px" />
           </a>
           <figcaption class="small">The results figure. The report puts the one large step, between 1.5 and 2 cm, down to uneven roughness along the sanded fiber.</figcaption>
         </figure></div>
