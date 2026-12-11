@@ -144,3 +144,9 @@ h4 .num{color:var(--ink-3);font-weight:400;margin-right:.36em}
   .band-svg text{font-size:15px}
   .band-svg .b-in{font-size:13px}
 }
+
+/* Brackets around a fraction inside one unbroken term (equation 3): they are not flex items there,
+   so the shared negative margins would pull them over the fraction. Stand them beside it instead. */
+.eq-b .w > .par{display:inline-block;vertical-align:middle;font-size:1.75em;font-weight:300;line-height:1;transform:translateY(-.06em)}
+.eq-b .w > .par.l{margin-right:.02em;margin-left:.04em}
+.eq-b .w > .par.r{margin-left:.02em}
