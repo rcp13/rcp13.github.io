@@ -71,11 +71,27 @@ function bring(el, then) {
 }
 
 /* ------------------------------------------------------------------ the report's numbers
-   Output voltage at each water level, read from the chart in the report (its Fig. 8).
-   The mean series reproduces the report's sensitivity: (97.99 - 92.15) mV over 60 mm = 0.0973 mV/mm. */
+   Output voltage at each water level: the readings recorded during the test, five of the mean and
+   five of the max at each level, from the project's data workbook. Their averages are the two series
+   in the report's Fig. 8, and the mean series gives its sensitivity:
+   (98.00 - 92.16) mV over 60 mm = 0.0973 mV/mm. */
 const LEVELS = [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6];
-const MEAN = [92.15, 93.01, 93.23, 93.42, 95.65, 95.87, 96.06, 96.54, 96.8, 97.17, 97.43, 97.51, 97.99];
-const MAX = [93.42, 94.05, 94.98, 94.9, 97.39, 97.69, 97.91, 98.32, 98.32, 98.96, 99.14, 99.4, 99.85];
+const READ_MEAN = [
+  [92.2, 92.3, 92.2, 92.1, 92.0], [92.8, 93.3, 92.9, 92.7, 93.3], [93.2, 93.3, 93.2, 93.1, 93.3],
+  [93.3, 93.4, 93.1, 94.0, 93.3], [95.7, 95.4, 95.8, 95.6, 95.8], [95.8, 95.9, 95.9, 95.8, 96.0],
+  [95.9, 96.0, 96.2, 96.0, 96.1], [96.6, 96.7, 96.4, 96.7, 96.2], [96.8, 97.0, 96.3, 96.9, 96.9],
+  [97.1, 97.2, 97.3, 97.2, 97.1], [97.3, 97.5, 97.4, 97.6, 97.3], [97.5, 97.7, 97.1, 97.4, 97.8],
+  [98.0, 97.9, 98.0, 97.9, 98.2],
+];
+const READ_MAX = [
+  [93.6, 94.0, 93.4, 93.2, 93.0], [94.1, 93.7, 94.2, 94.3, 93.9], [94.8, 95.2, 94.8, 94.9, 95.2],
+  [93.2, 95.1, 95.6, 96.1, 94.5], [97.2, 97.6, 98.0, 96.9, 97.2], [97.2, 97.6, 97.2, 98.0, 98.4],
+  [97.6, 98.4, 97.2, 98.4, 98.0], [98.4, 98.0, 98.4, 98.4, 98.4], [98.1, 98.0, 98.1, 99.0, 98.3],
+  [99.4, 98.6, 99.2, 98.8, 98.8], [99.2, 98.8, 99.6, 98.8, 99.2], [100.0, 99.2, 99.4, 98.9, 99.5],
+  [100.0, 99.6, 100.2, 99.6, 99.8],
+];
+const avg5 = (a) => Math.round(a.reduce((t, v) => t + v, 0) / a.length * 100) / 100;
+const MEAN = READ_MEAN.map(avg5), MAX = READ_MAX.map(avg5);
 const LAST = LEVELS.length - 1;
 const N_FIBER = 1.49, N_AIR = 1.0, N_WATER = 1.33;
 const crit = (n2) => deg(Math.asin(n2 / N_FIBER));
@@ -490,9 +506,10 @@ function circuitFig() {
 /* ------------------------------------------------------------------ Fig. 8: output voltage against water level */
 function resultsFig() {
   const host = $('#f8-plot'), stepsHost = $('#f8-steps'), tableHost = $('#f8-table'), empty = $('#f8-empty');
-  const iFrom = $('#f8-from'), iTo = $('#f8-to'), reset = $('#f8-reset'), tableBtn = $('#f8-table-btn');
-  const DEF = { run: 'after', from: 0, to: LAST };
+  const iFrom = $('#f8-from'), iTo = $('#f8-to'), reset = $('#f8-reset'), tableBtn = $('#f8-table-btn'), readsBtn = $('#f8-reads-btn');
+  const DEF = { run: 'after', from: 0, to: LAST, readings: true };
   const st = Object.assign({ table: false }, DEF);
+  const SPREAD = READ_MEAN.map((a) => Math.max(...a) - Math.min(...a));
   const STEPS = MEAN.slice(1).map((v, i) => v - MEAN[i]);
   const AVG = (MEAN[LAST] - MEAN[0]) / LAST;
   const jump = STEPS.indexOf(Math.max(...STEPS));
@@ -500,14 +517,14 @@ function resultsFig() {
 
   // table
   const tbl = H('table', 'dt');
-  tbl.appendChild(H('caption', '', 'The values plotted, read from the chart in the report'));
+  tbl.appendChild(H('caption', '', 'The averages plotted, from the readings recorded during the test'));
   const hr = H('tr');
-  ['Water level', 'From the floor', 'Mean output', 'Max output', 'Step in mean'].forEach((t) => hr.appendChild(H('th', '', t)));
+  ['Water level', 'From the floor', 'Mean output', 'Max output', 'Step in mean', 'Spread of the five mean readings'].forEach((t) => hr.appendChild(H('th', '', t)));
   tbl.appendChild(H('thead')).appendChild(hr);
   const tb = tbl.appendChild(H('tbody'));
   const trs = LEVELS.map((l, i) => {
     const tr = H('tr');
-    [l.toFixed(1) + ' cm', (l + 5).toFixed(1) + ' cm', mv(MEAN[i]), mv(MAX[i]), i ? '+' + STEPS[i - 1].toFixed(2) + ' mV' : ''].forEach((t) => tr.appendChild(H('td', '', t)));
+    [l.toFixed(1) + ' cm', (l + 5).toFixed(1) + ' cm', mv(MEAN[i]), mv(MAX[i]), i ? '+' + STEPS[i - 1].toFixed(2) + ' mV' : '', SPREAD[i].toFixed(1) + ' mV'].forEach((t) => tr.appendChild(H('td', '', t)));
     tb.appendChild(tr);
     return tr;
   });
@@ -518,7 +535,7 @@ function resultsFig() {
     host.textContent = '';
     const W = Math.max(280, host.clientWidth), Hh = Math.max(220, host.clientHeight);
     const m = { l: 46, r: 16, t: 14, b: 38 };
-    const svg = S('svg', { class: 'plot', viewBox: `0 0 ${W} ${Hh}`, width: W, height: Hh, role: 'img', 'aria-label': 'Output voltage in millivolts against water level in centimeters, for the averaged mean and the averaged max readings.' }, host);
+    const svg = S('svg', { class: 'plot', viewBox: `0 0 ${W} ${Hh}`, width: W, height: Hh, role: 'img', 'aria-label': 'Output voltage in millivolts against water level in centimeters, for the averaged mean and the averaged max readings, with the five readings behind each average as faint dots.' }, host);
     const x = (l) => m.l + l / 6 * (W - m.l - m.r), y = (v) => m.t + (101 - v) / 10 * (Hh - m.t - m.b);
     const grid = S('g', { class: 'grid' }, svg);
     for (let v = 91; v <= 101; v++) {
@@ -534,6 +551,12 @@ function resultsFig() {
     const span = S('rect', { class: 'f8-span', y: m.t, height: Hh - m.t - m.b }, svg);
     const chord = S('line', { class: 'f8-chord' }, svg);
     const path = (arr) => arr.map((v, i) => (i ? 'L' : 'M') + x(LEVELS[i]).toFixed(1) + ' ' + y(v).toFixed(1)).join('');
+    // the five readings behind each average, set side by side
+    const reads = S('g', { class: 'f8-reads' }, svg);
+    LEVELS.forEach((l, i) => {
+      READ_MAX[i].forEach((v, j) => S('circle', { class: 'r-max', cx: x(l) + (j - 2) * 3.4, cy: y(v), r: 2 }, reads));
+      READ_MEAN[i].forEach((v, j) => S('circle', { class: 'r-mean', cx: x(l) + (j - 2) * 3.4, cy: y(v), r: 2.2 }, reads));
+    });
     S('path', { class: 'ln s-max', d: path(MAX) }, svg);
     S('path', { class: 'ln s-mean', d: path(MEAN) }, svg);
     const dots = S('g', { class: 'mk' }, svg);
@@ -544,7 +567,7 @@ function resultsFig() {
     const c1 = S('circle', { class: 'p-mean', r: 5.5 }, cross), c2 = S('circle', { class: 'p-max', r: 5.2 }, cross);
     const tag = S('g', { class: 'tag' }, cross);
     const tagR = S('rect', { rx: 4, height: 20, y: m.t - 4 }, tag), tagT = T(tag, 0, m.t + 10, '', { 'text-anchor': 'middle' });
-    geo = { svg, x, y, m, W, Hh, span, chord, cv, c1, c2, tagR, tagT };
+    geo = { svg, x, y, m, W, Hh, span, chord, cv, c1, c2, tagR, tagT, reads };
     const pick = (e) => {
       const r = svg.getBoundingClientRect();
       setLevel(((e.clientX - r.left) / r.width * W - m.l) / (W - m.l - m.r) * LAST);
@@ -584,6 +607,13 @@ function resultsFig() {
     tableHost.hidden = !(st.table && after);
     tableBtn.setAttribute('aria-pressed', String(st.table));
     tableBtn.disabled = !after;
+    readsBtn.setAttribute('aria-pressed', String(st.readings));
+    readsBtn.disabled = !after;
+    geo.reads.style.display = st.readings ? '' : 'none';
+    $('#f8-reads-at').textContent = cm(level) + ' cm';
+    $('#f8-r-mean').textContent = after ? READ_MEAN[level].map((v) => v.toFixed(1)).join('  ') : 'No change measured';
+    $('#f8-r-max').textContent = after ? READ_MAX[level].map((v) => v.toFixed(1)).join('  ') : 'No change measured';
+    $('#f8-r-spread').textContent = after ? SPREAD[level].toFixed(1) + ' mV' : 'No change measured';
     iFrom.disabled = iTo.disabled = !after;
     $$('input[name="f8-run"]').forEach((r) => { r.checked = r.value === st.run; });
     const a = Math.min(st.from, st.to), b = Math.max(st.from, st.to);
@@ -617,13 +647,14 @@ function resultsFig() {
     $('#f8-lg-mean').textContent = after ? mv(MEAN[level]) : '';
     $('#f8-lg-max').textContent = after ? mv(MAX[level]) : '';
     trs.forEach((tr, i) => tr.setAttribute('data-on', i === level ? '1' : '0'));
-    reset.disabled = st.run === DEF.run && st.from === DEF.from && st.to === DEF.to && !st.table;
+    reset.disabled = st.run === DEF.run && st.from === DEF.from && st.to === DEF.to && st.readings && !st.table;
   };
 
   iFrom.addEventListener('input', () => { st.from = +iFrom.value; render(); });
   iTo.addEventListener('input', () => { st.to = +iTo.value; render(); });
   $$('input[name="f8-run"]').forEach((r) => r.addEventListener('change', () => { st.run = r.value; render(); }));
   tableBtn.addEventListener('click', () => { st.table = !st.table; render(); });
+  readsBtn.addEventListener('click', () => { st.readings = !st.readings; render(); });
   reset.addEventListener('click', () => { Object.assign(st, DEF, { table: false }); render(); });
   levelSubs.push(render);
   let wNow = 0;
@@ -640,6 +671,28 @@ function resultsFig() {
       render();
     },
   };
+}
+
+/* ------------------------------------------------------------------ photographs: labels and a larger view */
+function photoFigs() {
+  const btn = $('#f4-labels'), fig = $('#fig4');
+  if (btn) btn.addEventListener('click', () => {
+    const on = btn.getAttribute('aria-pressed') !== 'true';
+    btn.setAttribute('aria-pressed', String(on));
+    fig.dataset.labels = on ? '1' : '0';
+  });
+  const dlg = $('#zoom');
+  if (!dlg || !dlg.showModal) return;
+  const big = $('img', dlg), cap = $('.zoom-cap', dlg);
+  $$('.photo-zoom').forEach((b) => b.addEventListener('click', () => {
+    const img = $('img', b);
+    big.src = img.getAttribute('src');
+    big.alt = img.alt;
+    big.width = img.getAttribute('width'); big.height = img.getAttribute('height');
+    cap.textContent = $('.cap-text', b.closest('figure')).textContent;
+    dlg.showModal();
+  }));
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
 }
 
 /* ------------------------------------------------------------------ live references in the text */
@@ -699,7 +752,7 @@ function navSpy() {
   order.forEach((s) => io.observe(s));
 }
 
-[heroFig, tirFig, roughFig, circuitFig, resultsFig, liveRefs, navSpy].forEach((f) => {
+[heroFig, tirFig, roughFig, circuitFig, resultsFig, photoFigs, liveRefs, navSpy].forEach((f) => {
   try { f(); } catch (err) { console.error(f.name, err); }
 });
 })();

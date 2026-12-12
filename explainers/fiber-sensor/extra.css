@@ -100,6 +100,33 @@ h4 .num{color:var(--ink-3);font-weight:400;margin-right:.36em}
 .fig.photo figcaption{margin:10px 4px 4px}
 #fig4{max-width:400px}
 .photos{display:grid;gap:18px}
+.photo-frame{position:relative}
+.photo-zoom{display:block;width:100%;padding:0;border:0;background:none;border-radius:var(--r-s);cursor:zoom-in}
+.photo-zoom:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+/* Numbered labels on a photograph. They sit on the picture, so their colours do not follow the theme. */
+.pins,.pin-key{list-style:none;margin:0;padding:0}
+.pins li{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#111;color:#fff;border:1.5px solid #fff;font:600 12px/1 var(--f-display);box-shadow:0 1px 4px rgb(0 0 0 / .35);pointer-events:none}
+.pin-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.pin-lines path{fill:none;stroke:#111;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.pin-lines path.under{stroke:#fff;stroke-width:4.5}
+.pin-key{margin:12px 4px 0;display:grid;gap:6px;counter-reset:pin;font:400 13.5px/1.35 var(--f-display);color:var(--ink-2)}
+.pin-key li{counter-increment:pin;display:grid;grid-template-columns:20px minmax(0,1fr);gap:9px;align-items:start}
+.pin-key li::before{content:counter(pin);width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--paper);font:600 11.5px/1 var(--f-display)}
+[data-labels="0"] .pins,[data-labels="0"] .pin-lines,[data-labels="0"] .pin-key{display:none}
+.fig.photo figcaption.has-tools{align-items:center}
+
+/* ---------- a photograph, enlarged ---------- */
+.zoom{padding:10px;border:1px solid var(--rule);border-radius:var(--r-m);background:var(--surface);color:var(--ink);max-width:min(96vw,1640px);max-height:96dvh;box-shadow:0 24px 80px rgb(0 0 0 / .4)}
+.zoom::backdrop{background:rgb(0 0 0 / .72)}
+.zoom img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(96dvh - 84px);margin:0 auto;border-radius:var(--r-s)}
+.zoom-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:10px 4px 2px}
+.zoom-cap{margin:0;font:400 13.5px/1.4 var(--f-display);color:var(--ink-2)}
+
+/* ---------- Fig. 8: the readings behind the averages ---------- */
+.f8-reads .r-mean{fill:var(--i);opacity:.38}
+.f8-reads .r-max{fill:none;stroke:var(--i);stroke-width:1;opacity:.5}
+.f8-reads-dl{border-top:0;padding-top:0;margin-top:-6px}
+.f8-reads-dl dd{white-space:pre}
 
 /* ---------- Fig. 8 ---------- */
 .plot .s-mean{stroke:var(--i);stroke-width:2.25}

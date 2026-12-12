@@ -687,6 +687,33 @@ h4 .num{color:var(--ink-3);font-weight:400;margin-right:.36em}
 .fig.photo figcaption{margin:10px 4px 4px}
 #fig4{max-width:400px}
 .photos{display:grid;gap:18px}
+.photo-frame{position:relative}
+.photo-zoom{display:block;width:100%;padding:0;border:0;background:none;border-radius:var(--r-s);cursor:zoom-in}
+.photo-zoom:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+/* Numbered labels on a photograph. They sit on the picture, so their colours do not follow the theme. */
+.pins,.pin-key{list-style:none;margin:0;padding:0}
+.pins li{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#111;color:#fff;border:1.5px solid #fff;font:600 12px/1 var(--f-display);box-shadow:0 1px 4px rgb(0 0 0 / .35);pointer-events:none}
+.pin-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.pin-lines path{fill:none;stroke:#111;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.pin-lines path.under{stroke:#fff;stroke-width:4.5}
+.pin-key{margin:12px 4px 0;display:grid;gap:6px;counter-reset:pin;font:400 13.5px/1.35 var(--f-display);color:var(--ink-2)}
+.pin-key li{counter-increment:pin;display:grid;grid-template-columns:20px minmax(0,1fr);gap:9px;align-items:start}
+.pin-key li::before{content:counter(pin);width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--paper);font:600 11.5px/1 var(--f-display)}
+[data-labels="0"] .pins,[data-labels="0"] .pin-lines,[data-labels="0"] .pin-key{display:none}
+.fig.photo figcaption.has-tools{align-items:center}
+
+/* ---------- a photograph, enlarged ---------- */
+.zoom{padding:10px;border:1px solid var(--rule);border-radius:var(--r-m);background:var(--surface);color:var(--ink);max-width:min(96vw,1640px);max-height:96dvh;box-shadow:0 24px 80px rgb(0 0 0 / .4)}
+.zoom::backdrop{background:rgb(0 0 0 / .72)}
+.zoom img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(96dvh - 84px);margin:0 auto;border-radius:var(--r-s)}
+.zoom-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:10px 4px 2px}
+.zoom-cap{margin:0;font:400 13.5px/1.4 var(--f-display);color:var(--ink-2)}
+
+/* ---------- Fig. 8: the readings behind the averages ---------- */
+.f8-reads .r-mean{fill:var(--i);opacity:.38}
+.f8-reads .r-max{fill:none;stroke:var(--i);stroke-width:1;opacity:.5}
+.f8-reads-dl{border-top:0;padding-top:0;margin-top:-6px}
+.f8-reads-dl dd{white-space:pre}
 
 /* ---------- Fig. 8 ---------- */
 .plot .s-mean{stroke:var(--i);stroke-width:2.25}
@@ -794,8 +821,8 @@ h4 .num{color:var(--ink-3);font-weight:400;margin-right:.36em}
     <div class="field-head">
       <div class="field-day"><span>Water level</span><output id="hero-level" for="hero-t">0.0</output><span>cm</span></div>
       <dl class="field-counts">
-        <div><dt><span class="lk lk-mean"></span>Mean output</dt><dd id="hero-mean">92.15 mV</dd></div>
-        <div><dt><span class="lk lk-max"></span>Max output</dt><dd id="hero-max">93.42 mV</dd></div>
+        <div><dt><span class="lk lk-mean"></span>Mean output</dt><dd id="hero-mean">92.16 mV</dd></div>
+        <div><dt><span class="lk lk-max"></span>Max output</dt><dd id="hero-max">93.44 mV</dd></div>
       </dl>
     </div>
     <div class="field"><svg id="hero-svg" viewBox="0 0 458 440" role="img" aria-label="A container of water with a U-shaped optical fiber fixed to a plate. A stripped length of the fiber starts at the zero mark. As the water rises over it, more light leaks out and the output voltage goes up."></svg></div>
@@ -968,9 +995,28 @@ h4 .num{color:var(--ink-3);font-weight:400;margin-right:.36em}
         <p>Using a flexible optical fiber allows for many configurations, but the one chosen is a simple U-shape configuration as shown in <a class="figref" href="#fig4">Fig. 4</a>. Since the fiber is prone to bending, it must be fixed in place during the testing of the product. If the fiber does not remain fixed, then the calibration of the system would need to be performed again because varying the geometry of the fiber bend alters the amount of light that can be transmitted to the other side. To fix the fiber in place, a simple solution using a metal plate and electrical tape was used. In <a class="figref" href="#fig4">Fig. 4</a>, the fixture for the fiber is shown.</p>
       </div>
       <div class="track-b">
-        <figure class="fig photo" id="fig4">
-          <img src="img/fig4-fixture.jpg" width="426" height="530" loading="lazy" alt="A photograph looking down into a plastic container of water. A metal ruler stands in it with a black optical fiber taped along its length and curving round its lower end.">
-          <figcaption><b>Fig. 4.</b> Fixture to hold POF in place.</figcaption>
+        <figure class="fig photo" id="fig4" data-labels="1">
+          <div class="photo-frame">
+            <button class="photo-zoom" type="button" aria-label="Enlarge Fig. 4, the fixture">
+              <img src="img/fig4-fixture.jpg" srcset="img/fig4-fixture-800.jpg 800w, img/fig4-fixture.jpg 1200w" sizes="(max-width: 600px) 92vw, 400px" width="1200" height="1493" loading="lazy" alt="A photograph looking down into a plastic container of water. A metal plate stands in it with a ruler taped down its middle. A black optical fiber runs down one side of the plate, curves round its lower end in a U and comes back up the other side. On one leg, a length of the fiber has its black jacket stripped off.">
+            </button>
+            <svg class="pin-lines" viewBox="0 0 1200 1493" preserveAspectRatio="none" aria-hidden="true"><path class="under" d="M311 795L295 797L337 1082L353 1080"/><path d="M311 795L295 797L337 1082L353 1080"/></svg>
+            <ol class="pins" aria-hidden="true">
+              <li style="--x:45.4%;--y:38.5%">1</li>
+              <li style="--x:64.2%;--y:41.5%">2</li>
+              <li style="--x:27.5%;--y:22.2%">3</li>
+              <li style="--x:68.2%;--y:53%">4</li>
+              <li style="--x:21.6%;--y:63%">5</li>
+            </ol>
+          </div>
+          <ol class="pin-key">
+            <li>Ruler, for reading the water level</li>
+            <li>Metal plate</li>
+            <li>Electrical tape</li>
+            <li>Jacketed fiber</li>
+            <li>Stripped length of fiber, where the light meets air or water</li>
+          </ol>
+          <figcaption class="has-tools"><span class="cap-text"><b>Fig. 4.</b> Fixture to hold POF in place.</span><button class="btn ghost sm" type="button" id="f4-labels" aria-pressed="true"><span>Labels</span></button></figcaption>
         </figure>
       </div>
     </div>
@@ -992,7 +1038,7 @@ h4 .num{color:var(--ink-3);font-weight:400;margin-right:.36em}
             <div><dt>Emitter supply V<sub>C</sub></dt><dd><output>3 V</output></dd></div>
             <div><dt>Receiver supply V<sub>CC</sub></dt><dd><output>1 V</output></dd></div>
             <div><dt>Both resistors</dt><dd><output>100 Ω</output></dd></div>
-            <div><dt>Measured V<sub>OUT</sub></dt><dd><output id="f5-vout">92.15 mV</output></dd></div>
+            <div><dt>Measured V<sub>OUT</sub></dt><dd><output id="f5-vout">92.16 mV</output></dd></div>
           </dl>
           <figcaption><b>Fig. 5, live.</b> Emitter (left) and receiver (right) circuit diagrams. As water covers more of the fiber, less light reaches the phototransistor and the output voltage rises. The value shown is the report&rsquo;s averaged mean reading at that level.</figcaption>
         </figure>
@@ -1013,12 +1059,16 @@ h4 .num{color:var(--ink-3);font-weight:400;margin-right:.36em}
       <div class="track-b">
         <div class="photos">
           <figure class="fig photo" id="fig6">
-            <img src="img/fig6-setup.jpg" width="906" height="491" loading="lazy" alt="A lab bench with a laptop, an oscilloscope, two DC power supplies, two breadboards on a shelf, a measuring cup of water and the plastic container holding the ruler and fiber.">
-            <figcaption><b>Fig. 6.</b> Full experimental setup.</figcaption>
+            <button class="photo-zoom" type="button" aria-label="Enlarge Fig. 6, the full experimental setup">
+              <img src="img/fig6-setup.jpg" srcset="img/fig6-setup-800.jpg 800w, img/fig6-setup.jpg 1600w" sizes="(max-width: 600px) 92vw, (max-width: 1120px) 46vw, 520px" width="1600" height="867" loading="lazy" alt="A lab bench with a laptop, an oscilloscope, two DC power supplies, two breadboards on a shelf, a measuring cup of water and the plastic container holding the ruler and fiber.">
+            </button>
+            <figcaption><span class="cap-text"><b>Fig. 6.</b> Full experimental setup.</span></figcaption>
           </figure>
           <figure class="fig photo" id="fig7">
-            <img src="img/fig7-setup-close.jpg" width="684" height="513" loading="lazy" alt="A closer view of the bench: the two breadboards above, and below them the container with the ruler and fiber standing in water beside a measuring cup.">
-            <figcaption><b>Fig. 7.</b> Zoomed in view of experimental setup.</figcaption>
+            <button class="photo-zoom" type="button" aria-label="Enlarge Fig. 7, the zoomed in view of the setup">
+              <img src="img/fig7-setup-close.jpg" srcset="img/fig7-setup-close-800.jpg 800w, img/fig7-setup-close.jpg 1600w" sizes="(max-width: 600px) 92vw, (max-width: 1120px) 46vw, 520px" width="1600" height="1200" loading="lazy" alt="A closer view of the bench: the two breadboards on the shelf above, each wired to a DC power supply, and below them the container with the plate, ruler and fiber standing in water beside a measuring cup. The two ends of the fiber run up from the container to the breadboards.">
+            </button>
+            <figcaption><span class="cap-text"><b>Fig. 7.</b> Zoomed in view of experimental setup.</span></figcaption>
           </figure>
         </div>
       </div>
@@ -1057,6 +1107,7 @@ h4 .num{color:var(--ink-3);font-weight:400;margin-right:.36em}
                 <span class="it"><span class="lk lk-max"></span>Averaged max values <b id="f8-lg-max"></b></span>
               </div>
               <div class="fig-tools">
+                <button class="btn ghost sm" type="button" id="f8-reads-btn" aria-pressed="true"><span>Readings</span></button>
                 <button class="btn ghost sm" type="button" id="f8-table-btn" aria-pressed="false"><span>Table</span></button>
               </div>
             </div>
@@ -1087,6 +1138,12 @@ h4 .num{color:var(--ink-3);font-weight:400;margin-right:.36em}
               <div><dt>Sensitivity</dt><dd id="f8-sens">0.0973 mV/mm</dd></div>
               <div><dt>For every 5 mm</dt><dd id="f8-per5">0.487 mV</dd></div>
             </dl>
+            <p class="rail-h">The five readings at <span id="f8-reads-at">0.0 cm</span>, in mV</p>
+            <dl class="derived f8-reads-dl">
+              <div><dt>Mean</dt><dd id="f8-r-mean">92.2  92.3  92.2  92.1  92.0</dd></div>
+              <div><dt>Max</dt><dd id="f8-r-max">93.6  94.0  93.4  93.2  93.0</dd></div>
+              <div><dt>Spread of the mean</dt><dd id="f8-r-spread">0.3 mV</dd></div>
+            </dl>
             <button class="btn ghost sm" type="button" id="f8-reset" disabled><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M228,128a100,100,0,0,1-98.66,100H128a99.39,99.39,0,0,1-68.62-27.29,12,12,0,0,1,16.48-17.45,76,76,0,1,0-1.57-109c-.13.13-.25.25-.39.37L54.89,92H72a12,12,0,0,1,0,24H24a12,12,0,0,1-12-12V56a12,12,0,0,1,24,0V76.72L57.48,57.06A100,100,0,0,1,228,128Z"/></svg><span>Reset to the report</span></button>
           </div>
         </div>
@@ -1094,10 +1151,10 @@ h4 .num{color:var(--ink-3);font-weight:400;margin-right:.36em}
           <div><dt>Resolution</dt><dd><output>0.5 cm</output><small>the 5 mm target is met</small></dd></div>
           <div><dt>Average sensitivity</dt><dd><output>0.0973</output><small>mV per mm, over 0 to 6 cm</small></dd></div>
           <div><dt>For every 5 mm of water</dt><dd><output>0.486 mV</output><small>the report&rsquo;s figure</small></dd></div>
-          <div><dt>Largest single step</dt><dd><output id="f8-jump">2.23 mV</output><small>from 1.5 cm to 2 cm</small></dd></div>
+          <div><dt>Largest single step</dt><dd><output id="f8-jump">2.24 mV</output><small>from 1.5 cm to 2 cm</small></dd></div>
         </dl>
         <div class="steps" id="f8-steps" aria-label="Change in mean output for each half centimeter step"></div>
-        <figcaption><b>Fig. 8, live.</b> Change in output voltage due to water level. The points are read from the chart in the report, to within about 0.05 mV, and they reproduce its sensitivity of 0.0973 mV/mm. The bars underneath show how much the mean output moved at each half centimeter step.</figcaption>
+        <figcaption><b>Fig. 8, live.</b> Change in output voltage due to water level. The two lines are the averages the report plots, and the faint dots are the five recorded readings behind each one, set side by side, from the project&rsquo;s data workbook. At one level the mean readings spread by 0.2 to 0.9 mV, as much as the 0.49 mV that a half centimeter of water adds on average, so a single reading cannot resolve one step and the report averages five. The bars underneath show how much the mean output moved at each half centimeter step.</figcaption>
       </figure>
 
       <div class="prose">
@@ -1179,12 +1236,20 @@ h4 .num{color:var(--ink-3);font-weight:400;margin-right:.36em}
     <p class="bio-dated">Author note as written in December 2024. He completed the MEng in 2025.</p>
   </div>
   <div class="colophon">
-    <p>This is the interactive edition of the final project report for MME 9729 Optomechatronic Systems. The text and the photographs are the report&rsquo;s. Figures 1, 2, 3 and 5 are redrawn so they can move: Fig. 2 from equation <a class="eqref" href="#eq3">(3)</a> and the report&rsquo;s refractive indices, Fig. 3 as an illustration. Fig. 8 plots points read from the chart in the report, and they reproduce its sensitivity of 0.0973 mV/mm.</p>
+    <p>This is the interactive edition of the final project report for MME 9729 Optomechatronic Systems. The text and the photographs are the report&rsquo;s. Figures 1, 2, 3 and 5 are redrawn so they can move: Fig. 2 from equation <a class="eqref" href="#eq3">(3)</a> and the report&rsquo;s refractive indices, Fig. 3 as an illustration. Fig. 8 plots the readings recorded during the test, from the project&rsquo;s data workbook, and their averages give the report&rsquo;s sensitivity of 0.0973 mV/mm. The numbered labels on Fig. 4 are added here.</p>
     <a class="btn ghost sm" href="#top"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M208.49,120.49a12,12,0,0,1-17,0L140,69V216a12,12,0,0,1-24,0V69L64.49,120.49a12,12,0,0,1-17-17l72-72a12,12,0,0,1,17,0l72,72A12,12,0,0,1,208.49,120.49Z"/></svg><span>Back to top</span></a>
   </div>
 </footer>
 
 <div class="pop" id="pop" role="tooltip" hidden></div>
+
+<dialog class="zoom" id="zoom" aria-label="Photograph, enlarged">
+  <img alt="">
+  <div class="zoom-bar">
+    <p class="zoom-cap"></p>
+    <form method="dialog"><button class="btn ghost sm" type="submit"><span>Close</span></button></form>
+  </div>
+</dialog>
 
 <script>
 (() => {
@@ -1260,11 +1325,27 @@ function bring(el, then) {
 }
 
 /* ------------------------------------------------------------------ the report's numbers
-   Output voltage at each water level, read from the chart in the report (its Fig. 8).
-   The mean series reproduces the report's sensitivity: (97.99 - 92.15) mV over 60 mm = 0.0973 mV/mm. */
+   Output voltage at each water level: the readings recorded during the test, five of the mean and
+   five of the max at each level, from the project's data workbook. Their averages are the two series
+   in the report's Fig. 8, and the mean series gives its sensitivity:
+   (98.00 - 92.16) mV over 60 mm = 0.0973 mV/mm. */
 const LEVELS = [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6];
-const MEAN = [92.15, 93.01, 93.23, 93.42, 95.65, 95.87, 96.06, 96.54, 96.8, 97.17, 97.43, 97.51, 97.99];
-const MAX = [93.42, 94.05, 94.98, 94.9, 97.39, 97.69, 97.91, 98.32, 98.32, 98.96, 99.14, 99.4, 99.85];
+const READ_MEAN = [
+  [92.2, 92.3, 92.2, 92.1, 92.0], [92.8, 93.3, 92.9, 92.7, 93.3], [93.2, 93.3, 93.2, 93.1, 93.3],
+  [93.3, 93.4, 93.1, 94.0, 93.3], [95.7, 95.4, 95.8, 95.6, 95.8], [95.8, 95.9, 95.9, 95.8, 96.0],
+  [95.9, 96.0, 96.2, 96.0, 96.1], [96.6, 96.7, 96.4, 96.7, 96.2], [96.8, 97.0, 96.3, 96.9, 96.9],
+  [97.1, 97.2, 97.3, 97.2, 97.1], [97.3, 97.5, 97.4, 97.6, 97.3], [97.5, 97.7, 97.1, 97.4, 97.8],
+  [98.0, 97.9, 98.0, 97.9, 98.2],
+];
+const READ_MAX = [
+  [93.6, 94.0, 93.4, 93.2, 93.0], [94.1, 93.7, 94.2, 94.3, 93.9], [94.8, 95.2, 94.8, 94.9, 95.2],
+  [93.2, 95.1, 95.6, 96.1, 94.5], [97.2, 97.6, 98.0, 96.9, 97.2], [97.2, 97.6, 97.2, 98.0, 98.4],
+  [97.6, 98.4, 97.2, 98.4, 98.0], [98.4, 98.0, 98.4, 98.4, 98.4], [98.1, 98.0, 98.1, 99.0, 98.3],
+  [99.4, 98.6, 99.2, 98.8, 98.8], [99.2, 98.8, 99.6, 98.8, 99.2], [100.0, 99.2, 99.4, 98.9, 99.5],
+  [100.0, 99.6, 100.2, 99.6, 99.8],
+];
+const avg5 = (a) => Math.round(a.reduce((t, v) => t + v, 0) / a.length * 100) / 100;
+const MEAN = READ_MEAN.map(avg5), MAX = READ_MAX.map(avg5);
 const LAST = LEVELS.length - 1;
 const N_FIBER = 1.49, N_AIR = 1.0, N_WATER = 1.33;
 const crit = (n2) => deg(Math.asin(n2 / N_FIBER));
@@ -1679,9 +1760,10 @@ function circuitFig() {
 /* ------------------------------------------------------------------ Fig. 8: output voltage against water level */
 function resultsFig() {
   const host = $('#f8-plot'), stepsHost = $('#f8-steps'), tableHost = $('#f8-table'), empty = $('#f8-empty');
-  const iFrom = $('#f8-from'), iTo = $('#f8-to'), reset = $('#f8-reset'), tableBtn = $('#f8-table-btn');
-  const DEF = { run: 'after', from: 0, to: LAST };
+  const iFrom = $('#f8-from'), iTo = $('#f8-to'), reset = $('#f8-reset'), tableBtn = $('#f8-table-btn'), readsBtn = $('#f8-reads-btn');
+  const DEF = { run: 'after', from: 0, to: LAST, readings: true };
   const st = Object.assign({ table: false }, DEF);
+  const SPREAD = READ_MEAN.map((a) => Math.max(...a) - Math.min(...a));
   const STEPS = MEAN.slice(1).map((v, i) => v - MEAN[i]);
   const AVG = (MEAN[LAST] - MEAN[0]) / LAST;
   const jump = STEPS.indexOf(Math.max(...STEPS));
@@ -1689,14 +1771,14 @@ function resultsFig() {
 
   // table
   const tbl = H('table', 'dt');
-  tbl.appendChild(H('caption', '', 'The values plotted, read from the chart in the report'));
+  tbl.appendChild(H('caption', '', 'The averages plotted, from the readings recorded during the test'));
   const hr = H('tr');
-  ['Water level', 'From the floor', 'Mean output', 'Max output', 'Step in mean'].forEach((t) => hr.appendChild(H('th', '', t)));
+  ['Water level', 'From the floor', 'Mean output', 'Max output', 'Step in mean', 'Spread of the five mean readings'].forEach((t) => hr.appendChild(H('th', '', t)));
   tbl.appendChild(H('thead')).appendChild(hr);
   const tb = tbl.appendChild(H('tbody'));
   const trs = LEVELS.map((l, i) => {
     const tr = H('tr');
-    [l.toFixed(1) + ' cm', (l + 5).toFixed(1) + ' cm', mv(MEAN[i]), mv(MAX[i]), i ? '+' + STEPS[i - 1].toFixed(2) + ' mV' : ''].forEach((t) => tr.appendChild(H('td', '', t)));
+    [l.toFixed(1) + ' cm', (l + 5).toFixed(1) + ' cm', mv(MEAN[i]), mv(MAX[i]), i ? '+' + STEPS[i - 1].toFixed(2) + ' mV' : '', SPREAD[i].toFixed(1) + ' mV'].forEach((t) => tr.appendChild(H('td', '', t)));
     tb.appendChild(tr);
     return tr;
   });
@@ -1707,7 +1789,7 @@ function resultsFig() {
     host.textContent = '';
     const W = Math.max(280, host.clientWidth), Hh = Math.max(220, host.clientHeight);
     const m = { l: 46, r: 16, t: 14, b: 38 };
-    const svg = S('svg', { class: 'plot', viewBox: `0 0 ${W} ${Hh}`, width: W, height: Hh, role: 'img', 'aria-label': 'Output voltage in millivolts against water level in centimeters, for the averaged mean and the averaged max readings.' }, host);
+    const svg = S('svg', { class: 'plot', viewBox: `0 0 ${W} ${Hh}`, width: W, height: Hh, role: 'img', 'aria-label': 'Output voltage in millivolts against water level in centimeters, for the averaged mean and the averaged max readings, with the five readings behind each average as faint dots.' }, host);
     const x = (l) => m.l + l / 6 * (W - m.l - m.r), y = (v) => m.t + (101 - v) / 10 * (Hh - m.t - m.b);
     const grid = S('g', { class: 'grid' }, svg);
     for (let v = 91; v <= 101; v++) {
@@ -1723,6 +1805,12 @@ function resultsFig() {
     const span = S('rect', { class: 'f8-span', y: m.t, height: Hh - m.t - m.b }, svg);
     const chord = S('line', { class: 'f8-chord' }, svg);
     const path = (arr) => arr.map((v, i) => (i ? 'L' : 'M') + x(LEVELS[i]).toFixed(1) + ' ' + y(v).toFixed(1)).join('');
+    // the five readings behind each average, set side by side
+    const reads = S('g', { class: 'f8-reads' }, svg);
+    LEVELS.forEach((l, i) => {
+      READ_MAX[i].forEach((v, j) => S('circle', { class: 'r-max', cx: x(l) + (j - 2) * 3.4, cy: y(v), r: 2 }, reads));
+      READ_MEAN[i].forEach((v, j) => S('circle', { class: 'r-mean', cx: x(l) + (j - 2) * 3.4, cy: y(v), r: 2.2 }, reads));
+    });
     S('path', { class: 'ln s-max', d: path(MAX) }, svg);
     S('path', { class: 'ln s-mean', d: path(MEAN) }, svg);
     const dots = S('g', { class: 'mk' }, svg);
@@ -1733,7 +1821,7 @@ function resultsFig() {
     const c1 = S('circle', { class: 'p-mean', r: 5.5 }, cross), c2 = S('circle', { class: 'p-max', r: 5.2 }, cross);
     const tag = S('g', { class: 'tag' }, cross);
     const tagR = S('rect', { rx: 4, height: 20, y: m.t - 4 }, tag), tagT = T(tag, 0, m.t + 10, '', { 'text-anchor': 'middle' });
-    geo = { svg, x, y, m, W, Hh, span, chord, cv, c1, c2, tagR, tagT };
+    geo = { svg, x, y, m, W, Hh, span, chord, cv, c1, c2, tagR, tagT, reads };
     const pick = (e) => {
       const r = svg.getBoundingClientRect();
       setLevel(((e.clientX - r.left) / r.width * W - m.l) / (W - m.l - m.r) * LAST);
@@ -1773,6 +1861,13 @@ function resultsFig() {
     tableHost.hidden = !(st.table && after);
     tableBtn.setAttribute('aria-pressed', String(st.table));
     tableBtn.disabled = !after;
+    readsBtn.setAttribute('aria-pressed', String(st.readings));
+    readsBtn.disabled = !after;
+    geo.reads.style.display = st.readings ? '' : 'none';
+    $('#f8-reads-at').textContent = cm(level) + ' cm';
+    $('#f8-r-mean').textContent = after ? READ_MEAN[level].map((v) => v.toFixed(1)).join('  ') : 'No change measured';
+    $('#f8-r-max').textContent = after ? READ_MAX[level].map((v) => v.toFixed(1)).join('  ') : 'No change measured';
+    $('#f8-r-spread').textContent = after ? SPREAD[level].toFixed(1) + ' mV' : 'No change measured';
     iFrom.disabled = iTo.disabled = !after;
     $$('input[name="f8-run"]').forEach((r) => { r.checked = r.value === st.run; });
     const a = Math.min(st.from, st.to), b = Math.max(st.from, st.to);
@@ -1806,13 +1901,14 @@ function resultsFig() {
     $('#f8-lg-mean').textContent = after ? mv(MEAN[level]) : '';
     $('#f8-lg-max').textContent = after ? mv(MAX[level]) : '';
     trs.forEach((tr, i) => tr.setAttribute('data-on', i === level ? '1' : '0'));
-    reset.disabled = st.run === DEF.run && st.from === DEF.from && st.to === DEF.to && !st.table;
+    reset.disabled = st.run === DEF.run && st.from === DEF.from && st.to === DEF.to && st.readings && !st.table;
   };
 
   iFrom.addEventListener('input', () => { st.from = +iFrom.value; render(); });
   iTo.addEventListener('input', () => { st.to = +iTo.value; render(); });
   $$('input[name="f8-run"]').forEach((r) => r.addEventListener('change', () => { st.run = r.value; render(); }));
   tableBtn.addEventListener('click', () => { st.table = !st.table; render(); });
+  readsBtn.addEventListener('click', () => { st.readings = !st.readings; render(); });
   reset.addEventListener('click', () => { Object.assign(st, DEF, { table: false }); render(); });
   levelSubs.push(render);
   let wNow = 0;
@@ -1829,6 +1925,28 @@ function resultsFig() {
       render();
     },
   };
+}
+
+/* ------------------------------------------------------------------ photographs: labels and a larger view */
+function photoFigs() {
+  const btn = $('#f4-labels'), fig = $('#fig4');
+  if (btn) btn.addEventListener('click', () => {
+    const on = btn.getAttribute('aria-pressed') !== 'true';
+    btn.setAttribute('aria-pressed', String(on));
+    fig.dataset.labels = on ? '1' : '0';
+  });
+  const dlg = $('#zoom');
+  if (!dlg || !dlg.showModal) return;
+  const big = $('img', dlg), cap = $('.zoom-cap', dlg);
+  $$('.photo-zoom').forEach((b) => b.addEventListener('click', () => {
+    const img = $('img', b);
+    big.src = img.getAttribute('src');
+    big.alt = img.alt;
+    big.width = img.getAttribute('width'); big.height = img.getAttribute('height');
+    cap.textContent = $('.cap-text', b.closest('figure')).textContent;
+    dlg.showModal();
+  }));
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
 }
 
 /* ------------------------------------------------------------------ live references in the text */
@@ -1888,7 +2006,7 @@ function navSpy() {
   order.forEach((s) => io.observe(s));
 }
 
-[heroFig, tirFig, roughFig, circuitFig, resultsFig, liveRefs, navSpy].forEach((f) => {
+[heroFig, tirFig, roughFig, circuitFig, resultsFig, photoFigs, liveRefs, navSpy].forEach((f) => {
   try { f(); } catch (err) { console.error(f.name, err); }
 });
 })();

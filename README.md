@@ -17,7 +17,7 @@ It is a static site built with [Astro](https://astro.build) and published with G
 | `src/assets/` | Screenshots of the real projects, used as pictures on the site. Each has a light capture and a `-dark` one. `node scripts/retake-pictures.mjs <preview URL>` retakes them all after a change of look (it needs Playwright, which the build does not) |
 | `public/work/sir-model/live/` | The SIR explainer, running as it is |
 | `explainers/` | The source of explainers written for this site. `fiber-sensor/` is the fiber optic level sensor |
-| `public/work/fiber-sensor/live/` | The built sensor explainer and the report's photographs |
+| `public/work/fiber-sensor/live/` | The built sensor explainer and the report's photographs, each at full size and at 800 px wide |
 | `scripts/` | Makes the live copies from their originals (see below) |
 | `.github/workflows/deploy.yml` | Builds and publishes the site when `main` changes |
 
