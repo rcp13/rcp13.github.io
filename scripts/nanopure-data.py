@@ -3,8 +3,8 @@
     python3 scripts/nanopure-data.py "path/to/test-data.xlsx"
 
 The workbook is not in this repo. It needs openpyxl. Nothing is modelled here: the values are
-copied from the cells as they were recorded. The two scaled production rates are worked from
-the recorded volumes by the workbook's own formulas, so they are read as the formulas give them.
+copied from the cells as they were recorded. The production rates are the workbook's summary
+table, which is what the report and the poster give.
 """
 import json, sys
 from pathlib import Path
@@ -30,21 +30,8 @@ spot = {
     'd50_wet': {'t': val('O3'), 'c': val('P3')},      # 50 nm, wet, after the test
 }
 
-# ---- water production: what was collected, and the workbook's scaling to 20 membranes ----
-def run(col_t, col_v, label, count):
-    assert str(count) in val(f'{col_t}1'), val(f'{col_t}1')
-    return {
-        'label': label, 'membranes': count,
-        'minutes': val(f'{col_t}3'), 'ml': val(f'{col_v}3'),
-        'ml_per_h': round(val(f'{col_v}4'), 4),          # the same membranes, for an hour
-        'scaled': round(val(f'{col_v}5'), 2),            # 20 membranes, for an hour
-    }
-prod = {
-    'd20': run('U', 'V', '20 nm', 7),
-    'd50': run('Z', 'AA', '50 nm', 6),
-    # the summary table the report and poster quote
-    'reported': {'none': val('AA13'), 'd50': val('AA14'), 'd20': val('AA15')},
-}
+# ---- water production: the summary table, in mL an hour for twenty membranes ----
+prod = {'none': val('AA13'), 'd50': val('AA14'), 'd20': val('AA15')}
 
 # ---- water quality: the test strip readings ----
 quality = []

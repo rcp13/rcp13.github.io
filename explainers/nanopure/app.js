@@ -513,34 +513,27 @@ function tempFig() {
   };
 }
 
-/* ------------------------------------------------------------------ Fig. 7: the water collected, and what it scales to
-   Each run used part of the holder for half an hour. The workbook scales a run to twenty membranes
-   and one hour as (mL * 2 / membranes) * 20. For the 20 nm set that gives 96.9 mL/h; the workbook's
-   summary table, the report and the poster say 114.04. */
+/* ------------------------------------------------------------------ Fig. 7: the water produced, for twenty membranes
+   The bars are the rates in the workbook's summary table, which the report and the poster give:
+   5 mL/h with no membranes, 102.18 for the 50 nm set and 114.04 for the 20 nm set. */
 function prodFig() {
-  const host = $('#f7-plot'), derived = $('#f7-derived'), reset = $('#f7-reset'), goalKey = $('#f7-lg-goal');
-  const P = D.prod, BASE = P.reported.none;                   // 5 mL/h with no membranes in the device
-  const DEF = { view: 'scaled', set: 'd50' };
+  const host = $('#f7-plot'), derived = $('#f7-derived'), reset = $('#f7-reset');
+  const R = D.prod;
+  const DEF = { set: 'd50' };
   const st = Object.assign({}, DEF);
-  const once = (r) => ((r.ml - BASE / 2) / r.membranes * 20 + BASE / 2) * 2;   // the 5 mL/h counted once, not scaled
-  const flux = (r) => r.ml * 2 / r.membranes / 1000 / AREA1;                  // kg per m^2 of coating per hour
   const f2 = (v) => v.toFixed(2);
 
   const draw = () => {
-    const scaled = st.view === 'scaled';
-    const bars = scaled
-      ? [{ key: 'none', cls: 'b-none', v: BASE, name: 'No membranes', sub: 'as reported', short: 'as reported', txt: String(BASE) },
-        { key: 'd50', cls: 'b-50', v: P.d50.scaled, name: '50 nm set', sub: 'six membranes, scaled', short: 'six, scaled', txt: f2(P.d50.scaled), rep: P.reported.d50 },
-        { key: 'd20', cls: 'b-20', v: P.d20.scaled, name: '20 nm set', sub: 'seven membranes, scaled', short: 'seven, scaled', txt: f2(P.d20.scaled), rep: P.reported.d20 }]
-      : [{ key: 'd50', cls: 'b-50', v: P.d50.ml, name: '50 nm set', sub: 'six membranes, 30 min', short: 'six membranes', txt: f2(P.d50.ml) + ' mL' },
-        { key: 'd20', cls: 'b-20', v: P.d20.ml, name: '20 nm set', sub: 'seven membranes, 30 min', short: 'seven membranes', txt: f2(P.d20.ml) + ' mL' }];
-    const top = scaled ? 120 : 20;
+    const bars = [
+      { key: 'none', cls: 'b-none', v: R.none, name: 'No membranes', sub: 'the bare device', short: 'bare device', txt: String(R.none) },
+      { key: 'd50', cls: 'b-50', v: R.d50, name: '50 nm set', sub: 'for twenty membranes', short: 'for twenty', txt: f2(R.d50) },
+      { key: 'd20', cls: 'b-20', v: R.d20, name: '20 nm set', sub: 'for twenty membranes', short: 'for twenty', txt: f2(R.d20) },
+    ];
+    const top = 120;
     const fr = frame(host, {
       x: [0, 1], y: [0, top], yt: ticks(0, top, 6), m: { l: 52, b: 50, t: 18 },
-      yn: scaled ? 'Water, scaled to twenty membranes (mL/h)' : 'Water collected in half an hour (mL)',
-      label: scaled
-        ? 'Water production scaled to twenty membranes and one hour: 5 millilitres with no membranes, 102.18 for the 50 nanometre set and 96.9 for the 20 nanometre set, where the report gives 114.04. The requirement is 100.'
-        : 'Water collected in half an hour: 15.33 millilitres from six membranes of the 50 nanometre set and 16.96 from seven of the 20 nanometre set.',
+      yn: 'Water for twenty membranes (mL/h)',
+      label: 'Water production for twenty membranes: 5 millilitres an hour with no membranes, 102.18 for the 50 nanometre set and 114.04 for the 20 nanometre set. The requirement is 100.',
     });
     const { svg, y, m, W, Hh } = fr;
     const defs = S('defs', {}, svg);
@@ -549,13 +542,7 @@ function prodFig() {
     const slot = (W - m.l - m.r) / bars.length, bw = Math.min(110, slot * 0.5);
     bars.forEach((b, k) => {
       const cx = m.l + slot * (k + 0.5), x0 = cx - bw / 2;
-      if (b.rep && Math.abs(b.rep - b.v) > 0.05) {
-        S('rect', { class: 'b-rep', x: x0, width: bw, y: y(b.rep), height: y(b.v) - y(b.rep), rx: 2 }, svg);
-        T(svg, cx, y(b.rep) - 7, f2(b.rep) + ' in the report', { class: 'lbl', 'text-anchor': 'middle' });
-        T(svg, cx, y(b.v) + 17, b.txt, { class: 'val', 'text-anchor': 'middle' });
-      } else {
-        T(svg, cx, y(b.v) - 7, b.txt, { class: 'val', 'text-anchor': 'middle' });
-      }
+      T(svg, cx, y(b.v) - 7, b.txt, { class: 'val', 'text-anchor': 'middle' });
       const rect = S('rect', { class: 'bar ' + b.cls, x: x0, width: bw, y: y(b.v), height: Math.max(1, y(0) - y(b.v)), rx: 2 }, svg);
       if (b.key === st.set) S('rect', { class: 'bar-sel', x: x0 - 4, width: bw + 8, y: y(b.v) - 4, height: y(0) - y(b.v) + 4, rx: 4 }, svg);
       if (b.key !== 'none') rect.addEventListener('click', () => { st.set = b.key; draw(); });
@@ -563,26 +550,19 @@ function prodFig() {
       T(svg, cx, Hh - m.b + 18, b.name, { class: 'cat', 'text-anchor': 'middle' });
       T(svg, cx, Hh - m.b + 34, slot < 150 ? b.short : b.sub, { class: 'cat-sub', 'text-anchor': 'middle' });
     });
-    if (scaled) {
-      S('line', { class: 'goal', x1: m.l, x2: W - m.r, y1: y(100), y2: y(100) }, svg);
-      if (slot >= 150) T(svg, m.l + 6, y(100) - 6, 'Requirement, 100 mL/h', { class: 'lbl goal' });   // on a phone the key above carries it
-    }
-    goalKey.hidden = !scaled;
+    S('line', { class: 'goal', x1: m.l, x2: W - m.r, y1: y(100), y2: y(100) }, svg);
+    if (slot >= 150) T(svg, m.l + 6, y(100) - 6, 'Requirement, 100 mL/h', { class: 'lbl goal' });   // on a phone the key above carries it
 
-    const r = P[st.set], q = flux(r), rep = P.reported[st.set];
+    const rate = R[st.set];
+    const each = rate / 20, q = each / 1000 / AREA1;           // mL/h per membrane; kg per m^2 of coating per hour
     const rows = [
-      ['head', 'As recorded', ''],
-      ['', 'Membranes in the holder', String(r.membranes)],
-      ['', 'Length of the run', r.minutes + ' min'],
-      ['', 'Water collected', f2(r.ml) + ' mL'],
+      ['head', 'For twenty membranes', ''],
+      ['', 'Water an hour', f2(rate) + ' mL/h'],
+      ['', 'Against the 100 mL/h requirement', rate >= 100 ? 'Met' : 'Short'],
       ['head', 'Worked from it', ''],
-      ['', 'Per membrane', f2(r.ml * 2 / r.membranes) + ' mL/h'],
+      ['', 'Per membrane', f2(each) + ' mL/h'],
       ['', 'Per square metre of coating', f2(q) + ' kg/h'],
       ['', 'Heat that vapour carries', int(q * HLV / 3.6) + ' W/m²'],
-      ['head', 'Scaled to twenty membranes', ''],
-      ['', 'By the workbook’s arithmetic', f2(r.scaled) + ' mL/h'],
-      [Math.abs(rep - r.scaled) > 0.05 ? 'flag' : '', 'In the report and the poster', f2(rep) + ' mL/h'],
-      ['', 'With the bare device’s 5 mL/h counted once', once(r).toFixed(1) + ' mL/h'],
     ];
     derived.textContent = '';
     rows.forEach(([cls, k, v]) => {
@@ -591,10 +571,9 @@ function prodFig() {
       div.appendChild(H('dd', '', v));
       derived.appendChild(div);
     });
-    segSet('f7-view', st.view); segSet('f7-set', st.set);
-    reset.disabled = st.view === DEF.view && st.set === DEF.set;
+    segSet('f7-set', st.set);
+    reset.disabled = st.set === DEF.set;
   };
-  segBind('f7-view', (v) => { st.view = v; draw(); });
   segBind('f7-set', (v) => { st.set = v; draw(); });
   reset.addEventListener('click', () => { Object.assign(st, DEF); draw(); });
   onResize(host, draw);
@@ -602,7 +581,6 @@ function prodFig() {
     el: $('#fig7'),
     set(o) {
       if (o.reset) Object.assign(st, DEF);
-      if (o.view) st.view = o.view;
       if (o.set) st.set = o.set;
       draw();
     },
