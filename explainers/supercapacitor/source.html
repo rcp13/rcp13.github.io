@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Design, Preparation, and Analysis of a Supercapacitor | Rhydham Patel</title>
+<meta name="description" content="The interactive edition of a lab report on two coin cell supercapacitors. Every figure is drawn live from the recorded scans and cycling data.">
+<link rel="canonical" href="https://rcp13.github.io/work/supercapacitor/live/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- The theme picked on the site carries over. With nothing saved, the system setting decides. -->
+<script>(function(){try{var t=localStorage.getItem('site.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap">
+<style>
+{{BASE_CSS}}
+</style>
+<style>
+{{EXTRA_CSS}}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#summary">Skip to the report</a>
+
+<div class="site-strip"><div class="wrap"><a href="/work/supercapacitor/"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg><span>Rhydham Patel, about this project</span></a></div></div>
+
+<header class="nav" id="top">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Supercapacitor, back to top">
+      <svg class="brand-mark" viewBox="0 0 40 16" aria-hidden="true"><path class="bm-wire" d="M2 8h13M25 8h13"/><path class="bm-a" d="M16 1.5v13"/><path class="bm-b" d="M24 1.5v13"/></svg>
+      <span>Supercapacitor</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections of the report">
+      <a href="#introduction">Introduction</a>
+      <a href="#theory">Theory</a>
+      <a href="#electrolytes">Electrolytes</a>
+      <a href="#results">Results</a>
+      <a href="#recommendations">Recommendations</a>
+    </nav>
+    <details class="nav-menu">
+      <summary><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M228,128a12,12,0,0,1-12,12H40a12,12,0,0,1,0-24H216A12,12,0,0,1,228,128ZM40,76H216a12,12,0,0,0,0-24H40a12,12,0,0,0,0,24ZM216,180H40a12,12,0,0,0,0,24H216a12,12,0,0,0,0-24Z"/></svg><span>Contents</span></summary>
+      <div class="nav-pop">
+        <a href="#introduction">Introduction</a>
+        <a href="#theory">Theory</a>
+        <a href="#electrolytes">Electrolytes</a>
+        <a href="#results">Results</a>
+        <a href="#recommendations">Recommendations</a>
+      </div>
+    </details>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+
+<main>
+
+<!-- ============================== HERO ============================== -->
+<section class="hero wrap" aria-labelledby="title">
+  <div class="hero-text">
+    <p class="hero-meta"><span>Rhydham C. Patel</span><span>NE 455D Nanomaterials Lab</span><span>February 2024</span></p>
+    <h1 id="title">Design, Preparation, and Analysis of a Supercapacitor</h1>
+    <p class="hero-sub">Two coin cell supercapacitors, one made to a set recipe and one to the group&rsquo;s own design, with every figure drawn live from the recorded data.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#fig1" data-fig="fig1" data-set='{"play":true}'>Charge the cell</a>
+      <a class="btn ghost" href="#tab4" data-fig="tab4" data-set='{"reset":true}'>See the results</a>
+    </div>
+  </div>
+
+  <div class="hero-vis" id="fig1">
+    <div class="field-head">
+      <div class="field-day"><span>Cell voltage</span><output id="hero-v" for="hero-t">0.26</output><span>V</span></div>
+      <dl class="field-counts">
+        <div><dt>Step</dt><dd id="hero-step">Charging</dd></div>
+        <div><dt>Time</dt><dd id="hero-time">0.0 s</dd></div>
+      </dl>
+    </div>
+    <div class="field"><svg id="hero-svg" viewBox="0 0 458 440" role="img" aria-label="A supercapacitor cell seen from the side: two carbon electrodes with an electrolyte and a separator between them. As the cell charges, positive ions gather at the negative electrode and negative ions at the positive electrode. As it discharges they spread out again."></svg></div>
+    <div class="scrub">
+      <button class="icon-btn" id="hero-play" type="button" aria-label="Charge and discharge the cell"><span class="i-play"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg></span><span class="i-pause"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z"/></svg></span></button>
+      <div class="scrub-track">
+        <svg id="hero-mini" aria-hidden="true"></svg>
+        <div class="scrub-head" aria-hidden="true"></div>
+        <input type="range" id="hero-t" min="0" max="1" step="1" value="0" aria-label="Position in the recorded charge and discharge cycles">
+      </div>
+    </div>
+    <p class="field-cap">The drawing is an illustration of Figure 1. The voltage is the recorded trace of cycles 100 to 102 of the week two coin cell, charged and discharged at 9 mA.</p>
+  </div>
+</section>
+
+<!-- ============================== SUMMARY ============================== -->
+<section class="sec wrap" id="summary" data-spy="introduction">
+  <div class="two">
+    <div class="prose lead">
+      <h2 class="h-quiet">Project summary</h2>
+      <p>In this laboratory, the design, preparation, and analysis of supercapacitors took place. Like a battery, a supercapacitor (SC) is an electrical energy storage device. These devices are important in applications such as electric vehicles, electronics, and power generation systems. The advantage of supercapacitors over batteries is the higher power density provided which means the energy stored can be stored and released at faster rates, allowing them to be used in higher power applications. Supercapacitors are also known for their durability and can maintain their performance over many charge and discharge cycles (can be greater than 100000 cycles). A disadvantage in comparison to batteries is that they do not have as high of an energy density, so they are used in short burst usage situations.</p>
+    </div>
+    <aside class="side">
+      <h3 class="side-h">The two cells</h3>
+      <dl class="gloss vals req">
+        <div><dt>Week 1</dt><dd>0.8 g AC, 0.1 g CB and 0.1 g Teflon, with 0.2 M LiTFSI, an organic electrolyte</dd></div>
+        <div><dt>Week 2</dt><dd>0.75 g AC, 0.05 g MWCNT, 0.1 g CB and 0.1 g Teflon, with 1 M Na<sub>2</sub>SO<sub>4</sub> in water</dd></div>
+        <div><dt>Tests</dt><dd>CV, EIS and charge-discharge cycling</dd></div>
+        <div><dt>Sessions</dt><dd>February 1, 8 and 15, 2024</dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<!-- ============================== I. INTRODUCTION ============================== -->
+<section class="sec wrap" id="introduction" data-spy="introduction">
+  <h2 class="chapter"><span class="num">I.</span> Introduction</h2>
+  <div class="two">
+    <div class="prose p1">
+      <p class="first"><span class="sc">A schematic</span> of the most common type of supercapacitor, the Electrochemical Double-Layer Capacitor (EDLC) is shown in <a class="figref" href="#fig1" data-fig="fig1" data-set='{"play":true}'>Figure 1</a> (see appendices for all Figures and Tables). The set up consists of two electrodes, separated by an electrolyte solution, and sometimes a separator made of a dielectric material (not shown in Figure). When a voltage is applied to the electrodes of an EDLC, charge separation occurs when positive ions in solution collect at the negative electrode and negative ions collect at the positive electrode, creating double layer capacitance at each electrode due to the charge separation. Each of these electrodes can be viewed as its own parallel plate capacitor where the electrode and the layer of charge composed from the ions in the electrolyte at the interface act as the plates. The electrode material should be one with a high specific surface area (SA), leading to a high specific capacitance. A typical range is 1000-2000 m<sup>2</sup>/g. This is because the combination of the high SA and small distance between the electrode surface and the layer of charge (distance&lt;1nm) allows for a high specific capacitance (F/g). Typical materials include carbon black (CB), activated carbon (AC), graphite, carbon nanotube variations (SWCNT, MWCNT), and graphene variations.</p>
+    </div>
+    <div class="prose p2">
+      <p>The laboratory exercise consists of three sessions. In session one, a predetermined design (of electrode material) will be prepared and integrated into a coin cell SC. Cyclic Voltammetry (CV), Electrochemical Impedance Spectroscopy (EIS), and Charge-Discharge Cycling (CC-CD) will be conducted on the design. CV was done twice (with three and two electrodes). Three electrodes were used to determine the behavior of the electrode material prepared, while two electrodes were used to determine the behavior of the coin cell device. CC-CD testing of the coin cell can be used to find capacity, ionic or equivalent series resistance (R<sub>s</sub>), energy density, and power density. EIS was used to validate the result of R<sub>s</sub> given by CC-CD testing. In session two, the same procedure is conducted but with an electrode design prepared by the group members. In session three, an analysis and explanation of the results is done.</p>
+    </div>
+    <aside class="side guide track-side">
+      <h3 class="side-h">Reading the live figures</h3>
+      <ul class="guide-list">
+        <li>Every curve is a recorded scan or cycle from the lab, not a model. The switches beside a figure choose which ones it shows.</li>
+        <li>Figure and table references in the text, such as <a class="figref" href="#tab4" data-fig="tab4" data-set='{"reset":true}'>Table 4</a>, take you to that figure and set it to the state being described.</li>
+        <li>Nothing is sent anywhere.</li>
+      </ul>
+      <ul class="guide-key" aria-label="Colour key used in every figure">
+        <li><span class="lk lk-w1"></span>Week 1 cell, organic electrolyte</li>
+        <li><span class="lk lk-w2"></span>Week 2 cell, aqueous electrolyte</li>
+        <li><span class="lk lk-mid"></span>The reading a calculation uses</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<!-- ============================== II. THEORY ============================== -->
+<section class="sec wrap" id="theory" data-spy="theory">
+  <h2 class="chapter"><span class="num">II.</span> Theoretical capacitance</h2>
+  <div class="two">
+    <div class="prose p1">
+      <p>By using equations <a class="eqref" href="#eq1">1</a> and <a class="eqref" href="#eq2">2</a>, the theoretical maximum capacitance density for AC can be found.</p>
+      <div class="eq" id="eq1"><div class="eq-b"><span class="w"><var>C</var><sub>G</sub></span><span class="op">=</span><span class="fr"><span><var>ε</var><var>ε</var><sub>0</sub><var>SA</var></span><span><var>δ</var></span></span></div><span class="eq-n">(1)</span></div>
+      <div class="eq" id="eq2"><div class="eq-b"><span class="w"><var>C</var><sub>G,cell</sub></span><span class="op">=</span><span class="fr"><span><var>C</var><sub>2</sub></span><span><span class="op">2</span><var>m</var><sub>1</sub></span></span><span class="op">=</span><span class="fr"><span><var>C</var><sub>1</sub></span><span><span class="op">2(2</span><var>m</var><sub>1</sub><span class="op">)</span></span></span><span class="op">=</span><span class="fr"><span><var>C</var><sub>1</sub></span><span><span class="op">4</span><var>m</var><sub>1</sub></span></span><span class="op">=</span><span class="fr"><span><var>C</var><sub>G</sub></span><span><span class="op">4</span></span></span></div><span class="eq-n">(2)</span></div>
+      <p>With <var>ε</var><sub>0</sub> being the permittivity constant (8.854 E-12 F/m), a SA of 2000 m<sup>2</sup>/g, <var>δ</var> of 1nm, and water dielectric permittivity (<var>ε</var>) of 78.4. <a class="figref act" href="#figE" data-fig="figE" data-set='{"reset":true}'>The maximum theoretical capacitance is found to be ~347 F/g.</a></p>
+    </div>
+    <div class="track-b">
+      <figure class="fig" id="figE">
+        <div class="e-ctl">
+          <div class="field-row">
+            <label for="e-sa">Specific surface area <var>SA</var></label>
+            <output id="e-sa-o" for="e-sa">2000 m²/g</output>
+            <input class="rng" type="range" id="e-sa" min="500" max="3000" step="50" value="2000">
+          </div>
+          <div class="field-row">
+            <label for="e-d">Distance to the layer of charge <var>δ</var></label>
+            <output id="e-d-o" for="e-d">1.00 nm</output>
+            <input class="rng" type="range" id="e-d" min="0.3" max="3" step="0.05" value="1">
+          </div>
+          <div class="field-row">
+            <label for="e-eps">Dielectric permittivity <var>ε</var></label>
+            <output id="e-eps-o" for="e-eps">78.4</output>
+            <input class="rng" type="range" id="e-eps" min="2" max="80" step="0.1" value="78.4">
+          </div>
+        </div>
+        <div class="e-bars" id="e-bars"></div>
+        <dl class="stats compact" id="e-stats">
+          <div><dt>Equation 1, one electrode</dt><dd><output id="e-cg">1,388 F/g</output></dd></div>
+          <div><dt>Equation 2, the cell</dt><dd><output id="e-cell">347 F/g</output></dd></div>
+          <div><dt>Week 2 cell, measured</dt><dd><output>17.36 F/g</output></dd></div>
+          <div><dt>Measured, as a share of equation 2</dt><dd><output id="e-share">5.0%</output></dd></div>
+        </dl>
+        <div class="fig-foot">
+          <figcaption><b>Equations 1 and 2, live.</b> With the report&rsquo;s values, equation 1 gives 1,388 F/g for one electrode and equation 2 gives the 347 F/g quoted for the cell. The measured bars are the cycling averages of Table 4.</figcaption>
+          <button class="btn ghost sm" type="button" id="e-reset" disabled><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M228,128a100,100,0,0,1-98.66,100H128a99.39,99.39,0,0,1-68.62-27.29,12,12,0,0,1,16.48-17.45,76,76,0,1,0-1.57-109c-.13.13-.25.25-.39.37L54.89,92H72a12,12,0,0,1,0,24H24a12,12,0,0,1-12-12V56a12,12,0,0,1,24,0V76.72L57.48,57.06A100,100,0,0,1,228,128Z"/></svg><span>Reset to the report</span></button>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== III. ELECTROLYTES ============================== -->
+<section class="sec wrap" id="electrolytes" data-spy="electrolytes">
+  <h2 class="chapter"><span class="num">III.</span> Electrolyte and electrode mass</h2>
+
+  <div class="sub">
+    <div class="two">
+      <div class="prose p1">
+        <p>The design used in session one was 0.8g AC, 0.1g CB, and 0.1g of Teflon. Now to compare capacitance performance for session 1 electrodes, electrolyte choice and mass of active material on electrodes should be considered (variables) since the composition of the material should be consistent due to the identical design used (controlled). <a class="figref" href="#tab1" data-fig="tab1" data-set='{"reset":true}'>Table 1</a> shows a summary of week one results for this set of groups&rsquo; lab session which can be used to determine the effects of electrolyte choice. <a class="figref act" href="#tab1" data-fig="tab1" data-set='{"param":"c"}'>Capacitance values for group 4 were highest at the lowest scan rate (5 mV/s) while for the others, groups 2 and 3 had the highest capacitance values.</a> Looking at the midpoint currents, as the scan rate increased, <a class="figref act" href="#tab1" data-fig="tab1" data-set='{"param":"i"}'>the midpoint current kept increasing for groups 2 &amp;3 while for groups 1 &amp; 4 the midpoint currents peaked at the 20 mV/s scan rate.</a> This indicates that at the higher scan rates, groups 1 &amp; 4 could not overcome the IR drop to establish a steady current. The midpoint current is what is used to calculate the capacitance (scan rates constant between groups), and capacitance values would be higher among the groups with a greater absolute midpoint current value.</p>
+      </div>
+      <div class="prose p2">
+        <p>The explanation for the midpoint current values behaving this way for groups 1 &amp; 4 could be due to the resistance of the electrolyte (especially for group 1, due to the organic electrolyte) and due to the high amount of electrode mass on the electrode of group 4, thus creating resistance (resistance directly proportional to thickness of electrode). This resistance causes the curve to become more (American) &ldquo;football&rdquo; shaped causing midpoint values to approach closer to the x-axis as the curve is &ldquo;squished&rdquo; (absolute value of current on y-axis decreases) when the effect becomes more pronounced. <a class="figref act" href="#tab1" data-fig="tab1" data-set='{"param":"cgc"}'>For capacitance density, a similar observation is made.</a> Groups using KOH as the electrolyte saw the best results while groups 1 &amp; 4 saw poorer results. It is surprising that group 4 saw similar results to group 1 even though the electrolyte used has much better conductivity. This is likely due once again, to their bulky electrode (less capacitance per gram). If group 4 had a smaller electrode mass, the capacitance density would have been much greater.</p>
+      </div>
+      <div class="track-b">
+        <figure class="fig" id="tab1">
+          <div class="fig-top">
+            <div class="seg wrapseg" role="radiogroup" aria-label="Which row of Table 1 to plot">
+              <label><input type="radio" name="t1-param" value="i" checked><span>Midpoint current</span></label>
+              <label><input type="radio" name="t1-param" value="c"><span>C</span></label>
+              <label><input type="radio" name="t1-param" value="cgc"><span>C<sub>g</sub> composite</span></label>
+              <label><input type="radio" name="t1-param" value="cga"><span>C<sub>g</sub> AC</span></label>
+            </div>
+            <div class="fig-tools">
+              <button class="btn ghost sm" type="button" id="t1-table-btn" aria-pressed="false"><span>Table</span></button>
+            </div>
+          </div>
+          <div class="plot-host" id="t1-plot"></div>
+          <div class="fig-table" id="t1-table" hidden></div>
+          <ul class="groups" id="t1-groups" aria-label="The four groups"></ul>
+          <figcaption><b>Table 1, live.</b> Week 1 results of various groups, from the three electrode CV scans between -0.5 V and 0.1 V. Group 1 is the group of this report. The other groups are shown by number only. At 50 mV/s the table lists 0.19 mA for group 1, where the recorded scan in <a class="figref" href="#fig2" data-fig="fig2" data-set='{"setup":"ni","week":"w1","rate":50}'>Figs. 2 and 3</a> reads 1.90 mA.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="two flip">
+      <div class="prose p1">
+        <p>Overall, the KOH electrolyte seems to have the greatest performance which is likely due to the lower overall ionic radii of the two ions in comparison to the other electrolytes. This allows for greater surface area interaction between the electrode and electrolyte. The high resistance of the organic electrolyte is an expected result when compared to the higher ionic conductivity of water. A note that should be made is that during extended range testing, the organic electrolyte will be more stable as the voltage stability window of organic electrolytes is higher than that of aqueous ones. The benefit of the aqueous electrolytes is that they are not as toxic, they have better ionic conductivity thus reducing the R<sub>s</sub> which is desirable, but at the expense of voltage operating range.</p>
+      </div>
+      <div class="prose p2">
+        <p>Plots of the CV scans from both sessions one and two are given in <a class="figref" href="#fig2" data-fig="fig2" data-set='{"reset":true}'>Figures 2 and 3</a> showing the resistance effect as scan rate increases. <a class="figref act" href="#fig2" data-fig="fig2" data-set='{"setup":"cell","week":"both","rate":100}'>The lower resistance of the aqueous electrolyte can clearly be seen.</a> In <a class="figref" href="#fig4" data-fig="fig4" data-set='{"sel":4}'>Figure 4</a>, the effect of increasing the voltage window also clearly shows that with the aqueous electrolyte, there is electrolysis clearly occurring at the two extremes.</p>
+      </div>
+      <div class="track-b">
+        <figure class="fig" id="fig4">
+          <div class="fig-top">
+            <div class="seg wrapseg" role="radiogroup" aria-label="Which voltage window to pick out" id="f4-seg"></div>
+          </div>
+          <div class="plot-host" id="f4-plot"></div>
+          <dl class="stats compact" id="f4-stats">
+            <div><dt>Electrolyte</dt><dd><output id="f4-el">Aqueous</output></dd></div>
+            <div><dt>Width of the window</dt><dd><output id="f4-w">2.3 V</output></dd></div>
+            <div><dt>Current at the lower limit</dt><dd><output id="f4-lo">-53.9 mA</output></dd></div>
+            <div><dt>Current at the upper limit</dt><dd><output id="f4-hi">41.5 mA</output></dd></div>
+          </dl>
+          <figcaption><b>Fig. 4, live.</b> Extended range testing of Ni foam (weeks 1 and 2), all at 20 mV/s. The curves are the recorded scans.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub" id="cv">
+    <figure class="fig fig-main" id="fig2">
+      <div class="fig-grid">
+        <div class="fig-chart">
+          <div class="fig-top">
+            <div class="legend" id="f2-legend"></div>
+            <div class="fig-tools">
+              <button class="btn ghost sm play" type="button" id="f2-play" data-on="0"><span class="i-play"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg></span><span class="i-pause"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z"/></svg></span><span>Trace the sweep</span></button>
+            </div>
+          </div>
+          <div class="plot-host tall" id="f2-plot"></div>
+          <p class="plot-note" id="f2-note" aria-live="polite"></p>
+        </div>
+        <div class="fig-rail">
+          <p class="rail-h">What was scanned</p>
+          <div class="seg" role="radiogroup" aria-label="What was scanned">
+            <label><input type="radio" name="f2-setup" value="ni" checked><span>Ni foam electrode</span></label>
+            <label><input type="radio" name="f2-setup" value="cell"><span>Coin cell</span></label>
+          </div>
+          <p class="rail-h">Which week</p>
+          <div class="seg" role="radiogroup" aria-label="Which week">
+            <label><input type="radio" name="f2-week" value="w1" checked><span>Week 1</span></label>
+            <label><input type="radio" name="f2-week" value="w2"><span>Week 2</span></label>
+            <label><input type="radio" name="f2-week" value="both"><span>Both</span></label>
+          </div>
+          <p class="rail-h">Scan rate, mV/s</p>
+          <div class="seg" role="radiogroup" aria-label="Scan rate" id="f2-rates"></div>
+          <dl class="derived" id="f2-derived"></dl>
+          <button class="btn ghost sm" type="button" id="f2-reset" disabled><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M228,128a100,100,0,0,1-98.66,100H128a99.39,99.39,0,0,1-68.62-27.29,12,12,0,0,1,16.48-17.45,76,76,0,1,0-1.57-109c-.13.13-.25.25-.39.37L54.89,92H72a12,12,0,0,1,0,24H24a12,12,0,0,1-12-12V56a12,12,0,0,1,24,0V76.72L57.48,57.06A100,100,0,0,1,228,128Z"/></svg><span>Reset</span></button>
+        </div>
+      </div>
+      <figcaption><b>Figs. 2 and 3, live.</b> CV scans of Ni foam and coin cell, weeks 1 and 2. The Ni foam scans are the three electrode test of the electrode material and the coin cell scans are the two electrode test of the device. The green mark is the discharge current at the midpoint of the voltage range, the reading the report divides by the scan rate to get the capacitance.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================== IV. RESULTS ============================== -->
+<section class="sec wrap" id="results" data-spy="results">
+  <h2 class="chapter"><span class="num">IV.</span> Results of the two coin cells</h2>
+
+  <div class="sub">
+    <div class="two">
+      <div class="prose p1">
+        <p>A summary of the <var>C</var><sub>G,Cell</sub>, <var>C</var><sub>G</sub>, R<sub>s</sub> values, energy densities, and power densities are given in <a class="figref" href="#tab23" data-fig="tab23" data-set='{"reset":true}'>Tables 2 (CV data), 3 (CV data)</a>, and <a class="figref" href="#tab4" data-fig="tab4" data-set='{"reset":true}'>4 (CC-CD + EIS data)</a>. <a class="figref act" href="#tab23" data-fig="tab23" data-set='{"param":"cg"}'>Looking at Table 2, the specific capacitances go down as scan rate is increased</a>, which is due to the lower midpoint current at discharge. The lower current is due to the inability to stabilize at a higher scan rate. The same trend is observed in Table 3, but with higher capacitance values coming from the week two coin cell design (0.75g AC, 0.05g MWCNT, 0.1g CB, 0.1g Teflon).</p>
+      </div>
+      <div class="track-b">
+        <figure class="fig" id="tab23">
+          <div class="fig-top">
+            <div class="seg wrapseg" role="radiogroup" aria-label="Which column of Tables 2 and 3 to plot">
+              <label><input type="radio" name="t23-param" value="cg" checked><span>C<sub>g</sub></span></label>
+              <label><input type="radio" name="t23-param" value="cgcell"><span>C<sub>g</sub> cell</span></label>
+              <label><input type="radio" name="t23-param" value="c"><span>C</span></label>
+              <label><input type="radio" name="t23-param" value="i"><span>Midpoint current</span></label>
+            </div>
+            <div class="fig-tools">
+              <button class="btn ghost sm" type="button" id="t23-table-btn" aria-pressed="false"><span>Tables</span></button>
+            </div>
+          </div>
+          <div class="plot-host small" id="t23-plot"></div>
+          <div class="fig-table" id="t23-table" hidden></div>
+          <figcaption><b>Tables 2 and 3, live.</b> Results of the CV scans of the coin cell between 0 V and 1 V, for week 1 and week 2. The report&rsquo;s caption for Table 3 reads week 1. Its values are the week 2 cell, as the text says and the recorded scans confirm.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="block">
+      <div class="prose">
+        <p>In <a class="figref" href="#tab4" data-fig="tab4" data-set='{"reset":true}'>Table 4</a>, capacitance figures along with R<sub>s</sub>, energy density, and power density figures are given. <a class="figref act" href="#tab4" data-fig="tab4" data-set='{"view":"all","metric":"c"}'>The values were taken as the average over all the cycles as the SC performed similar throughout the cycles completed.</a> <a class="figref act" href="#tab4" data-fig="tab4" data-set='{"view":"all","metric":"rs"}'>The results values confirm the better conductivity (lower R<sub>s</sub>) of the aqueous electrolyte chosen (1M Na<sub>2</sub>SO<sub>4</sub>) in week 2.</a> The power density as well as the energy density rose. The performance of the electrode materials was lower than expected according to the reported specific capacitances in the lab manual. For AC, the manual shows that it can be up to 200 F/g and 100 F/g for CNTs, but in weeks one and two, the capacitances were no greater than 35 F/g.</p>
+      </div>
+
+      <figure class="fig fig-main" id="tab4">
+        <div class="fig-grid">
+          <div class="fig-chart">
+            <div class="fig-top">
+              <div class="legend" id="t4-legend">
+                <span class="it"><span class="lk lk-w1"></span>Week 1 coin cell <b id="t4-lg-w1"></b></span>
+                <span class="it"><span class="lk lk-w2"></span>Week 2 coin cell <b id="t4-lg-w2"></b></span>
+              </div>
+              <div class="fig-tools">
+                <div class="seg" role="radiogroup" aria-label="What to show">
+                  <label><input type="radio" name="t4-view" value="one" checked><span>Three cycles</span></label>
+                  <label><input type="radio" name="t4-view" value="all"><span>Every cycle</span></label>
+                </div>
+              </div>
+            </div>
+            <div class="plot-host tall" id="t4-plot"></div>
+          </div>
+          <div class="fig-rail">
+            <div class="rail-one" id="t4-rail-one">
+              <p class="rail-h">Read the drop for</p>
+              <div class="seg" role="radiogroup" aria-label="Which cell to read the voltage drop for">
+                <label><input type="radio" name="t4-week" value="w1"><span>Week 1</span></label>
+                <label><input type="radio" name="t4-week" value="w2" checked><span>Week 2</span></label>
+              </div>
+              <dl class="derived" id="t4-derived"></dl>
+            </div>
+            <div class="rail-all" id="t4-rail-all" hidden>
+              <p class="rail-h">Plot for every cycle</p>
+              <div class="seg" role="radiogroup" aria-label="Which value to plot for every cycle">
+                <label><input type="radio" name="t4-metric" value="c" checked><span>Capacitance</span></label>
+                <label><input type="radio" name="t4-metric" value="rs"><span>R<sub>s</sub></span></label>
+              </div>
+              <dl class="derived" id="t4-derived-all"></dl>
+            </div>
+            <button class="btn ghost sm" type="button" id="t4-reset" disabled><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M228,128a100,100,0,0,1-98.66,100H128a99.39,99.39,0,0,1-68.62-27.29,12,12,0,0,1,16.48-17.45,76,76,0,1,0-1.57-109c-.13.13-.25.25-.39.37L54.89,92H72a12,12,0,0,1,0,24H24a12,12,0,0,1-12-12V56a12,12,0,0,1,24,0V76.72L57.48,57.06A100,100,0,0,1,228,128Z"/></svg><span>Reset</span></button>
+          </div>
+        </div>
+        <div class="fig-table always" id="t4-table"></div>
+        <figcaption><b>Table 4, live.</b> CC-CD and EIS results. The chart shows the recorded voltage of three cycles, or the capacitance and R<sub>s</sub> worked out for every cycle in the lab&rsquo;s spreadsheet, in bins of ten cycles. The week 1 cell was cycled between 0.1 V and 1.5 V at 9.99 mA and the week 2 cell between 0.1 V and 1.3 V at 9 mA. Averaging the 2,591 and 6,712 recorded discharges gives the values in the table.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="two">
+      <div class="prose p1">
+        <p>The goals of the group were to make sure the cell responded well to higher scan rates in CV (50 mV/s) (see <a class="figref" href="#fig2" data-fig="fig2" data-set='{"setup":"ni","week":"both","rate":50}'>Figure 2</a>), cost of less than $2.5 per coin cell, and an R<sub>s</sub> of less than 20 ohms (see <a class="figref" href="#tab4" data-fig="tab4" data-set='{"view":"all","metric":"rs"}'>Table 4</a>). Overall, the group achieved the goals outlined while also increasing the <var>C</var><sub>G</sub> by almost 10 F/g. The design was therefore a success. Comparing the new design with the commercial SC (data in <a class="figref" href="#tab56">Table 5 and 6</a>) from the prelab, the designs prepared in the lab exercise underperformed. The R<sub>s</sub> values for the commercial SC are less than 1 ohm and the capacitance was much higher than the coin cells in the lab.</p>
+      </div>
+      <aside class="side p2 goals">
+        <h3 class="side-h">The goals for the week 2 design</h3>
+        <ul class="terms">
+          <li>Respond well to higher scan rates in CV (50 mV/s)</li>
+          <li>Cost less than $2.5 per coin cell</li>
+          <li>An R<sub>s</sub> of less than 20 ohms. Table 4 gives 8.77 ohms from cycling and 3.25 ohms from EIS</li>
+        </ul>
+      </aside>
+      <div class="track-b">
+        <figure class="fig" id="tab56">
+          <div class="fig-table always">
+            <table class="dt">
+              <caption>Calculated values for the commercial SC</caption>
+              <thead><tr><th></th><th>50 mA</th><th>20 mA</th></tr></thead>
+              <tbody>
+                <tr><td>Discharge time (s)</td><td>43.80</td><td>112.14</td></tr>
+                <tr><td>Capacity (C)</td><td>2.19</td><td>2.24</td></tr>
+                <tr><td>R<sub>s</sub> (ohms)</td><td>0.30</td><td>0.40</td></tr>
+                <tr><td>Voltage change (V)</td><td>1.96</td><td>1.97</td></tr>
+                <tr><td>Capacitance (F)</td><td>1.11</td><td>1.13</td></tr>
+                <tr><td>Energy (Wh)</td><td>0.00059486</td><td>0.00061776</td></tr>
+                <tr><td>Power (W)</td><td>0.04889</td><td>0.019832</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="cmp" id="t56-cmp" aria-label="The commercial supercapacitor beside the two coin cells"></div>
+          <figcaption><b>Tables 5 and 6.</b> Calculated values for the commercial SC, for the 50 mA and 20 mA tests. The bars set them beside the two coin cells, whose capacitance and R<sub>s</sub> are the averages over every recorded cycle.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== V. RECOMMENDATIONS ============================== -->
+<section class="sec wrap" id="recommendations" data-spy="recommendations">
+  <h2 class="chapter"><span class="num">V.</span> Recommendations</h2>
+  <div class="two">
+    <div class="prose closing">
+      <p>What I would recommend for the future to increase the capacitance even further is to use more conductive material in the composition such as one of the graphene options or just to increase the proportion of SWCNTs used in the design. This would allow better charge conduction through the electrode. Also, the KOH electrolyte should be utilized since the smaller ionic radii can interact better with the electrode surface. With materials like graphene, the high specific surface area and conductivity along with a better electrolyte, the R<sub>s</sub> value would decrease which would boost power density. The capacitance of the electrode would increase because of the lowered resistance.</p>
+    </div>
+    <aside class="side">
+      <h3 class="side-h">What the report recommends</h3>
+      <ul class="terms">
+        <li>More conductive material in the electrode, such as graphene</li>
+        <li>A larger share of carbon nanotubes</li>
+        <li>The KOH electrolyte, for its smaller ions</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot wrap">
+  <div class="bio">
+    <p><b>Rhydham C. Patel</b> wrote this report in February 2024 for NE 455D, the nanomaterials laboratory of Nanotechnology Engineering at the University of Waterloo. The laboratory was performed with a lab partner on February 1, 8 and 15, 2024.</p>
+    <p class="bio-dated">Other groups in the same lab session measured the group 2, 3 and 4 values in Table 1. They are shown by number only.</p>
+  </div>
+  <div class="colophon">
+    <p>This is the interactive edition of the report for NE 455D. The text is the report&rsquo;s. It runs there as one summary, and the headings and paragraph breaks were added here. The curves in Figs. 2, 3 and 4 and in Table 4 are the recorded scans and cycles, and the tables hold the report&rsquo;s values. Figure 1 is redrawn as an illustration so it can move, and equations <a class="eqref" href="#eq1">1</a> and <a class="eqref" href="#eq2">2</a> are worked live.</p>
+    <p>Where the record and the report differ, the figure says so in its caption: the 50 mV/s current for group 1 in Table 1, and the caption of Table 3.</p>
+    <a class="btn ghost sm" href="#top"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M208.49,120.49a12,12,0,0,1-17,0L140,69V216a12,12,0,0,1-24,0V69L64.49,120.49a12,12,0,0,1-17-17l72-72a12,12,0,0,1,17,0l72,72A12,12,0,0,1,208.49,120.49Z"/></svg><span>Back to top</span></a>
+  </div>
+</footer>
+
+<script>
+{{JS}}
+</script>
+
+</body>
+</html>

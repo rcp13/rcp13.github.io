@@ -59,6 +59,22 @@ for (const scheme of ['light', 'dark']) {
   await page.screenshot({ path: file('sir-simulation') });
   await page.close();
 
+  // Supercapacitor explainer: the opening with the cell fully charged, the CV figure on the
+  // coin cells of both weeks at 100 mV/s, and the cycling figure on Rs for every cycle.
+  page = await open('/work/supercapacitor/live/', 1440, 810);
+  await setRange(page, '#hero-t', 20); await settle(page);
+  await page.screenshot({ path: file('supercap-top') });
+  await page.close();
+  page = await open('/work/supercapacitor/live/', 1440, 1000, '.site-strip,.nav');
+  const pick = async (name, value) => { await page.locator(`input[name="${name}"][value="${value}"]`).check({ force: true }); };
+  await page.locator('#fig2').scrollIntoViewIfNeeded();
+  await pick('f2-setup', 'cell'); await pick('f2-week', 'both'); await pick('f2-rate', '100'); await settle(page);
+  await page.locator('#fig2').screenshot({ path: file('supercap-cv') });
+  await page.locator('#tab4').scrollIntoViewIfNeeded();
+  await pick('t4-view', 'all'); await pick('t4-metric', 'rs'); await settle(page);
+  await page.locator('#tab4').screenshot({ path: file('supercap-cycling') });
+  await page.close();
+
   // MEMS page: its opening, with the title beside the live figure.
   page = await open('/work/mems-actuators/', 1440, 810, '.none');
   await settle(page);
@@ -66,6 +82,6 @@ for (const scheme of ['light', 'dark']) {
   const factsTop = await page.evaluate(() => document.querySelector('.fact-strip').getBoundingClientRect().top + window.scrollY);
   await page.screenshot({ path: file('mems-top'), clip: { x: 0, y: 0, width: 1440, height: Math.round(factsTop) - 14 } });
   await page.close();
-  console.log(`${scheme}: 7 pictures`);
+  console.log(`${scheme}: 10 pictures`);
 }
 await browser.close();
