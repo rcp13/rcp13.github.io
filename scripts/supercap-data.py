@@ -42,8 +42,12 @@ def secs(t):
     h, m, s = t.split(':')
     return int(h) * 3600 + int(m) * 60 + float(s)
 
-def cycling(path, names, show, bin_size=10):
-    wb = xlrd.open_workbook(path, on_demand=True)
+def cycling(pattern, names, show, bin_size=10):
+    # The workbooks are found by the start of their names, so the rest of a file name stays out of this repo.
+    found = sorted(src.glob(pattern))
+    if len(found) != 1:
+        sys.exit(f'expected one file matching {pattern!r} in {src}, found {len(found)}')
+    wb = xlrd.open_workbook(found[0], on_demand=True)
     ws = wb.sheet_by_name('step')
     hdr = ws.row_values(0)
     H = {h: i for i, h in enumerate(hdr)}
@@ -76,9 +80,9 @@ def cycling(path, names, show, bin_size=10):
             'trace': {'t': [p[0] for p in trace], 'v': [p[1] for p in trace], 'dir': [p[2] for p in trace]}, 'steps': steps}
 
 cyc = {
-    'w1': cycling(src / 'Base Coin Cell 10k Cycles - RhyCal.xls',
+    'w1': cycling('Base Coin Cell 10k Cycles*.xls',
                   {'c': 'Capacitance (F)', 'rs': 'Rs (Ohm)', 'cgcell': 'Cg cell Active (F/g)', 'cg': 'Cg', 'e': 'Energy Density (Wh/kg)', 'p': 'Power Density (W/kg)'}, (100, 102)),
-    'w2': cycling(src / 'Raw Data/Week 2 Coin Cell Full CC-CD - RhyCal.xls',
+    'w2': cycling('Raw Data/Week 2 Coin Cell Full CC-CD*.xls',
                   {'c': 'Capacitance (F)', 'rs': 'Resistance Rs (Ohm)', 'cgcell': 'C gcell(F/g)', 'cg': 'Cg(F/g)', 'e': 'Energy Density (Wh/kg)', 'p': 'Power Density (W/kg)'}, (100, 102)),
 }
 
