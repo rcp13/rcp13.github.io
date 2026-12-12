@@ -24,7 +24,7 @@ import fiberTirDark from '../../assets/fiber-tir-dark.png';
       <div><dt>What it is</dt><dd>The interactive edition of my final project report</dd></div>
       <div><dt>Course</dt><dd>MME 9729 Optomechatronic Systems, Western University, Fall 2024</dd></div>
       <div><dt>Built with</dt><dd>ESKA SH 4001 plastic fiber, an IF E91A infrared LED and an SDP8436 phototransistor</dd></div>
-      <div><dt>Result</dt><dd>0.5 cm resolution and 0.0973 mV/mm sensitivity</dd></div>
+      <div><dt>Result</dt><dd>Output rose at every 0.5 cm step over 6 cm, 0.0973 mV/mm on average</dd></div>
     </dl>
 
     <figure class="page-figure">
@@ -53,7 +53,8 @@ import fiberTirDark from '../../assets/fiber-tir-dark.png';
         <div class="track"><div class="body">
           <p>The first test showed no change in the output voltage at all. I worked out that the smooth fiber was not losing enough light to the water for the circuit to notice.</p>
           <p>I roughened the bare fiber with sandpaper, so that more of the light would meet the surface at an angle where it could escape, and tested again. This time the voltage rose with the water level.</p>
-          <p>The sensor told apart water levels 0.5 cm apart, which met my 5 mm target. Its average sensitivity was 0.0973 mV for each millimeter of water.</p>
+          <p>The averaged output rose at every half-centimeter step across the 6 cm range, by 0.0973 mV for each millimeter of water on average. Eight of the twelve steps stood clear of the scatter in the readings. The other four were within it, so the 5 mm target was met over most of the range and not all of it.</p>
+          <p>The steps were uneven because I roughened the fiber by hand with sandpaper, not with a precision process. The roughness varies along the fiber, so each half centimeter of it responds a little more or less than the next.</p>
         </div>
         <figure>
           <a class="shot" href="/work/fiber-sensor/live/#fig8" aria-label="Open the explainer at the results figure">
