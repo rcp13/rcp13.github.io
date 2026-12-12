@@ -133,7 +133,7 @@ const etaShots = [
             <p>This model was light, at 123,090 degrees of freedom, and all 15 steps from 0.01 V to 0.71 V solved in 48 seconds. The free end passes the 10 um target between the 0.51 V and 0.56 V steps. At 0.56 V it reads 10.27 um with the hottest point at 561 K, and at 0.71 V it reads 16.51 um and 724 K. Fig. 5 replays the sweep.<span class="ref">ETA model</span></p>
             <figure class="still">
               <Image src={etaPlot} alt="COMSOL plot of the electrothermal actuator at 0.61 V shaded by temperature: the hot arm and the flexure near 600 K, the wide cold arm much cooler" widths={[570, 1140]} sizes="(max-width: 860px) 90vw, 520px" />
-              <figcaption class="small"><b>Fig. 4.</b> COMSOL's own temperature plot at 0.61 V, in kelvin. The hot arm and the flexure sit near 600 K, and the wide cold arm stays much cooler.</figcaption>
+              <figcaption class="small"><b>Fig. 4.</b> COMSOL's own temperature plot at 0.61 V, in kelvin. The hot arm and the flexure sit near 600 K, and the wide cold arm stays much cooler. The model fixes no boundary at room temperature, so the anchored ends of the hot arm and the flexure are as hot as the rest of them. On a fabricated device the anchors sit on the substrate and would stay close to room temperature.</figcaption>
             </figure>
           </div>
           <figure class="panel" data-eta>
