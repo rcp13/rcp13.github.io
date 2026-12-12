@@ -1,0 +1,20 @@
+---
+// A set of microscope pictures: one shown large, the rest as thumbnails to pick from.
+// The page that uses it styles it and wires the thumbnails (see work/mems-actuators.astro).
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Shot { img: ImageMetadata; tag: string; alt: string; cap: string; }
+interface Props { shots: Shot[]; label: string; }
+const { shots, label } = Astro.props;
+---
+<div class="gal" data-gallery>
+  <div class="gal-stage">
+    {shots.map((s, i) => <Image class="gal-main" data-i={i} hidden={i > 0} src={s.img} alt={s.alt} widths={[640, 1280]} sizes="(max-width: 860px) 90vw, 560px" loading="lazy" />)}
+  </div>
+  <p class="gal-cap small" aria-live="polite">
+    {shots.map((s, i) => <span data-i={i} hidden={i > 0}><span class="ref lead">{s.tag}</span>{s.cap}</span>)}
+  </p>
+  <div class="gal-thumbs" role="group" aria-label={label}>
+    {shots.map((s, i) => <button type="button" data-i={i} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={'Show ' + s.tag}><Image src={s.img} alt="" widths={[200]} sizes="96px" loading="lazy" /></button>)}
+  </div>
+</div>

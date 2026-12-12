@@ -9,6 +9,38 @@ import esaPlot from '../../assets/mems-comsol-esa-displacement.png';
 import etaPlot from '../../assets/mems-comsol-eta-temperature.png';
 // The mask geometry, read from the GDS layout file by scripts/mems-mask-data.py.
 import mask from '../../data/mems-mask.json';
+// The stylus profilometer scans, read from the lab's .csv files by scripts/mems-profile-data.py.
+import profiles from '../../data/mems-profiles.json';
+import MicrographSet from '../../components/MicrographSet.astro';
+import esaAx10 from '../../assets/mems-micrographs/a-esa-1-10x.jpg';
+import esaAx20 from '../../assets/mems-micrographs/a-esa-1-20x.jpg';
+import esaBx20 from '../../assets/mems-micrographs/b-esa-1-20x.jpg';
+import esaCax20 from '../../assets/mems-micrographs/c-esa-1-20x.jpg';
+import esaCbx20 from '../../assets/mems-micrographs/c-esa-2-20x.jpg';
+import etaAx5 from '../../assets/mems-micrographs/a-eta-1-5x.jpg';
+import etaAx10 from '../../assets/mems-micrographs/a-eta-1-10x.jpg';
+import etaBx20 from '../../assets/mems-micrographs/b-eta-1-20x.jpg';
+import etaBx5 from '../../assets/mems-micrographs/b-eta-1-5x.jpg';
+import etaCax10 from '../../assets/mems-micrographs/c-eta-1-10x.jpg';
+import etaCbx20 from '../../assets/mems-micrographs/c-eta-2-20x.jpg';
+
+// The microscope pictures from the NE 455B lab. Each tag gives the sample (lettered A to C here),
+// the device and the objective. The captions say only what the picture shows.
+const esaShots = [
+  { img: esaAx20, tag: 'Sample A, ESA 1, 20x', alt: 'Micrograph of an electrostatic actuator with part of its aluminum plate peeled away, showing dark residue between the release hole sites underneath', cap: 'Part of the aluminum plate is peeled back. Where it is gone, dark residue sits between the release hole sites.' },
+  { img: esaAx10, tag: 'Sample A, ESA 1, 10x', alt: 'The same electrostatic actuator at lower magnification, with a torn strip of aluminum lying beside it', cap: 'The same device, whole. A torn strip of aluminum lies beside it.' },
+  { img: esaBx20, tag: 'Sample B, ESA 1, 20x', alt: 'Micrograph of a second electrostatic actuator with a corner of its aluminum plate removed', cap: 'A second ESA, with a corner of its plate removed.' },
+  { img: esaCax20, tag: 'Sample C, ESA 1, 20x', alt: 'Micrograph of a small electrostatic actuator held by four beams between four pads', cap: 'A smaller ESA, held by four beams.' },
+  { img: esaCbx20, tag: 'Sample C, ESA 2, 20x', alt: 'Micrograph of another small four-beam electrostatic actuator', cap: 'Another small four-beam ESA.' },
+];
+const etaShots = [
+  { img: etaAx5, tag: 'Sample A, ETA 1, 5x', alt: 'Micrograph of two electrothermal actuators side by side, the wide cold arm of each visibly warped', cap: 'Two ETAs side by side. The wide cold arm of each is warped, and the pads of the one on the right are scratched.' },
+  { img: etaAx10, tag: 'Sample A, ETA 1, 10x', alt: 'Closer micrograph of the right-hand electrothermal actuator: the narrow arm that carries the cold arm is damaged a short way below its pad', cap: 'The right-hand device, closer. The narrow arm that carries the cold arm is damaged a short way below its pad.' },
+  { img: etaBx20, tag: 'Sample B, ETA 1, 20x', alt: 'Micrograph of an electrothermal actuator lying on its side, its thin arm distorted part way along and its cold arm warped', cap: 'An ETA lying on its side. Its thin arm is distorted part way along, and the cold arm below it is warped.' },
+  { img: etaBx5, tag: 'Sample B, ETA 1, 5x', alt: 'Wider micrograph of the same sample, with warped cold arms on the electrothermal actuators in view', cap: 'The same sample, wider. The cold arms in view are warped.' },
+  { img: etaCax10, tag: 'Sample C, ETA 1, 10x', alt: 'Micrograph of an electrothermal actuator whose wide cold arm is heavily warped', cap: 'An ETA whose wide cold arm is heavily warped.' },
+  { img: etaCbx20, tag: 'Sample C, ETA 2, 20x', alt: 'Close micrograph of the end of an electrothermal actuator where its two arms join', cap: 'The end of an ETA where its two arms join.' },
+];
 ---
 <Base title="MEMS actuators" description="Electrostatic and electrothermal MEMS actuators: lumped model, COMSOL, mask layout, cleanroom fabrication, electrical test and failure analysis.">
   <div class="shell mems">
@@ -174,8 +206,9 @@ import mask from '../../data/mems-mask.json';
             <h3 class="display">Fabrication</h3>
             <p>In the cleanroom, my group built the actuators on a glass substrate: photolithography, PECVD of silicon nitride, reactive ion etching, and wet etching of the chromium and aluminum. The nitride and metal layers were patterned and etched. A photoresist layer served as the sacrificial layer.<span class="ref">455B 2.1</span></p>
             <p>In the first session the resist had not fully developed, so we extended development by about 10 seconds past the standard time.<span class="ref">455B 2.1</span> To release the structures we ran a low-intensity descum to clear resist from the release holes, then a high-intensity RIE.<span class="ref">455B 2.1</span></p>
-            <p>We measured every layer's thickness by DEKTAK, and the sheet resistance of the chromium and aluminum by four-point probe at five points on the wafer.<span class="ref">455B 2.2</span></p>
+            <p>We measured every layer's thickness by DEKTAK, and the sheet resistance of the chromium and aluminum by four-point probe at five points on the wafer.<span class="ref">455B 2.2</span> Fig. 8 shows the thickness scans themselves.<span class="ref">Lab data</span></p>
           </div>
+          <div class="col">
           <div class="aside">
             <h3 class="display">Layer check</h3>
             <table>
@@ -188,6 +221,23 @@ import mask from '../../data/mems-mask.json';
               </tbody>
             </table>
             <p class="small">NE 455B report, Table 1. Aluminum was the one significant deviation, and a thicker layer is harder to release through the holes.</p>
+          </div>
+          <figure class="panel" data-profile>
+            <div class="panel-top">
+              <div class="legend"><span><i class="key"></i>Stylus trace</span><span><i class="band ref"></i>Reference cursor</span><span><i class="band meas"></i>Measurement cursor</span></div>
+            </div>
+            <div class="seg" role="group" aria-label="Which reading to show">
+              {profiles.readings.map((r, i) => <button type="button" data-reading={i} aria-pressed={i === 0 ? 'true' : 'false'}>{r.name}</button>)}
+            </div>
+            <div data-chart></div>
+            <dl class="read">
+              <div><dt>Step height, as the instrument gave it</dt><dd data-out="step"></dd></div>
+              <div><dt>The same in um</dt><dd data-out="um"></dd></div>
+            </dl>
+            <p class="small note-line" data-out="note" aria-live="polite"></p>
+            <figcaption class="small"><b>Fig. 8.</b> The stylus profilometer scans behind the layer table, taken on 28 March 2024. Each trace is the instrument's own data, 2 mm long. The shaded bands are the instrument's two cursors, and the step height is the difference between the average heights under them.</figcaption>
+          </figure>
+          <script type="application/json" id="mems-profiles" is:inline set:html={JSON.stringify(profiles)}></script>
           </div>
         </div>
       </section>
@@ -210,7 +260,7 @@ import mask from '../../data/mems-mask.json';
           <figure class="panel">
             <div class="panel-top"><div class="legend"><span><i class="key"></i>Measured</span><span><i class="key dashed"></i>Expected up-state</span></div></div>
             <div data-fig="cv"></div>
-            <figcaption class="small"><b>Fig. 8.</b> The capacitance-voltage sweep on the fabricated ESA, NE 455B report Table 2. A moving plate would raise the capacitance as it is pulled down. This one read 1.15 pF at every step, close to the 1.06 pF expected with the plate up, so the device was intact but could not move.</figcaption>
+            <figcaption class="small"><b>Fig. 9.</b> The capacitance-voltage sweep on the fabricated ESA, NE 455B report Table 2. A moving plate would raise the capacitance as it is pulled down. This one read 1.15 pF at every step, close to the 1.06 pF expected with the plate up, so the device was intact but could not move.</figcaption>
           </figure>
         </div>
       </section>
@@ -221,9 +271,29 @@ import mask from '../../data/mems-mask.json';
           <div class="body">
             <h3 class="display">The stuck electrostatic actuator</h3>
             <p>The capacitance said the device was intact but would not move. I peeled back the aluminum and imaged underneath. Residual photoresist sat between the release holes, in a four-point pattern. I attributed it to the anisotropy of the RIE used for release.<span class="ref">455B 2.3</span></p>
+            <p>Fig. 10 opens on that peeled plate. The other pictures in the set are more of the fabricated ESAs.<span class="ref">Lab data</span></p>
+          </div>
+          <figure class="panel">
+            <MicrographSet shots={esaShots} label="Micrographs of the electrostatic actuators" />
+            <figcaption class="small"><b>Fig. 10.</b> The fabricated ESAs under the microscope, from the NE 455B lab. Each picture is labelled with its sample, lettered A to C here, the device and the objective. The scale bars are the microscope's own.</figcaption>
+          </figure>
+        </div>
+
+        <div class="track">
+          <div class="body">
             <h3 class="display">The electrothermal actuator</h3>
             <p>It actuated only partly. Under the microscope the aluminum looked warped, on a tested and an untested device alike. The report gives two possible causes: damage from the release RIE, or degassing of the photoresist.<span class="ref">455B 2.4</span></p>
             <p>Above 1.4 V it failed outright. Post-test microscopy pointed to Joule heating in a region of high current density once the cold arm fractured.<span class="ref">455B 2.4</span></p>
+            <p>Fig. 11 shows the warped cold arms, and a damaged stretch on the narrow arm of one device.<span class="ref">Lab data</span></p>
+          </div>
+          <figure class="panel">
+            <MicrographSet shots={etaShots} label="Micrographs of the electrothermal actuators" />
+            <figcaption class="small"><b>Fig. 11.</b> The fabricated ETAs under the microscope, from the NE 455B lab, labelled as in Fig. 10.</figcaption>
+          </figure>
+        </div>
+
+        <div class="track">
+          <div class="body">
             <h3 class="display">The simulation</h3>
             <p>The ESA model's displacement stayed near zero and its capacitance flat at 1.88 pF. I put that down to a mesh-driven solver failure, and to running out of session time.<span class="ref">454B 2.3</span></p>
           </div>
@@ -249,6 +319,7 @@ import mask from '../../data/mems-mask.json';
             <li><span class="ref lead">ESA model</span> Lab 2 ESA Simulation, COMSOL 5.3 model report, 16 November 2023. Parameters, mesh statistics, study settings, Tables 1 to 3 and the displacement plot.</li>
             <li><span class="ref lead">ETA model</span> Lab 2 ETA Simulation, COMSOL 5.3 model report, 16 November 2023. Parameters, heat flux settings, Study 2, the displacement and temperature tables and the temperature plot.</li>
             <li><span class="ref lead">GDS</span> NE 454B Lab 3 final layouts, the GDS file of the mask.</li>
+            <li><span class="ref lead">Lab data</span> From the NE 455B lab: the stylus profilometer scans of 28 March 2024, and the optical micrographs of the fabricated devices.</li>
           </ul>
           <p class="small">The reports themselves are coursework and are not posted. The numbers on this page are quoted from them. The live figures were built with an AI coding assistant.</p>
         </div></div>
@@ -391,6 +462,28 @@ import mask from '../../data/mems-mask.json';
     .mems .mask-facts div:last-child { border-bottom: 1px solid var(--rule); }
     .mems .mask-facts dt { color: var(--ink-2); }
     .mems .mask-facts dd { font: 500 13.5px/1.35 var(--f-mono); color: var(--ink); text-align: right; white-space: nowrap; }
+    /* The right-hand column of a track when it holds more than one thing. */
+    .mems .col { display: grid; gap: clamp(24px, 3vw, 36px); min-width: 0; align-content: start; }
+    .mems .band { display: inline-block; width: 12px; height: 14px; border-radius: 2px; flex: none; }
+    .mems .band.ref { background: var(--ink-3); opacity: .3; }
+    .mems .band.meas { background: var(--s); opacity: .3; }
+    .mems .plot .cursor-ref { fill: var(--ink-3); opacity: .3; }
+    .mems .plot .cursor-meas { fill: var(--s); opacity: .3; }
+    .mems .plot .level { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 3 4; }
+    .mems .plot .trace { fill: none; stroke: var(--s); stroke-width: 1.6; stroke-linejoin: round; }
+    .mems .note-line { margin-top: 12px; color: var(--ink); min-height: 2.9em; }
+
+    /* A set of micrographs: one large, thumbnails beneath. */
+    .mems .gal [hidden] { display: none !important; }
+    .mems .gal-stage { aspect-ratio: 4 / 3; border-radius: var(--r-s); overflow: hidden; background: #2a2f2c; }
+    .mems .gal-main { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .mems .gal-cap { margin-top: 12px; min-height: 2.9em; color: var(--ink); }
+    .mems .gal-thumbs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+    .mems .gal-thumbs button { padding: 0; border: 2px solid transparent; border-radius: 8px; background: none; cursor: pointer; overflow: hidden; aspect-ratio: 4 / 3; opacity: .62; transition: opacity .2s, border-color .2s; }
+    .mems .gal-thumbs button:hover { opacity: 1; }
+    .mems .gal-thumbs button[aria-pressed='true'] { opacity: 1; border-color: var(--ink); }
+    .mems .gal-thumbs img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
     @media (max-width: 980px) {
       .mems .mask-grid { grid-template-columns: minmax(130px, 180px) minmax(0, 1fr); }
       .mems .mask-side { grid-column: 1 / -1; }
@@ -760,9 +853,60 @@ import mask from '../../data/mems-mask.json';
         }
       }
 
+      // ---- The stylus profilometer scans (scripts/mems-profile-data.py). Heights arrive in angstroms. ----
+      function profile(root) {
+        var D = JSON.parse(document.getElementById('mems-profiles').textContent), chartEl = root.querySelector('[data-chart]');
+        var out = function (k) { return root.querySelector('[data-out=' + k + ']'); };
+        var AXES = { cr: [.35, [0, .1, .2, .3]], stack: [.65, [0, .2, .4, .6]], resist: [6, [0, 2, 4, 6]], al: [6, [0, 2, 4, 6]] };
+        var NOTES = [
+          'This is the chromium thickness in the layer table, 0.2865 um.',
+          'An earlier chromium reading, on the scan that also crosses the nitride.',
+          'The nitride step, on top of the chromium. The layer table gives 0.2647 um.',
+          'Chromium and nitride together, on the same scan.',
+          'This is the photoresist thickness in the layer table, 2.9617 um.',
+          'Less the photoresist reading of 2,961.7 nm, this leaves 1,894.5 nm: the 1.8945 um of aluminum in the layer table.'
+        ];
+        var nm = function (a) { return (a / 10).toLocaleString('en-US', { maximumFractionDigits: 3 }); };
+        function show(i) {
+          var r = D.readings[i], z = D.scans[r.scan], ax = AXES[r.scan], ymax = ax[0], y0 = -ymax * .07;
+          var Wd = 640, H = 270, m = { l: 46, r: 16, t: 26, b: 40 }, w = Wd - m.l - m.r, h = H - m.t - m.b;
+          var X = function (x) { return m.l + w * x / 2000; }, Y = function (a) { return m.t + h * (1 - (a / 1e4 - y0) / (ymax - y0)); };
+          var g = '<svg class="plot" viewBox="0 0 ' + Wd + ' ' + H + '" role="img" aria-label="Profilometer trace for ' + r.name + '">';
+          g += axes(Wd, H, m, [0, 500, 1000, 1500, 2000].map(function (x) { return { x: X(x), s: x }; }), ax[1].map(function (y) { return { y: Y(y * 1e4), s: y, base: y === 0 }; }), 'Position along the scan, um', 'Height, um');
+          g += '<rect class="cursor-ref" x="' + f(X(r.r[0]), 1) + '" y="' + m.t + '" width="' + f(w * r.r[1] / 2000, 1) + '" height="' + h + '"/>';
+          g += '<rect class="cursor-meas" x="' + f(X(r.m[0]), 1) + '" y="' + m.t + '" width="' + f(w * r.m[1] / 2000, 1) + '" height="' + h + '"/>';
+          var p = '';
+          for (var k = 0; k < z.length; k++) p += (k ? 'L' : 'M') + f(X(D.step * k), 1) + ' ' + f(Y(z[k]), 1);
+          g += '<path class="trace" d="' + p + '"/>';
+          var xe = X(r.m[0] + r.m[1]), xr = X(1450);
+          g += '<line class="level" x1="' + f(X(r.r[0]), 1) + '" x2="' + f(xr, 1) + '" y1="' + f(Y(r.ref), 1) + '" y2="' + f(Y(r.ref), 1) + '"/><line class="level" x1="' + f(xe, 1) + '" x2="' + f(xr, 1) + '" y1="' + f(Y(r.top), 1) + '" y2="' + f(Y(r.top), 1) + '"/>';
+          g += '<path class="v" fill="none" d="M' + f(xr - 5, 1) + ' ' + f(Y(r.top), 1) + 'h10M' + f(xr - 5, 1) + ' ' + f(Y(r.ref), 1) + 'h10M' + f(xr, 1) + ' ' + f(Y(r.top), 1) + 'V' + f(Y(r.ref), 1) + '"/>';
+          g += '<text class="note strong" x="' + f(xr + 9, 1) + '" y="' + f((Y(r.top) + Y(r.ref)) / 2 + 4, 1) + '">' + nm(r.step) + ' nm</text>';
+          chartEl.innerHTML = g + '</svg>';
+          out('step').innerHTML = nm(r.step) + ' <small>nm</small>';
+          out('um').innerHTML = f(r.step / 1e4, 4) + ' <small>um</small>';
+          out('note').textContent = NOTES[i];
+          root.querySelectorAll('[data-reading]').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.reading === i ? 'true' : 'false'); });
+        }
+        root.querySelectorAll('[data-reading]').forEach(function (b) { b.addEventListener('click', function () { show(+b.dataset.reading); }); });
+        show(0);
+      }
+
+      // ---- The micrograph sets: a thumbnail shows its picture and caption. ----
+      document.querySelectorAll('[data-gallery]').forEach(function (g) {
+        g.querySelectorAll('.gal-thumbs button').forEach(function (b) {
+          b.addEventListener('click', function () {
+            g.querySelectorAll('[data-i]').forEach(function (el) {
+              if (el.tagName === 'BUTTON') el.setAttribute('aria-pressed', el === b ? 'true' : 'false');
+              else el.hidden = el.dataset.i !== b.dataset.i;
+            });
+          });
+        });
+      });
+
       var F = { pullin: pullin, cv: cv };
       document.querySelectorAll('[data-fig]').forEach(function (el) { F[el.dataset.fig](el); });
-      [['[data-esa]', esa], ['[data-eta]', eta], ['[data-mask]', mask]].forEach(function (r) { var el = document.querySelector(r[0]); if (el) r[1](el); });
+      [['[data-esa]', esa], ['[data-eta]', eta], ['[data-mask]', mask], ['[data-profile]', profile]].forEach(function (r) { var el = document.querySelector(r[0]); if (el) r[1](el); });
     })();
   </script>
 </Base>
