@@ -18,13 +18,13 @@ import sirTopDark from '../assets/sir-top-dark.png';
 import sirDots from '../assets/sir-dots.png';
 import sirDotsDark from '../assets/sir-dots-dark.png';
 ---
-<Base description="Rhydham Patel is a nanotechnology engineer. Device and lab projects, each shown with live figures and the numbers from his reports.">
+<Base description="Rhydham Patel holds a BASc in Nanotechnology Engineering and an MEng. Device and lab projects, each shown with live figures and the numbers from his reports.">
   <section class="hero shell">
     <div class="hero-grid">
       <div class="hero-text">
-        <p class="meta" style="--i:0"><span>Nanotechnology engineer</span><span>Waterloo and Western</span></p>
+        <p class="meta" style="--i:0"><span>Nanotechnology Engineering, BASc and MEng</span><span>Waterloo and Western</span></p>
         <h1 class="display h-hero" style="--i:1">I build devices, measure them, and work out <em>why they behave.</em></h1>
-        <p class="lede" style="--i:2">Cleanroom microfabrication and device test across two full build-and-characterize cycles, plus a fuel cell test engineering co-op at Ballard.</p>
+        <p class="lede" style="--i:2">Cleanroom microfabrication and device test across two full build-and-characterize cycles, and eight months testing fuel cell stacks at Ballard Power Systems, where I analyzed more than 5,000 hours of test data.</p>
         <div class="actions" style="--i:3">
           <a class="btn" href="#work">See the work</a>
           <a class="btn btn-ghost" href={LINKEDIN} rel="me noopener">LinkedIn<Icon name="arrow-up-right" size={15} weight="bold" /></a>
@@ -39,7 +39,7 @@ import sirDotsDark from '../assets/sir-dots-dark.png';
   <section class="section shell" id="work">
     <div class="section-head" data-reveal>
       <h2 class="display h-section"><span class="num">I.</span>Selected <em>work</em></h2>
-      <p class="lede">Several of my best projects missed their targets. Each page here says what I built, how I measured it, where it fell short, and why I think it did.</p>
+      <p class="lede">Each page here shows what I built, how I measured it and what the data showed. Where a device missed its target, I traced the cause, and the page shows that too.</p>
     </div>
 
     <article class="feature-wide">
@@ -50,7 +50,7 @@ import sirDotsDark from '../assets/sir-dots-dark.png';
         <div class="feature-copy">
           <p class="status">Live figure</p>
           <h3 class="display h-item"><a href="/work/mems-actuators/">MEMS actuators, from model to failure analysis</a></h3>
-          <p>Modelled, simulated and laid out electrostatic and electrothermal actuators, then fabricated and tested them in a group of three and traced the stuck one to residual photoresist.</p>
+          <p>Modelled, simulated and laid out electrostatic and electrothermal actuators, fabricated them in a group of three, then tested them and traced the stuck one to residual photoresist.</p>
           <a class="text-link" href="/work/mems-actuators/">Read the project<Icon name="arrow-right" size={14} weight="bold" /></a>
         </div>
         <dl class="facts">
@@ -68,7 +68,7 @@ import sirDotsDark from '../assets/sir-dots-dark.png';
       <div class="feature-copy" data-reveal>
         <p class="status">Live</p>
         <h3 class="display h-item"><a href="/work/nanopure/">NanoPure: solar-powered water purification</a></h3>
-        <p>My fourth-year design project, in a team of five: membranes coated with titanium nitride nanoparticles that heat in the sun and distil saltwater. Worked up from our test runs, it came to 102 and 114 mL of water an hour against a target of 100. The explainer plots the data and says which of our report's claims it does not support.</p>
+        <p>My fourth-year design project, in a team of five: membranes coated with titanium nitride nanoparticles that heat in the sun and distil saltwater. Worked up from our test runs, it came to 102 and 114 mL of water an hour against a target of 100. The explainer plots the test data and shows what the prototype proved and what a next version needs.</p>
         <a class="text-link" href="/work/nanopure/">About this project<Icon name="arrow-right" size={14} weight="bold" /></a>
       </div>
     </article>
@@ -80,7 +80,7 @@ import sirDotsDark from '../assets/sir-dots-dark.png';
       <div class="feature-copy" data-reveal>
         <p class="status">Live</p>
         <h3 class="display h-item"><a href="/work/fiber-sensor/">Fiber optic level sensor</a></h3>
-        <p>A liquid level sensor I built from a plastic optical fiber, an LED and a phototransistor. The first test showed nothing. The explainer shows why, what fixed it, and what the sensor still cannot do.</p>
+        <p>A liquid level sensor I designed and built from a plastic optical fiber, an LED and a phototransistor. When the first test showed no response, I worked out why and fixed it, and the output then rose at every 0.5 cm step over a 6 cm range. The explainer shows the physics and every reading.</p>
         <a class="text-link" href="/work/fiber-sensor/">About this project<Icon name="arrow-right" size={14} weight="bold" /></a>
       </div>
     </article>
@@ -92,7 +92,7 @@ import sirDotsDark from '../assets/sir-dots-dark.png';
       <div class="feature-copy" data-reveal>
         <p class="status">Live</p>
         <h3 class="display h-item"><a href="/work/supercapacitor/">Coin cell supercapacitors</a></h3>
-        <p>Two coin cells built in a nanomaterials lab, one to the set recipe and one to our own design. The second cut the series resistance from 23.4 to 8.77 ohms, and both stayed far below what the materials can do. The explainer plots every scan and cycle we recorded.</p>
+        <p>Two coin cell supercapacitors I built and tested with a lab partner, one to the set recipe and one to our own design. Our design met all three of its goals and cut the series resistance by more than half, from 23.4 to 8.77 ohms. The explainer plots every scan and cycle we recorded.</p>
         <a class="text-link" href="/work/supercapacitor/">About this project<Icon name="arrow-right" size={14} weight="bold" /></a>
       </div>
     </article>
@@ -104,7 +104,7 @@ import sirDotsDark from '../assets/sir-dots-dark.png';
       <div class="feature-copy" data-reveal>
         <p class="status">Live</p>
         <h3 class="display h-item"><a href="/work/photonic-circuit/">Photonic circuit: Bragg grating and Mach-Zehnder</a></h3>
-        <p>A silicon photonic circuit simulated in IPKISS with the SiEPIC PDK. The grating's reflection peak moves 0.0761 nm for every kelvin from 193 K to 443 K. The explainer plots the simulation's own spectra, and marks where my report got the physics wrong.</p>
+        <p>A silicon photonic circuit simulated in IPKISS with the SiEPIC PDK. The grating's reflection peak moves 0.0761 nm for every kelvin from 193 K to 443 K. The explainer plots the simulation's own spectra and works through what sets the slope, the ripple and the loss.</p>
         <a class="text-link" href="/work/photonic-circuit/">About this project<Icon name="arrow-right" size={14} weight="bold" /></a>
       </div>
     </article>
@@ -116,7 +116,7 @@ import sirDotsDark from '../assets/sir-dots-dark.png';
       <div class="feature-copy" data-reveal>
         <p class="status">Live</p>
         <h3 class="display h-item"><a href="/work/sir-model/">SIR model explainer</a></h3>
-        <p>A course report on how an outbreak spreads, rebuilt so that every figure is solved live. Move a slider and the epidemic changes shape in front of you.</p>
+        <p>My parametric study of how an outbreak spreads, with every figure solved live. The peak share of people infected held near 17 percent as the town grew from 10,000 to 1,000,000. Move a slider and the epidemic changes shape in front of you.</p>
         <a class="text-link" href="/work/sir-model/">About this project<Icon name="arrow-right" size={14} weight="bold" /></a>
       </div>
     </article>

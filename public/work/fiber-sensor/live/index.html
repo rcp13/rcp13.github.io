@@ -995,7 +995,7 @@ h4 .num{color:var(--ink-3);font-weight:400;margin-right:.36em}
         <p>The system functions through the change in transmission of light through a POF which has been partially stripped of its jacketing. A schematic of the system is provided in <a class="figref" href="#fig1" data-fig="fig1" data-set='{"level":6}'>Fig. 1</a>.</p>
         <p>In this system, when the light is transmitted by the LED, the light interacts with the air and water at the exposed portion of the fiber. Depending on the liquid level, water will interact with the surface of the fiber to cause a loss of light. This output is converted from light to current by the phototransistor and will change the voltage reading at the output of the phototransistor circuit.</p>
         <h4><span class="num">2)</span> Component Selection</h4>
-        <p>The POF used was the ESKA SH 4001 optical fiber. It is 1000 micrometers in diameter without the polyethylene jacketing (stripped section of fiber) and 2000 micrometers in diameter with the jacketing, with a core refractive index of 1.49. Therefore, the refractive index requirements for TIR can be met using this fiber.</p>
+        <p>The POF used was the ESKA SH 4001 optical fiber. It is 1000 micrometers in diameter without the polyethylene jacketing (stripped section of fiber) and 2200 micrometers in diameter with the jacketing, with a core refractive index of 1.49. Therefore, the refractive index requirements for TIR can be met using this fiber.</p>
         <p>Using a flexible optical fiber allows for many configurations, but the one chosen is a simple U-shape configuration as shown in <a class="figref" href="#fig4">Fig. 4</a>. Since the fiber is prone to bending, it must be fixed in place during the testing of the product. If the fiber does not remain fixed, then the calibration of the system would need to be performed again because varying the geometry of the fiber bend alters the amount of light that can be transmitted to the other side. To fix the fiber in place, a simple solution using a metal plate and electrical tape was used. In <a class="figref" href="#fig4">Fig. 4</a>, the fixture for the fiber is shown.</p>
       </div>
       <div class="track-b">
@@ -1027,7 +1027,7 @@ h4 .num{color:var(--ink-3);font-weight:400;margin-right:.36em}
 
     <div class="two flip" id="circuits">
       <div class="prose p1">
-        <p>For the circuitry, a simple receiver and emitter circuit was designed using resistors, an LED, and a phototransistor. The specific values of components were chosen by considering circuit designs from previous coursework. On the emitter side, a 100 Ohm resistor was connected to IF E91A near infrared (NIR) LED. This LED was chosen since it emits a peak wavelength of 940 nm, which matches the peak wavelength sensitivity of the phototransistor (also 940 nm) <a class="cite" href="#ref-4">[4]</a>, <a class="cite" href="#ref-5">[5]</a>. On the receiver side, the SDP8436 transistor was connected to a 100 Ohm load resistor in a common emitter configuration, which causes an increase in voltage as the amount of light received decreases <a class="cite" href="#ref-6">[6]</a>. A schematic showing circuit configurations for the emitter and receiver are shown in <a class="figref" href="#fig5" data-fig="fig5" data-set='{"level":0}'>Fig. 5</a>.</p>
+        <p>For the circuitry, a simple receiver and emitter circuit was designed using resistors, an LED, and a phototransistor. The specific values of components were chosen by considering circuit designs from previous coursework. On the emitter side, a 100 Ohm resistor was connected to IF E91A near infrared (NIR) LED. This LED was chosen since it emits in the near infrared, with a peak wavelength of 930 nm, inside the range the phototransistor is sensitive to <a class="cite" href="#ref-4">[4]</a>, <a class="cite" href="#ref-5">[5]</a>. On the receiver side, the SDP8436 transistor was connected to a 100 Ohm load resistor in a common emitter configuration, which causes an increase in voltage as the amount of light received decreases <a class="cite" href="#ref-6">[6]</a>. A schematic showing circuit configurations for the emitter and receiver are shown in <a class="figref" href="#fig5" data-fig="fig5" data-set='{"level":0}'>Fig. 5</a>.</p>
         <p>To avoid LED burnout, the voltage V<sub>C</sub> across the emitter circuit was taken to be 3V through suggestion by the laboratory supervisor. The voltage V<sub>CC</sub> across the receiver circuit was chosen to be 1V. This voltage was chosen with the aim of operating the phototransistor in active mode <a class="cite" href="#ref-6">[6]</a>. In the test the output sat at 92 to 98 mV, which leaves about 0.9 V across the 100 Ω load, so the phototransistor was in saturation, where the output responds only weakly to light.</p>
       </div>
       <div class="track-b">
@@ -1154,7 +1154,7 @@ h4 .num{color:var(--ink-3);font-weight:400;margin-right:.36em}
         <dl class="stats" id="f8-stats">
           <div><dt>Steps resolved</dt><dd><output>8 of 12</output><small>at 0.5 cm each</small></dd></div>
           <div><dt>Average sensitivity</dt><dd><output>0.0973</output><small>mV per mm, over 0 to 6 cm</small></dd></div>
-          <div><dt>For every 5 mm of water</dt><dd><output>0.486 mV</output><small>the report&rsquo;s figure</small></dd></div>
+          <div><dt>For every 5 mm of water</dt><dd><output>0.487 mV</output><small>on average</small></dd></div>
           <div><dt>Largest single step</dt><dd><output id="f8-jump">2.24 mV</output><small>from 1.5 cm to 2 cm</small></dd></div>
         </dl>
         <div class="steps" id="f8-steps" aria-label="Change in mean output for each half centimeter step"></div>
@@ -1162,7 +1162,7 @@ h4 .num{color:var(--ink-3);font-weight:400;margin-right:.36em}
       </figure>
 
       <div class="prose">
-        <p>In Fig. 8, a roughly linear relationship between the output voltage and liquid level are shown. The averaged output voltage rises at every 0.5 cm step. Eight of the twelve steps stand clear of the scatter in the readings and four do not, so the proposed system resolves a 0.5 cm change over most of the range. <a class="figref act" href="#fig8" data-fig="fig8" data-set='{"from":3,"to":4}'>At 1.5 cm to 2 cm, there is a large jump in the output voltage.</a> This occurrence as well as other non-linearities in the chart are considered to be a result of varying degrees of roughness throughout the surface of the fiber. The fiber was roughened by hand with sandpaper, so each half centimeter of it responds a little more or less than the next. A greater amount of roughness will cause more light to be lost while interacting with air/water. The sensitivity was calculated by determining the change in voltage caused by every 0.5 cm increase in water level. <a class="figref act" href="#fig8" data-fig="fig8" data-set='{"reset":true}'>On average, the sensitivity of the sensor is 0.0973 mV/mm or 0.486 mV for every 5-millimeter increase of water.</a> Per millimeter, the sensitivity is very small and would not cause the oscilloscope to show a noticeable change in the output voltage. The sensitivity per 5 millimeters can show a noticeable change.</p>
+        <p>In Fig. 8, a roughly linear relationship between the output voltage and liquid level are shown. The averaged output voltage rises at every 0.5 cm step. Eight of the twelve steps stand clear of the scatter in the readings and four do not, so the proposed system resolves a 0.5 cm change over most of the range. <a class="figref act" href="#fig8" data-fig="fig8" data-set='{"from":3,"to":4}'>At 1.5 cm to 2 cm, there is a large jump in the output voltage.</a> This occurrence as well as other non-linearities in the chart are considered to be a result of varying degrees of roughness throughout the surface of the fiber. The fiber was roughened by hand with sandpaper, so each half centimeter of it responds a little more or less than the next. A greater amount of roughness will cause more light to be lost while interacting with air/water. The sensitivity was calculated by determining the change in voltage caused by every 0.5 cm increase in water level. <a class="figref act" href="#fig8" data-fig="fig8" data-set='{"reset":true}'>On average, the sensitivity of the sensor is 0.0973 mV/mm or 0.487 mV for every 5-millimeter increase of water.</a> Per millimeter, the sensitivity is very small and would not cause the oscilloscope to show a noticeable change in the output voltage. The sensitivity per 5 millimeters can show a noticeable change.</p>
       </div>
     </div>
 
@@ -1240,7 +1240,7 @@ h4 .num{color:var(--ink-3);font-weight:400;margin-right:.36em}
     <p class="bio-dated">Author note as written in December 2024. He completed the MEng in 2025.</p>
   </div>
   <div class="colophon">
-    <p>This is the interactive edition of the final project report for MME 9729 Optomechatronic Systems. The text and the photographs are the report&rsquo;s. Figures 1, 2, 3 and 5 are redrawn so they can move: Fig. 2 from equation <a class="eqref" href="#eq3">(3)</a> and the report&rsquo;s refractive indices, Fig. 3 as an illustration. Fig. 8 plots the readings recorded during the test, from the project&rsquo;s data workbook, and their averages give the report&rsquo;s sensitivity of 0.0973 mV/mm. The numbered labels on Fig. 4 are added here.</p>
+    <p>This is the interactive edition of the final project report for MME 9729 Optomechatronic Systems. The photographs are the report&rsquo;s. Figures 1, 2, 3 and 5 are redrawn so they can move: Fig. 2 from equation <a class="eqref" href="#eq3">(3)</a> and the report&rsquo;s refractive indices, Fig. 3 as an illustration. Fig. 8 plots the readings recorded during the test, from the project&rsquo;s data workbook, and their averages give the report&rsquo;s sensitivity of 0.0973 mV/mm. The numbered labels on Fig. 4 are added here.</p>
     <a class="btn ghost sm" href="#top"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M208.49,120.49a12,12,0,0,1-17,0L140,69V216a12,12,0,0,1-24,0V69L64.49,120.49a12,12,0,0,1-17-17l72-72a12,12,0,0,1,17,0l72,72A12,12,0,0,1,208.49,120.49Z"/></svg><span>Back to top</span></a>
   </div>
 </footer>
@@ -1411,7 +1411,7 @@ function heroFig() {
   T(svg, LX, 25, 'LED', { class: 'h-part', 'text-anchor': 'middle' });
   T(svg, RX, 25, 'PT', { class: 'h-part', 'text-anchor': 'middle' });
   T(svg, LX - 36, 19, 'Emitter', { 'text-anchor': 'end' });
-  T(svg, LX - 36, 33, '940 nm LED', { class: 'h-sub', 'text-anchor': 'end' });
+  T(svg, LX - 36, 33, '930 nm LED', { class: 'h-sub', 'text-anchor': 'end' });
   T(svg, RX + 36, 19, 'Receiver');
   T(svg, RX + 36, 33, 'phototransistor', { class: 'h-sub' });
   T(svg, X0 - 10, YZ - 3, 'Zero mark', { 'text-anchor': 'end' });
@@ -1713,7 +1713,7 @@ function circuitFig() {
   S('path', { class: 'c-part', d: `M${EX - 14} 162H${EX + 14}L${EX} 186Z` }, svg);
   S('line', { class: 'c-wire', x1: EX - 14, x2: EX + 14, y1: 186, y2: 186 }, svg);
   T(svg, EX - 22, 170, 'IF E91A', { class: 'c-lbl', 'text-anchor': 'end' });
-  T(svg, EX - 22, 184, '940 nm LED', { class: 'c-sub', 'text-anchor': 'end' });
+  T(svg, EX - 22, 184, '930 nm LED', { class: 'c-sub', 'text-anchor': 'end' });
   S('path', { class: 'c-wire', d: `M${EX} 186V252` }, svg);
   ground(EX, 252);
   T(svg, EX, 296, 'Emitter', { class: 'c-title', 'text-anchor': 'middle' });

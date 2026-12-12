@@ -456,7 +456,7 @@ function toFig() {
   const w = WBG[200], mid = (w.nulls[0] + w.nulls[1]) / 2, NGS = mid * mid / (2 * w.stats.length * 1000 * (w.nulls[1] - w.nulls[0]));
   const MIN = +input.min, MAX = +input.max;
   let ng = NEFF;
-  const PRE = [{ v: NEFF, name: 'The report', sub: 'n<sub>eff</sub> = ' + NEFF.toFixed(2) }, { v: NGS, name: 'Side lobes', sub: 'n<sub>g</sub> = ' + NGS.toFixed(2) }];
+  const PRE = [{ v: NEFF, name: 'Effective index', sub: 'n<sub>eff</sub> = ' + NEFF.toFixed(2) }, { v: NGS, name: 'Side lobes', sub: 'n<sub>g</sub> = ' + NGS.toFixed(2) }];
   const btns = PRE.map((p) => {
     const b = H('button'); b.type = 'button';
     b.style.left = ((p.v - MIN) / (MAX - MIN) * 100).toFixed(2) + '%';
@@ -477,7 +477,7 @@ function toFig() {
     line.textContent = '';
     const W = Math.max(260, line.clientWidth), Hh = 74, L = 10, Rr = 10, X0 = 1.0, X1 = 2.4;
     const x = (v) => L + (v - X0) / (X1 - X0) * (W - L - Rr), ya = 42;
-    const svg = S('svg', { viewBox: `0 0 ${W} ${Hh}`, width: W, height: Hh, role: 'img', 'aria-label': `The thermo-optic coefficient on a line from 1.0 to 2.4 times ten to the minus four per kelvin. The range the report cites, 1.5 to 2.0, is shaded. With a group index of ${ng.toFixed(2)} the result is ${val.toFixed(2)}.` }, line);
+    const svg = S('svg', { viewBox: `0 0 ${W} ${Hh}`, width: W, height: Hh, role: 'img', 'aria-label': `The thermo-optic coefficient on a line from 1.0 to 2.4 times ten to the minus four per kelvin. The usual range for silicon, 1.5 to 2.0, is shaded. With a group index of ${ng.toFixed(2)} the result is ${val.toFixed(2)}.` }, line);
     S('rect', { class: 'rng-band', x: x(1.5), y: ya - 9, width: x(2.0) - x(1.5), height: 18, rx: 2 }, svg);
     S('line', { class: 'ax', x1: x(X0), x2: x(X1), y1: ya, y2: ya }, svg);
     [1.0, 1.25, 1.5, 1.75, 2.0, 2.25].forEach((v) => {

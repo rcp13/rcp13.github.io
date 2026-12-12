@@ -48,7 +48,7 @@ const etaShots = [
       <div class="mems-hero-text">
       <a class="crumb" href="/#work"><Icon name="arrow-left" size={14} weight="bold" />Work</a>
       <h1 class="display h-page">MEMS actuators, from a lumped model to a failure analysis</h1>
-      <p class="lede">My part: I wrote the design report as sole author, modelling, simulating and laying out electrostatic and electrothermal actuators, with the parameters revised on TA feedback. Then my group of three fabricated and tested my devices, with the metal deposited by lab staff.</p>
+      <p class="lede">I designed these actuators from the first equations to the mask: the lumped model, the COMSOL simulations and 12 layouts, as sole author of the design report. My group of three fabricated my devices in the cleanroom. I tested them and traced the one that would not move to residual photoresist.</p>
       </div>
       <figure class="panel" data-pullin>
         <div class="panel-top">
@@ -72,7 +72,7 @@ const etaShots = [
     <dl class="fact-strip">
       <div><dt>When</dt><dd>Sept 2023 to Apr 2024</dd></div>
       <div><dt>Courses</dt><dd>NE 454B and NE 455B, University of Waterloo</dd></div>
-      <div><dt>Team</dt><dd>Design report solo, fabrication in a team of three</dd></div>
+      <div><dt>Team</dt><dd>Design, testing and reports solo. Cleanroom fabrication in a team of three, with the metal deposited by lab staff</dd></div>
       <div><dt>Skills</dt><dd>MEMS design, COMSOL, mask layout, photolithography, RIE, thin-film metrology, electrical test, failure analysis</dd></div>
     </dl>
 
@@ -215,7 +215,7 @@ const etaShots = [
             <table>
               <thead><tr><th>Layer</th><th>Measured</th></tr></thead>
               <tbody>
-                <tr><td class="t">Chromium</td><td>0.2865 um, 1.31786 ohm sheet resistance</td></tr>
+                <tr><td class="t">Chromium</td><td>0.2865 um, 1.31786 ohms per square sheet resistance</td></tr>
                 <tr><td class="t">Silicon nitride</td><td>0.2647 um</td></tr>
                 <tr><td class="t">Photoresist</td><td>2.9617 um, for a 3 um gap</td></tr>
                 <tr><td class="t">Aluminum</td><td><span class="miss">1.8945 um</span>, against 1.2 um in the model</td></tr>
@@ -284,7 +284,7 @@ const etaShots = [
           <div class="body">
             <h3 class="display">The electrothermal actuator</h3>
             <p>It actuated only partly. Under the microscope the aluminum looked warped, on a tested and an untested device alike. The report gives two possible causes: damage from the release RIE, or degassing of the photoresist.<span class="ref">455B 2.4</span></p>
-            <p>Above 1.4 V it failed outright. Post-test microscopy pointed to Joule heating in a region of high current density once the cold arm fractured.<span class="ref">455B 2.4</span></p>
+            <p>At 1.4 V it failed outright. Post-test microscopy pointed to Joule heating in a region of high current density, which fractured the cold arm.<span class="ref">455B 2.4</span></p>
             <p>Fig. 11 shows the warped cold arms, and a damaged stretch on the narrow arm of one device.<span class="ref">Lab data</span></p>
           </div>
           <figure class="panel">
@@ -315,14 +315,14 @@ const etaShots = [
         <h2 class="display">Sources</h2>
         <div class="track"><div class="body">
           <ul>
-            <li><span class="ref lead">454B</span> NE 454B Nano-instrumentation Laboratory 1, final report, Fall 2023, single author. Sections 2.2 (lumped model), 2.3 and 3.2 (COMSOL), 4 (layouts).</li>
-            <li><span class="ref lead">455B</span> NE 455B Nano-instrumentation Laboratory 2, my final report, Winter 2024. The fabrication and testing were done in a team of three. Sections 2.1 to 2.4, Tables 1 to 3, section 4.</li>
+            <li><span class="ref lead">454B</span> NE 454B Nano-instrumentation Laboratory 1, final report, Fall 2023, single author. Sections 2.2 (lumped model), 2.3 and 3.2 (COMSOL), 4 (layouts). The design parameters were revised on TA feedback.</li>
+            <li><span class="ref lead">455B</span> NE 455B Nano-instrumentation Laboratory 2, my final report, Winter 2024. The cleanroom fabrication was done in a team of three. Sections 2.1 to 2.4, Tables 1 to 3, section 4.</li>
             <li><span class="ref lead">ESA model</span> Lab 2 ESA Simulation, COMSOL 5.3 model report, 16 November 2023. Parameters, mesh statistics, study settings, Tables 1 to 3 and the displacement plot.</li>
             <li><span class="ref lead">ETA model</span> Lab 2 ETA Simulation, COMSOL 5.3 model report, 16 November 2023. Parameters, heat flux settings, Study 2, the displacement and temperature tables and the temperature plot.</li>
             <li><span class="ref lead">GDS</span> NE 454B Lab 3 final layouts, the GDS file of the mask.</li>
             <li><span class="ref lead">Lab data</span> From the NE 455B lab: the stylus profilometer scans of 28 March 2024, and the optical micrographs of the fabricated devices.</li>
           </ul>
-          <p class="small">The reports themselves are coursework and are not posted. The numbers on this page are quoted from them. The live figures were built with an AI coding assistant.</p>
+          <p class="small">The reports themselves are coursework and are not posted. The numbers on this page are quoted from them. I built the live figures with an AI coding assistant, from my own reports and data.</p>
         </div></div>
       </section>
     </div>

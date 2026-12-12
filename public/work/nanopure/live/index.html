@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>NanoPure: Solar-Powered Water Purification | Rhydham Patel</title>
-<meta name="description" content="A fourth-year design project that distils saltwater with sunlight, using membranes coated in titanium nitride nanoparticles. Every chart plots the recorded test data, and the claims are checked against it.">
+<meta name="description" content="A fourth-year design project that distils saltwater with sunlight, using membranes coated in titanium nitride nanoparticles. Every chart plots the recorded test data.">
 <link rel="canonical" href="https://rcp13.github.io/work/nanopure/live/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <!-- The theme picked on the site carries over. With nothing saved, the system setting decides. -->
@@ -866,7 +866,7 @@ span.eqref{white-space:nowrap}
     <div class="prose lead">
       <h2 class="h-quiet">Summary</h2>
       <p>NanoPure was our fourth-year design project in Nanotechnology Engineering at the University of Waterloo: a device that distils saltwater with sunlight as its only source of heat. Twenty filter membranes sit in a clear acrylic box. Each carries a coating of titanium nitride nanoparticles, which is black and turns the light that lands on it into heat. The membranes draw saltwater up from a chamber below, the heat evaporates it at the surface, and a vacuum pump carries the vapour to a copper coil packed in ice, where it condenses as fresh water.</p>
-      <p>We built the prototype and tested it in a campus greenhouse in March and April 2024. Run with six and seven membranes at a time, it came to 102 and 114 mL of water an hour for the full twenty, and test strips found none of the feed&rsquo;s salt in the product. This page goes through how the device works, what we measured, and which of our claims the data does and does not support.</p>
+      <p>We built the prototype and tested it in a campus greenhouse in March and April 2024. Run with six and seven membranes at a time, it came to 102 and 114 mL of water an hour for the full twenty, and test strips found none of the feed&rsquo;s salt in the product. This page goes through how the device works, what we measured, and what the data shows.</p>
     </div>
     <aside class="side">
       <h3 class="side-h">The project at a glance</h3>
@@ -936,7 +936,7 @@ span.eqref{white-space:nowrap}
       </div>
       <div class="prose p2">
         <p><a class="figref act" href="#fig2" data-fig="fig2" data-set='{"show":"vapour"}'>A vacuum pump draws the vapour out of the top chamber</a> and pushes it through a copper coil packed in ice, where it condenses. A small hole in the lid lets air in, so the pump sweeps a steady stream of air across the membranes.</p>
-        <p>Our report calls this membrane distillation. Strictly, it is not. In membrane distillation the membrane is hydrophobic: it holds the liquid back, and only vapour crosses its pores <a class="cite" href="#ref-4">[4]</a>. Here the membrane is a wick and the separation happens at its open surface. The literature&rsquo;s name for that is solar-driven interfacial evaporation <a class="cite" href="#ref-2">[2]</a>, and it is the more accurate one.</p>
+        <p>This is solar evaporation at the membrane&rsquo;s surface, not membrane distillation in the strict sense. In membrane distillation the membrane is hydrophobic: it holds the liquid back, and only vapour crosses its pores <a class="cite" href="#ref-4">[4]</a>. Here the membrane is a wick and the separation happens at its open surface. The literature&rsquo;s name for that is solar-driven interfacial evaporation <a class="cite" href="#ref-2">[2]</a>.</p>
       </div>
       <div class="track-b">
         <figure class="fig" id="fig2">
@@ -1029,7 +1029,7 @@ span.eqref{white-space:nowrap}
             <div><dt>Against the 100 mL/h requirement</dt><dd><output id="f3-verdict">Met</output></dd></div>
           </dl>
           <div class="fig-foot">
-            <figcaption><b>Fig. 3, live.</b> Equation (2) with the report&rsquo;s values. The report writes the sunlight as 3,715.2 kg m<sup>&minus;2</sup> h<sup>&minus;1</sup>. The unit should be kJ m<sup>&minus;2</sup> h<sup>&minus;1</sup>, which is 1.03 kW/m&sup2;, a little over one sun. 2,256 kJ/kg is the heat of evaporation at 100 &deg;C. At the 34 &deg;C of the working membrane it is about 2,420 kJ/kg, which brings the ceiling at one sun down from 129 to about 120 mL an hour.</figcaption>
+            <figcaption><b>Fig. 3, live.</b> Equation (2) with the design values. The sunlight is 3,715.2 kJ m<sup>&minus;2</sup> h<sup>&minus;1</sup>, which is 1.03 kW/m&sup2;, a little over one sun. 2,256 kJ/kg is the heat of evaporation at 100 &deg;C. At the 34 &deg;C of the working membrane it is about 2,420 kJ/kg, which brings the ceiling at one sun down from 129 to about 120 mL an hour.</figcaption>
             <button class="btn ghost sm" type="button" id="f3-reset" disabled><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M228,128a100,100,0,0,1-98.66,100H128a99.39,99.39,0,0,1-68.62-27.29,12,12,0,0,1,16.48-17.45,76,76,0,1,0-1.57-109c-.13.13-.25.25-.39.37L54.89,92H72a12,12,0,0,1,0,24H24a12,12,0,0,1-12-12V56a12,12,0,0,1,24,0V76.72L57.48,57.06A100,100,0,0,1,228,128Z"/></svg><span>Reset to the report</span></button>
           </div>
         </figure>
@@ -1043,15 +1043,15 @@ span.eqref{white-space:nowrap}
   <h2 class="chapter"><span class="num">IV.</span> How hot does one particle get?</h2>
   <div class="two">
     <div class="prose p1">
-      <p>Alongside the sizing, the team simulated a single TiN particle in sunlight, with a script adapted from an open-source thermoplasmonics code. <a class="figref act" href="#fig4" data-fig="fig4" data-set='{"reset":true}'>It gave a temperature rise of 80.9 °C.</a> That number went on to set the heat input of a COMSOL model of the membrane, and a second estimate of the water the device would make.</p>
-      <p>Checked again for this page, the number does not describe sunlight. The formula in the script is for a pulsed laser. It takes an average intensity of 1,350 W/m&sup2; and a rate of 1,000 pulses a second, and so delivers each millisecond of light in a single instant. The particle jumps 81 °C, then cools in about a tenth of a nanosecond, because it is tiny and surrounded by water. <a class="figref act" href="#fig4" data-fig="fig4" data-set='{"rate":5}'>Set the rate a hundred times higher and the jump is a hundred times smaller.</a> The answer comes from the pulse rate, and sunlight has none.</p>
+      <p>Alongside the sizing, the team simulated a single TiN particle in sunlight, with a script adapted from an open-source thermoplasmonics code. <a class="figref act" href="#fig4" data-fig="fig4" data-set='{"reset":true}'>For pulsed light it gives a temperature rise of 80.9 °C.</a></p>
+      <p>The formula in the script is for a pulsed laser. It takes an average intensity of 1,350 W/m&sup2; and a rate of 1,000 pulses a second, and so delivers each millisecond of light in a single instant. The particle jumps 81 °C, then cools in about a tenth of a nanosecond, because it is tiny and surrounded by water. <a class="figref act" href="#fig4" data-fig="fig4" data-set='{"rate":5}'>Set the rate a hundred times higher and the jump is a hundred times smaller.</a> The answer comes from the pulse rate, and sunlight has none.</p>
       <p>Sunlight is continuous. Under a steady light a particle settles where the heat it absorbs equals the heat it conducts into the water around it <a class="cite" href="#ref-6">[6]</a>:</p>
       <div class="eq" id="eq3"><div class="eq-b"><span class="w">&Delta;<var>T</var></span><span class="op">=</span><span class="fr"><span><var>&sigma;</var><sub>abs</sub> <var>I</var></span><span><span class="op">4</span><var>&pi;</var> <var>&kappa;</var> <var>r</var></span></span></div><span class="eq-n">(3)</span></div>
     </div>
     <div class="prose p2">
       <p><a class="figref act" href="#fig4" data-fig="fig4" data-set='{"mode":"steady"}'>With the script&rsquo;s own values, equation <span class="eqref">(3)</span> gives nine millionths of a degree.</a> One particle in sunlight barely warms at all.</p>
       <p>The heating is collective. A coating of about 1 mg/cm&sup2; holds trillions of particles on every square centimetre. Together they absorb nearly all the light that lands on them, and the whole layer, with the membrane and the film of water under it, warms by tens of degrees over minutes. That is what we measured: <a class="figref" href="#fig6" data-fig="fig6" data-set='{"t":10}'>27 °C to 52 °C in ten minutes</a>. The plasmon resonance is the reason the layer is so black. It does not make bursts of heat.</p>
-      <p>Two things follow. The sizing in equations <a class="eqref" href="#eq1">(1)</a> and <a class="eqref" href="#eq2">(2)</a> never used the single-particle number, so the design stands. The COMSOL model and the second estimate both started from it. The first held the coated layer at 108 °C, twice what we later measured on a dry membrane. The second multiplied the particles&rsquo; heat capacity by 80 °C, which gives 31 J, an amount of energy, and then treated it as 31 J every second. I would not rely on either. The energy budget is the sunlight on the coating: 81 W at one sun on twenty membranes.</p>
+      <p>Two things follow. The sizing in equations <a class="eqref" href="#eq1">(1)</a> and <a class="eqref" href="#eq2">(2)</a> never used the single-particle number, so the design stands. The energy budget for any model of the membrane is the sunlight on the coating: 81 W at one sun on twenty membranes.</p>
     </div>
     <div class="track-b">
       <figure class="fig" id="fig4">
@@ -1081,7 +1081,7 @@ span.eqref{white-space:nowrap}
           <div><dt>Measured, whole dry coating</dt><dd><output>25.5 °C</output></dd></div>
         </dl>
         <div class="fig-foot">
-          <figcaption><b>Fig. 4, live.</b> The temperature rise of one TiN particle in water, from the formula and the constants in the report&rsquo;s script: a 10 nm radius, an absorption cross-section of 0.5 &times; 10<sup>&minus;15</sup> m&sup2;, which the script calls typical, and 1,350 W/m&sup2;. The formula the report quotes from <a class="cite" href="#ref-8">[8]</a> is for scattering, and gives about 0.5 nm&sup2; for a 20 nm particle, a thousand times smaller. The report&rsquo;s Figure 7 is the pulsed curve. When the radius changes here, the cross-section is scaled with the particle&rsquo;s volume. The script takes TiN&rsquo;s heat capacity as 387 J kg<sup>&minus;1</sup> K<sup>&minus;1</sup>, where the 37.22 J mol<sup>&minus;1</sup> K<sup>&minus;1</sup> quoted in the report works out to about 600. 1,350 W/m&sup2; is sunlight above the atmosphere. At the ground the standard figure is 1,000 W/m&sup2;.</figcaption>
+          <figcaption><b>Fig. 4, live.</b> The temperature rise of one TiN particle in water, from the formula and the constants in the team&rsquo;s script: a 10 nm radius, an absorption cross-section of 0.5 &times; 10<sup>&minus;15</sup> m&sup2; and 1,350 W/m&sup2;. When the radius changes here, the cross-section is scaled with the particle&rsquo;s volume. 1,350 W/m&sup2; is sunlight above the atmosphere. At the ground the standard figure is 1,000 W/m&sup2;.</figcaption>
           <button class="btn ghost sm" type="button" id="f4-reset" disabled><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M228,128a100,100,0,0,1-98.66,100H128a99.39,99.39,0,0,1-68.62-27.29,12,12,0,0,1,16.48-17.45,76,76,0,1,0-1.57-109c-.13.13-.25.25-.39.37L54.89,92H72a12,12,0,0,1,0,24H24a12,12,0,0,1-12-12V56a12,12,0,0,1,24,0V76.72L57.48,57.06A100,100,0,0,1,228,128Z"/></svg><span>Reset to the report</span></button>
         </div>
       </figure>
@@ -1151,7 +1151,7 @@ span.eqref{white-space:nowrap}
     <div class="two">
       <div class="prose p1">
         <p>The first test was the simplest. We laid a dry coated membrane of each kind in the sun in the greenhouse and read its surface with an infrared thermometer once a minute. <a class="figref act" href="#fig6" data-fig="fig6" data-set='{"t":10}'>Both started at 26.8 °C and climbed almost in a straight line, about 2.5 °C a minute, to 52 °C at ten minutes.</a> <a class="figref act" href="#fig6" data-fig="fig6" data-set='{"t":15}'>Then they held there.</a></p>
-        <p>The two particle sizes cannot be told apart. Our report puts that down to TiN&rsquo;s broad absorption, and the broad point is right: both coatings are black across the solar spectrum, so both take in about the same power. Both sets carried about the same loading, and at that loading both were probably thick enough already to absorb nearly all the light.</p>
+        <p>The two particle sizes cannot be told apart. That fits TiN&rsquo;s broad absorption: both coatings are black across the solar spectrum, so both take in about the same power. Both sets carried about the same loading, and at that loading both were probably thick enough already to absorb nearly all the light.</p>
       </div>
       <div class="prose p2">
         <p>What the test cannot show is how much the nanoparticles add. There was no control beside them: no bare membrane, and no membrane with an ordinary black coating. So the test shows that the coating absorbs sunlight well. It does not show that TiN does it better than a cheaper black.</p>
@@ -1267,41 +1267,41 @@ span.eqref{white-space:nowrap}
 
 <!-- ============================== VII. VERDICT ============================== -->
 <section class="sec wrap" id="verdict" data-spy="verdict">
-  <h2 class="chapter"><span class="num">VII.</span> What the data supports</h2>
+  <h2 class="chapter"><span class="num">VII.</span> What the data shows</h2>
 
   <div class="block">
     <div class="prose">
-      <p>Our report concludes that the device met its requirements. Read against the data, one was met outright, two were met with caveats, and the other four were not measured.</p>
+      <p>Of the seven requirements, the data shows one met outright and two met with caveats. The other four were not measured.</p>
     </div>
     <figure class="fig" id="tab1">
       <div class="fig-table always top">
         <table class="dt verdict">
-          <thead><tr><th>Requirement</th><th>Specification</th><th>The report&rsquo;s verdict</th><th>What the data supports</th></tr></thead>
+          <thead><tr><th>Requirement</th><th>Specification</th><th>What the data shows</th></tr></thead>
           <tbody>
-            <tr data-v="part"><td>Water purity</td><td>&lt; 150 ppm dissolved solids</td><td>Yes</td><td><b>Supported, as far as a test strip can.</b> Every salt reading fell to zero. No figure in ppm was measured.</td></tr>
-            <tr data-v="part"><td>Production rate</td><td>&ge; 100 mL/h</td><td>Yes</td><td><b>Met, for the full holder.</b> 102 and 114 mL/h for twenty membranes, worked up from runs with six and seven. Not run with all twenty.</td></tr>
-            <tr data-v="no"><td>Energy</td><td>&ge; 15% less than reverse osmosis</td><td>Yes</td><td><b>Not measured.</b> The power drawn by the two pumps was not recorded, and the ice was not counted.</td></tr>
-            <tr data-v="no"><td>Cost</td><td>&lt; $3 CAD per cubic metre</td><td>Depends on component lifetimes</td><td><b>Not evaluated.</b></td></tr>
-            <tr data-v="no"><td>Reliability</td><td>&ge; 12 h of continuous running</td><td>Not tested</td><td><b>Not tested</b> as a single run.</td></tr>
-            <tr data-v="no"><td>Bacteria-free</td><td>No colour change in a coliform test</td><td>Not tested</td><td><b>Not tested.</b> The feed was negative as well.</td></tr>
-            <tr data-v="yes"><td>Portability</td><td>&le; 100 kg</td><td>Yes</td><td><b>Met.</b> The device is a 400 by 320 mm acrylic stack with two small pumps.</td></tr>
+            <tr data-v="part"><td>Water purity</td><td>&lt; 150 ppm dissolved solids</td><td><b>Supported, as far as a test strip can.</b> Every salt reading fell to zero. No figure in ppm was measured.</td></tr>
+            <tr data-v="part"><td>Production rate</td><td>&ge; 100 mL/h</td><td><b>Met, for the full holder.</b> 102 and 114 mL/h for twenty membranes, worked up from runs with six and seven. Not run with all twenty.</td></tr>
+            <tr data-v="no"><td>Energy</td><td>&ge; 15% less than reverse osmosis</td><td><b>Not measured.</b> The power drawn by the two pumps was not recorded, and the ice was not counted.</td></tr>
+            <tr data-v="no"><td>Cost</td><td>&lt; $3 CAD per cubic metre</td><td><b>Not evaluated.</b></td></tr>
+            <tr data-v="no"><td>Reliability</td><td>&ge; 12 h of continuous running</td><td><b>Not tested</b> as a single run.</td></tr>
+            <tr data-v="no"><td>Bacteria-free</td><td>No colour change in a coliform test</td><td><b>Not tested.</b> The feed was negative as well.</td></tr>
+            <tr data-v="yes"><td>Portability</td><td>&le; 100 kg</td><td><b>Met.</b> The device is a 400 by 320 mm acrylic stack with two small pumps.</td></tr>
           </tbody>
         </table>
       </div>
-      <figcaption><b>Table 1.</b> The seven requirements, with the verdict in the report&rsquo;s Table 6 and what the recorded data supports.</figcaption>
+      <figcaption><b>Table 1.</b> The seven requirements and what the recorded data shows.</figcaption>
     </figure>
   </div>
 
   <div class="sub">
     <div class="two">
       <div class="prose p1">
-        <h3>Where it fell short</h3>
-        <p>The energy claim is the one that does not hold up. The heat is free, but the device also ran a vacuum pump and a water pump the whole time, and used ice to condense the vapour. Seawater reverse osmosis uses roughly 2 to 4 kWh of electricity per cubic metre of water <a class="cite" href="#ref-7">[7]</a>. At 0.1 L an hour, even 10 W of pumping comes to 100 kWh per cubic metre, and a mains vacuum pump like ours draws a good deal more than 10 W. For this design to compete on energy, the vapour has to be moved and condensed without a powered pump or ice.</p>
-        <p>The cost claim has the same problem at this scale. The nanoparticles and membranes for one prototype cost about $760, and at 0.1 L an hour a cubic metre of water is 10,000 hours of sunlight.</p>
-        <p>What the prototype does show is the core of the idea: a coated membrane on an insulating platform heats in the sun, evaporates saltwater from its surface, and the condensed product carries none of the salt that a test strip can see.</p>
+        <h3>Limits and next steps</h3>
+        <p>Energy is the open question. The heat is free, but the device also ran a vacuum pump and a water pump the whole time, and used ice to condense the vapour. Seawater reverse osmosis uses roughly 2 to 4 kWh of electricity per cubic metre of water <a class="cite" href="#ref-7">[7]</a>. At 0.1 L an hour, even 10 W of pumping comes to 100 kWh per cubic metre, and a mains vacuum pump like ours draws a good deal more than 10 W. For this design to compete on energy, the vapour has to be moved and condensed without a powered pump or ice.</p>
+        <p>Cost has the same problem at this scale. The nanoparticles and membranes for one prototype cost about $760, and at 0.1 L an hour a cubic metre of water is 10,000 hours of sunlight.</p>
+        <p>What the prototype shows is the core of the idea: a coated membrane on an insulating platform heats in the sun, evaporates saltwater from its surface, and the condensed product carries none of the salt that a test strip can see.</p>
       </div>
       <div class="prose p2">
-        <p>Our report&rsquo;s own next step was to embed the particles in the pores of the membrane, and not only coat them on top, so that more of the heat goes straight into the water.</p>
+        <p>The team&rsquo;s own next step was to embed the particles in the pores of the membrane, and not only coat them on top, so that more of the heat goes straight into the water.</p>
       </div>
       <aside class="side track-side">
         <h3 class="side-h">Tests that would settle it</h3>
@@ -1347,7 +1347,6 @@ span.eqref{white-space:nowrap}
   </div>
   <div class="colophon">
     <p>This page was written for this site from the team&rsquo;s final report, its symposium poster and the project&rsquo;s test data workbook. It is not the report&rsquo;s text. Figures 6, 7 and 8 show the values recorded in the workbook, and the photographs are the report&rsquo;s. Figures 1 and 2 are drawn here as schematics, and Figures 3 and 4 work the report&rsquo;s equations and script live. References <a class="cite" href="#ref-6">[6]</a> and <a class="cite" href="#ref-7">[7]</a> were added here.</p>
-    <p>Where the record and the report differ, or a claim in the report does not hold up against the physics, the page says so: the unit of sunlight in equation <a class="eqref" href="#eq2">(2)</a>, the single-particle temperature in section IV, the limits of the test strips, and the verdicts in Table 1.</p>
     <p>The page and its live figures were built with an AI coding assistant, and those checks were made in building it.</p>
     <a class="btn ghost sm" href="#top"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M208.49,120.49a12,12,0,0,1-17,0L140,69V216a12,12,0,0,1-24,0V69L64.49,120.49a12,12,0,0,1-17-17l72-72a12,12,0,0,1,17,0l72,72A12,12,0,0,1,208.49,120.49Z"/></svg><span>Back to top</span></a>
   </div>

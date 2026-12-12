@@ -100,6 +100,27 @@ ${type}
       .replaceAll(`<a class="cite" href="#ref-${n}">[${n}]</a>`, `<a class="cite" href="#ref-${n - 1}">[${n - 1}]</a>`)
       .replaceAll(`<li id="ref-${n}"><span class="rn">[${n}]</span>`, `<li id="ref-${n - 1}"><span class="rn">[${n - 1}]</span>`);
   }
+  // Wording of the report's text, brought in line with the model and its figures.
+  const wording = [
+    ['<var>N</var> is used as a proportionality constant so that the output will solve for the parameters <var>S</var>, <var>I</var>, and <var>R</var> as proportions of the population rather than an absolute number of people.',
+      '<var>N</var> divides the product of <var>S</var> and <var>I</var> so that the rate of contact does not depend on the size of the population. The model solves for <var>S</var>, <var>I</var>, and <var>R</var> as numbers of people, and the figures show them as proportions of the population.'],
+    [`(~25 days in <a class="figref" href="#figN" data-fig="figN" data-set='{"sel":2,"day":25}'>Fig. 3</a>).`,
+      `(~35 days in <a class="figref" href="#figN" data-fig="figN" data-set='{"sel":2,"day":35}'>Fig. 3</a>). What sets that point is the fraction of the population infected at the start, <var>I</var><sub>0</sub> divided by <var>N</var>.`],
+    [`shifts from the ~25 days in <a class="figref" href="#figI0" data-fig="figI0" data-set='{"i0":50,"day":25}'>Fig. 1</a>`,
+      `shifts from the ~20 days in <a class="figref" href="#figI0" data-fig="figI0" data-set='{"i0":50,"day":20}'>Fig. 1</a>`],
+    ['the people who are in the incubation period (infected but no symptoms)', 'the people who are in the latent period (infected but not yet infectious)'],
+    ['the people who are in the incubation period, infected but with no symptoms.', 'the people who are in the latent period, infected but not yet infectious.'],
+    ['created for a single ongoing case. In other words', 'created for a single ongoing case in a fully susceptible population. In other words'],
+    ['<dd><b>0.3</b> approximate value for COVID-19</dd>', '<dd><b>0.3</b> the value chosen for this study</dd>'],
+    ['duration of pandemics, and', 'duration of epidemics, and'],
+    ['will create a pandemic and the outlook of the resulting pandemic (if it occurs)', 'will create an epidemic and the outlook of the resulting epidemic (if it occurs)'],
+    ['parameters on pandemic outlook.', 'parameters on epidemic outlook.'],
+    ['Pandemic length is also different', 'Epidemic length is also different'],
+    ['recovery rate are pandemic length,', 'recovery rate are epidemic length,'],
+    ['understanding general pandemic behaviour', 'understanding general epidemic behaviour'],
+    ['Dynamical Systems. The text is the report&rsquo;s. Every figure', 'Dynamical Systems. Every figure'],
+  ];
+  wording.forEach(([find, replacement], k) => { html = replaceOnce(html, find, replacement, `SIR wording ${k + 1}`); });
   write('public/work/sir-model/live/index.html', html);
 }
 

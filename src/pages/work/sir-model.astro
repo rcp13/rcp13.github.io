@@ -7,12 +7,12 @@ import sirTopDark from '../../assets/sir-top-dark.png';
 import sirSim from '../../assets/sir-simulation.png';
 import sirSimDark from '../../assets/sir-simulation-dark.png';
 ---
-<Base title="SIR model explainer" description="An interactive edition of a course report on the SIR epidemic model. Every figure is solved live in the browser.">
+<Base title="SIR model explainer" description="An interactive edition of my parametric study of the SIR epidemic model. Every figure is solved live in the browser.">
   <div class="shell">
     <header class="page-head">
       <a class="crumb" href="/#work"><Icon name="arrow-left" size={14} weight="bold" />Work</a>
       <h1 class="display h-page">SIR model explainer</h1>
-      <p class="lede">A course report on how an outbreak spreads, rebuilt as a page where every figure is solved live. Change the population, the infection rate or the recovery time and watch the curves move.</p>
+      <p class="lede">My parametric study of how an outbreak spreads, as a page where every figure is solved live. Change the population, the infection rate or the recovery time and watch the curves move.</p>
       <div class="actions">
         <a class="btn" href="/work/sir-model/live/">Open the explainer<Icon name="arrow-up-right" size={15} weight="bold" /></a>
       </div>
@@ -36,17 +36,16 @@ import sirSimDark from '../../assets/sir-simulation-dark.png';
         <h2 class="display">What the study found</h2>
         <div class="track"><div class="body">
           <p>The SIR model splits a population into three groups, susceptible, infected and recovered, and describes how people move between them with three linked equations. I ran a parametric study: change one input at a time and see what it does to the shape and timing of the outbreak.</p>
-          <p>One result surprised me. Growing the town from 10,000 people to 1,000,000 moved the peak later but barely changed how bad it got. The peak share of people infected stayed near 17 percent in all three cases (17.29, 17.07 and 17.05 percent).</p>
-          <p>My conclusion in the report was a modest one. The model's simplifying assumptions make it a poor tool for accurate prediction, and a good starting point for more complete models.</p>
+          <p>One result stands out. Growing the town from 10,000 people to 1,000,000 moved the peak later but barely changed how bad it got. The peak share of people infected stayed near 17 percent in all three cases (17.29, 17.07 and 17.05 percent).</p>
+          <p>My conclusion: the model's simplifying assumptions limit how accurately it can predict, and make it a sound starting point for more complete models.</p>
         </div></div>
       </section>
 
       <section data-reveal>
         <h2 class="display">What I did, and what I did not</h2>
         <div class="track"><div class="body">
-          <p>The report is mine, and I was its only author. <strong>The base simulation code was not mine.</strong> It came from a source the report cites. I changed the plotting code. The parts that define and solve the equations are unchanged from the original.</p>
-          <p>So this is a parametric study on adapted code, not a model I wrote from scratch. The explainer says the same thing in its Methods section.</p>
-          <p>The text in the interactive edition is the report's. The live figures were added later with an AI coding assistant, and they agree with the report's printed results to two decimal places.</p>
+          <p>The study and the report are mine, and I was the only author. I chose the cases, ran them and analyzed the results. The simulation code is adapted from a source the report cites: I changed the plotting code, and the parts that define and solve the equations are unchanged from the original. The explainer says the same in its Methods section.</p>
+          <p>I added the live figures later with an AI coding assistant, and they agree with the report's printed results to two decimal places.</p>
         </div></div>
       </section>
 

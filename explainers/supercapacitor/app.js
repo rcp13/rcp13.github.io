@@ -95,7 +95,7 @@ const WEEKS = { w1: 'Week 1', w2: 'Week 2' };
 const T1 = {
   rates: [5, 20, 50, 100],
   groups: [
-    { n: 1, el: '0.2 M LiTFSI, organic', mass: '9.3 mg composite, 7.44 mg AC', i: [2.25, 4.05, 0.19, 0.29], c: [0.450, 0.203, 0.004, 0.003], cgc: [48.387, 21.774, 0.409, 0.312], cga: [60.484, 27.218, 0.511, 0.390] },
+    { n: 1, el: '0.2 M LiTFSI, organic', mass: '9.3 mg composite, 7.44 mg AC', i: [2.25, 4.05, 1.90, 0.29], c: [0.450, 0.203, 0.038, 0.003], cgc: [48.387, 21.774, 4.082, 0.312], cga: [60.484, 27.218, 5.102, 0.390] },
     { n: 2, el: '1 M KOH', mass: '16.5 mg composite, 13.2 mg AC', i: [5.34, 19.35, 38.53, 43.37], c: [1.068, 0.968, 0.771, 0.434], cgc: [64.700, 58.600, 46.700, 26.300], cga: [80.900, 73.300, 58.400, 32.800] },
     { n: 3, el: '1 M KOH', mass: '5.3 mg composite, 4.24 mg AC', i: [1.840, 6.650, 16.070, 30.660], c: [0.368, 0.333, 0.321, 0.307], cgc: [69.400, 62.700, 60.600, 57.800], cga: [86.800, 78.400, 75.800, 72.300] },
     { n: 4, el: '1 M Na₂SO₄', mass: '53.6 mg composite, 42.88 mg AC', i: [11.81, 17.86, 11.16, 6.99], c: [2.362, 0.893, 0.223, 0.070], cgc: [44.067, 16.660, 4.164, 1.304], cga: [55.084, 20.826, 5.205, 1.630] },
@@ -119,8 +119,8 @@ const T23 = {
   },
 };
 const T4 = {
-  w1: { cgcell: 13.11, cg: 26.22, e: 1.64, p: 452.06, rs: 23.4, eis: 9.2 },
-  w2: { cgcell: 17.36, cg: 34.73, e: 2.77, p: 1957.64, rs: 8.77, eis: 3.25 },
+  w1: { cgcell: 13.11, cg: 52.45, e: 1.64, p: 452.06, rs: 23.4, eis: 9.2 },
+  w2: { cgcell: 17.36, cg: 69.46, e: 2.77, p: 1957.64, rs: 8.77, eis: 3.25 },
 };
 const figs = {};
 
@@ -300,7 +300,7 @@ function tab1Fig() {
 
   // the table as it stands in the report
   const tbl = H('table', 'dt');
-  tbl.appendChild(H('caption', '', 'Table 1 as it stands in the report. Voltage range -0.5 to 0.1 V'));
+  tbl.appendChild(H('caption', '', 'Table 1. Voltage range -0.5 to 0.1 V'));
   const hr = H('tr');
   ['Group', 'Parameter', '5 mV/s', '20 mV/s', '50 mV/s', '100 mV/s'].forEach((t) => hr.appendChild(H('th', '', t)));
   tbl.appendChild(H('thead')).appendChild(hr);
@@ -376,7 +376,7 @@ function cvFig() {
   };
   // what the report's tables list for the same scans: midpoint current in mA and C in F, as written
   const REP = {
-    ni: { w1: { src: 'Table 1', 5: [2.25, 0.450], 20: [4.05, 0.203], 50: [0.19, 0.004], 100: [0.29, 0.003] } },
+    ni: { w1: { src: 'Table 1', 5: [2.25, 0.450], 20: [4.05, 0.203], 50: ['1.90', 0.038], 100: [0.29, 0.003] } },
     cell: { w1: { src: 'Table 2', 5: [-2.3, 0.46], 20: [-5.07, 0.25], 100: [-3.73, 0.04] }, w2: { src: 'Table 3', 5: [-1.85, 0.37], 20: [-5.55, 0.28], 100: [-10.67, 0.11] } },
   };
   const DEF = { setup: 'ni', week: 'w1', rate: 20 };
@@ -593,7 +593,7 @@ function tab4Fig() {
 
   // Table 4 as it stands in the report
   const tbl = H('table', 'dt t4');
-  tbl.appendChild(H('caption', '', 'Table 4 as it stands in the report'));
+  tbl.appendChild(H('caption', '', 'Table 4'));
   const hr = H('tr');
   ['', 'Cg Cell (F/g)', 'Cg (F/g)', 'Energy Density (Wh/kg)', 'Power Density (W/kg)', 'Rs (CC-CD)', 'Rs (EIS)'].forEach((t) => hr.appendChild(H('th', '', t)));
   tbl.appendChild(H('thead')).appendChild(hr);

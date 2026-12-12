@@ -14,7 +14,7 @@ import fiberTirDark from '../../assets/fiber-tir-dark.png';
     <header class="page-head">
       <a class="crumb" href="/#work"><Icon name="arrow-left" size={14} weight="bold" />Work</a>
       <h1 class="display h-page">Fiber optic level sensor</h1>
-      <p class="lede">A liquid level sensor built on a lab bench from a plastic optical fiber, an LED and a phototransistor. The explainer is my project report with every figure made live.</p>
+      <p class="lede">A liquid level sensor I designed, built and tested from a plastic optical fiber, an LED and a phototransistor. The explainer is my project report with every figure made live.</p>
       <div class="actions">
         <a class="btn" href="/work/fiber-sensor/live/">Open the explainer<Icon name="arrow-up-right" size={15} weight="bold" /></a>
       </div>
@@ -49,7 +49,7 @@ import fiberTirDark from '../../assets/fiber-tir-dark.png';
       </section>
 
       <section data-reveal>
-        <h2 class="display">What went wrong first</h2>
+        <h2 class="display">How I got it working</h2>
         <div class="track"><div class="body">
           <p>The first test used the stripped fiber with no roughening, and it showed no change in the output voltage at all. I worked out that the smooth fiber was not losing enough light to the water for the circuit to notice. Stripping the jacket leaves the fiber's cladding on, and the cladding holds the light in whether air or water is outside.</p>
           <p>I roughened the bare fiber with sandpaper. The cladding is only about 10 um thick, so the sanding likely went through it in places and roughened the core underneath, where the rough surface sends light out at angles that water lets escape. I tested again, and this time the voltage rose with the water level.</p>
@@ -65,16 +65,16 @@ import fiberTirDark from '../../assets/fiber-tir-dark.png';
       </section>
 
       <section data-reveal>
-        <h2 class="display">What it cannot do</h2>
+        <h2 class="display">Limits, and what I would change</h2>
         <div class="track"><div class="body">
-          <p>The report is as much a critique as a result, and I think that is the honest way to show it.</p>
+          <p>My report tested the sensor's limits as carefully as its result.</p>
           <ul>
             <li>The sensitivity is too low. A millimeter of water changes the output by less than the oscilloscope could show, so each reading had to be an average of five. The receiver circuit is the main limit: on a 1 V supply with a 100 ohm load the phototransistor was saturated, where its output barely follows the light. Next time I would give it a higher supply voltage or a smaller load resistor, so that it stays in its active region.</li>
             <li>Sanding by hand cannot be repeated exactly, so a second fiber would not behave the same way.</li>
             <li>The phototransistor also picks up stray infrared, such as a phone's face scanner.</li>
             <li>I only tested rising water, never falling.</li>
           </ul>
-          <p>My conclusion was that this is a proof of concept. It needs more work before it could be used outside a lab.</p>
+          <p>The sensor is a working proof of concept. The changes above are what it needs before it could be used outside a lab.</p>
         </div></div>
       </section>
 
@@ -82,7 +82,7 @@ import fiberTirDark from '../../assets/fiber-tir-dark.png';
         <h2 class="display">What is mine, and what is not</h2>
         <div class="track"><div class="body">
           <p>I was the only author of the report, and I built and tested the sensor. The parts came from the lab, and the lab supervisor helped me troubleshoot the circuits. Both are credited in the report.</p>
-          <p>In the explainer, the text and the photographs are the report's. The drawings were remade so they can move, and the results chart plots the readings I recorded during the test, five at each water level. Their averages give the report's sensitivity of 0.0973 mV/mm. The live figures were built with an AI coding assistant.</p>
+          <p>In the explainer, the photographs are the report's. The drawings were remade so they can move, and the results chart plots the readings I recorded during the test, five at each water level. Their averages give the report's sensitivity of 0.0973 mV/mm. I built the live figures with an AI coding assistant, from my own reports and data.</p>
           <p><a class="text-link" href="/work/fiber-sensor/live/">Open the explainer<Icon name="arrow-right" size={14} weight="bold" /></a></p>
         </div></div>
       </section>

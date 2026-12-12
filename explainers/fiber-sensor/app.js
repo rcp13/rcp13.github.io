@@ -153,7 +153,7 @@ function heroFig() {
   T(svg, LX, 25, 'LED', { class: 'h-part', 'text-anchor': 'middle' });
   T(svg, RX, 25, 'PT', { class: 'h-part', 'text-anchor': 'middle' });
   T(svg, LX - 36, 19, 'Emitter', { 'text-anchor': 'end' });
-  T(svg, LX - 36, 33, '940 nm LED', { class: 'h-sub', 'text-anchor': 'end' });
+  T(svg, LX - 36, 33, '930 nm LED', { class: 'h-sub', 'text-anchor': 'end' });
   T(svg, RX + 36, 19, 'Receiver');
   T(svg, RX + 36, 33, 'phototransistor', { class: 'h-sub' });
   T(svg, X0 - 10, YZ - 3, 'Zero mark', { 'text-anchor': 'end' });
@@ -455,7 +455,7 @@ function circuitFig() {
   S('path', { class: 'c-part', d: `M${EX - 14} 162H${EX + 14}L${EX} 186Z` }, svg);
   S('line', { class: 'c-wire', x1: EX - 14, x2: EX + 14, y1: 186, y2: 186 }, svg);
   T(svg, EX - 22, 170, 'IF E91A', { class: 'c-lbl', 'text-anchor': 'end' });
-  T(svg, EX - 22, 184, '940 nm LED', { class: 'c-sub', 'text-anchor': 'end' });
+  T(svg, EX - 22, 184, '930 nm LED', { class: 'c-sub', 'text-anchor': 'end' });
   S('path', { class: 'c-wire', d: `M${EX} 186V252` }, svg);
   ground(EX, 252);
   T(svg, EX, 296, 'Emitter', { class: 'c-title', 'text-anchor': 'middle' });

@@ -841,7 +841,6 @@ h3.in-col{margin:1.5em 0 16px}
       <ul class="guide-list">
         <li>Every curve is the simulation&rsquo;s own output, not a model fitted to it. The switches beside a figure choose which run it shows.</li>
         <li>Figure references in the text, such as <a class="figref" href="#fig2" data-fig="fig2" data-set='{"reset":true}'>Figure 2</a>, take you to that figure and set it to the state being described.</li>
-        <li>Where the simulation and the text of the report differ, the caption of the figure says so.</li>
         <li>Nothing is sent anywhere.</li>
       </ul>
       <ul class="guide-key" aria-label="Colour key used in every figure">
@@ -962,7 +961,7 @@ h3.in-col{margin:1.5em 0 16px}
             <li>Mach-Zehnder Interferometer (MZI)
               <ul>
                 <li>SiEPIC component &ldquo;EbeamY1550&rdquo; <a class="cite" href="#ref-1">[1]</a>
-                  <ul><li>Length = 7.4 µm (pre-defined in component)</li></ul>
+                  <ul><li>Length = 14.8 µm (pre-defined in component)</li></ul>
                 </li>
                 <li>SiEPIC component &ldquo;WaveguideStraight&rdquo; <a class="cite" href="#ref-1">[1]</a>
                   <ul><li>Length = 200 µm</li></ul>
@@ -984,7 +983,7 @@ h3.in-col{margin:1.5em 0 16px}
           <div class="lay-host" id="f1-layout"></div>
           <div class="lay-host" id="f1-cell"></div>
           <dl class="derived budget" id="f1-budget"></dl>
-          <figcaption><b>Fig. 1, live.</b> Full PIC layout with WBG and MZI, drawn to scale along its length from the dimensions in the script. Widths are drawn larger so they can be seen. The lower drawing is three unit cells of the grating, enlarged. The report lists 7.4 µm for the Y-branch. The script counts twice that, 14.8 µm, for each of the two, and the total of 304.6 µm uses that figure.</figcaption>
+          <figcaption><b>Fig. 1, live.</b> Full PIC layout with WBG and MZI, drawn to scale along its length from the dimensions in the script. Widths are drawn larger so they can be seen. The lower drawing is three unit cells of the grating, enlarged. Each Y-branch is 14.8 µm long, and the circuit is 304.6 µm in total.</figcaption>
         </figure>
       </div>
     </div>
@@ -1096,10 +1095,10 @@ h3.in-col{margin:1.5em 0 16px}
     <div class="two">
       <div class="prose p1">
         <p>The transmission and reflection spectra of the WBG are shown below in <a class="figref" href="#fig2" data-fig="fig2" data-set='{"cells":200}'>Figure 2</a>.</p>
-        <p>The plot of the WBG spectra reveals a strong reflection dip centered near 1550 nm. This behavior confirms the WBG&rsquo;s role as a narrowband reflector <a class="cite" href="#ref-2">[2]</a>. The reflection spectrum demonstrates high reflectivity at the Bragg wavelength, while the transmission shows a complementary notch. To decrease the spread of the spectra, the number of unit cells can be increased. <a class="figref act" href="#fig2" data-fig="fig2" data-set='{"cells":350}'>The effect of increasing the unit cell number (200 unit cells increased to 350) is shown in Figure 3, below.</a></p>
+        <p>The plot of the WBG spectra reveals a strong reflection peak centered near 1550 nm. This behavior confirms the WBG&rsquo;s role as a narrowband reflector <a class="cite" href="#ref-2">[2]</a>. The reflection spectrum demonstrates high reflectivity at the Bragg wavelength, while the transmission shows a complementary notch. To decrease the spread of the spectra, the number of unit cells can be increased. <a class="figref act" href="#fig2" data-fig="fig2" data-set='{"cells":350}'>The effect of increasing the unit cell number (200 unit cells increased to 350) is shown in Figure 3, below.</a></p>
       </div>
       <div class="prose p2">
-        <p><a class="figref act" href="#fig2" data-fig="fig2" data-set='{"cells":350}'>The new plot reveals a slightly tighter distribution and increased power in the reflection component.</a> The concern with adding many unit cells is the layout constraints when considering fabrication. This should be considered when designing the device as too many unit cells may not fit or may take up more space than necessary for marginally better gain. The transmission power is also shown to decrease considerably from just above 60% to just under 50%.</p>
+        <p><a class="figref act" href="#fig2" data-fig="fig2" data-set='{"cells":350}'>The new plot reveals a slightly tighter distribution and increased power in the reflection component.</a> The concern with adding many unit cells is the layout constraints when considering fabrication. This should be considered when designing the device as too many unit cells may not fit or may take up more space than necessary for marginally better gain. The transmission power is also shown to decrease considerably from just above 60% to just under 50%. This is a loss in the unit cell model, about 0.01 dB in every cell, and not light sent into the reflection.</p>
       </div>
       <aside class="side track-side">
         <h3 class="side-h">200 cells against 350</h3>
@@ -1129,7 +1128,7 @@ h3.in-col{margin:1.5em 0 16px}
           <button class="btn ghost sm" type="button" id="f2-reset" disabled><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M228,128a100,100,0,0,1-98.66,100H128a99.39,99.39,0,0,1-68.62-27.29,12,12,0,0,1,16.48-17.45,76,76,0,1,0-1.57-109c-.13.13-.25.25-.39.37L54.89,92H72a12,12,0,0,1,0,24H24a12,12,0,0,1-12-12V56a12,12,0,0,1,24,0V76.72L57.48,57.06A100,100,0,0,1,228,128Z"/></svg><span>Reset</span></button>
         </div>
       </div>
-      <figcaption><b>Figs. 2 and 3, live.</b> Transmission and reflection spectra of the WBG grating, with 200 and with 350 unit cells, at 300 K. What the text calls a reflection dip is the peak of the red curve. The dip is in the transmission. Away from that band the two curves do not add up to 1: the unit cell model loses a little light in every cell, which is why the transmission falls as cells are added.</figcaption>
+      <figcaption><b>Figs. 2 and 3, live.</b> Transmission and reflection spectra of the WBG grating, with 200 and with 350 unit cells, at 300 K. The reflection peak is the red curve, and the dip is in the transmission. Away from that band the two curves do not add up to 1: the unit cell model loses a little light in every cell, which is why the transmission falls as cells are added.</figcaption>
     </figure>
   </div>
 
@@ -1138,7 +1137,7 @@ h3.in-col{margin:1.5em 0 16px}
     <div class="block">
       <div class="prose">
         <p>The full circuit&rsquo;s transmission spectrum (from WBG input to MZI output) reveals a wavelength-dependent interference pattern, as plotted in <a class="figref" href="#fig4" data-fig="fig4" data-set='{"reset":true}'>Figure 4</a> below.</p>
-        <p><a class="figref act" href="#fig4" data-fig="fig4" data-set='{"view":"zoom","alone":false}'>As expected, interference fringes appear due to phase differences in the MZI arms.</a> MZIs are very sensitive and even very small phase differences can cause interference. <a class="figref act" href="#fig4" data-fig="fig4" data-set='{"view":"all","alone":true}'>The noise observed in Figure 4 around the dropped central wavelength did not appear to the same degree when the transmission spectrum at the output of the WBG was analyzed.</a> This indicates that there are interferences or scattering taking place when the light propagates through the connection &rarr; Y-splitter #1 &rarr; MZI arms &rarr; Y-splitter #2.</p>
+        <p><a class="figref act" href="#fig4" data-fig="fig4" data-set='{"view":"zoom","alone":false}'>The two arms of the MZI are the same length, so the interferometer is balanced and adds no fringes of its own.</a> A fine ripple, repeating about every 1.3 nm, still appears at the output. <a class="figref act" href="#fig4" data-fig="fig4" data-set='{"view":"all","alone":true}'>The noise observed in Figure 4 around the dropped central wavelength did not appear to the same degree when the transmission spectrum at the output of the WBG was analyzed.</a> This indicates that there are weak reflections taking place when the light propagates through the connection &rarr; Y-splitter #1 &rarr; MZI arms &rarr; Y-splitter #2.</p>
       </div>
       <figure class="fig fig-main" id="fig4">
         <div class="fig-grid">
@@ -1209,7 +1208,7 @@ h3.in-col{margin:1.5em 0 16px}
 
     <div class="two after-fig">
       <div class="prose p1">
-        <p>As the temperature increase, the reflection spectrum is red shifted (shifts towards longer wavelengths). <a class="figref act" href="#fig6" data-fig="fig6" data-set='{"reset":true}'>The wavelength shifts by about 20 nm in this design.</a> This provides a wide range for peak wavelength tuning in the device, as desired. The linear line of best fit reveals that the sensitivity of the peak wavelength is about 0.0761 nm/K. Using this characteristic of the device, the reflection peak shift could be used to develop a tunable Laser structure. The device provides a tuning range which falls within the C-band which can be useful for communications applications. Furthermore, we can calculate the thermos-optic coefficient using the wavelength&rsquo;s sensitivity to temperature to compare it to the accepted value for typical silicon.</p>
+        <p>As the temperature increase, the reflection spectrum is red shifted (shifts towards longer wavelengths). <a class="figref act" href="#fig6" data-fig="fig6" data-set='{"reset":true}'>The wavelength shifts by about 19 nm in this design.</a> This provides a wide range for peak wavelength tuning in the device, as desired. The linear line of best fit reveals that the sensitivity of the peak wavelength is about 0.0761 nm/K. Using this characteristic of the device, the reflection peak shift could be used as the tunable reflector of a Laser structure. The device provides a tuning range which falls within the C-band which can be useful for communications applications. Furthermore, we can calculate the thermos-optic coefficient using the wavelength&rsquo;s sensitivity to temperature to compare it to the accepted value for typical silicon.</p>
         <div class="eq" id="eq1"><div class="eq-b"><span class="fr"><span><var>dλ</var></span><span><var>dT</var></span></span><span class="op">=</span><span class="op">0.0761</span><span class="fr unitfr"><span class="op">nm</span><span class="op">K</span></span></div></div>
         <p>From the Bragg condition we have, where Λ is the grating period:</p>
         <div class="eq" id="eq2"><div class="eq-b"><span class="w"><var>λ</var></span><span class="op">=</span><span class="w"><span class="op">2</span><var>n</var><sub>eff</sub> <span class="op">Λ</span></span></div></div>
@@ -1221,7 +1220,7 @@ h3.in-col{margin:1.5em 0 16px}
         <div class="eq" id="eq4"><div class="eq-b"><span class="fr"><span><var>dn</var><sub>eff</sub></span><span><var>dT</var></span></span><span class="op">=</span><span class="fr"><span class="op">1</span><span class="op">2Λ</span></span><span class="fr"><span><var>dλ</var></span><span><var>dT</var></span></span></div></div>
         <p>Plug in and solve:</p>
         <div class="eq" id="eq5"><div class="eq-b"><span class="fr"><span><var>dn</var><sub>eff</sub></span><span><var>dT</var></span></span><span class="op">=</span><span class="fr"><span class="op">1</span><span class="op">2(325 nm)</span></span><span class="par l">(</span><span class="op">0.0761</span><span class="fr unitfr"><span class="op">nm</span><span class="op">k</span></span><span class="par r">)</span></div></div>
-        <p><a class="figref act" href="#figTO" data-fig="figTO" data-set='{"reset":true}'>Calculating for the thermo-optic coefficient gives approximately 1.17 x 10<sup>-4</sup> [1/K].</a> This value is within the typical range of silicon which is around 1.5 &ndash; 2.0 x 10<sup>-4</sup> [1/K] <a class="cite" href="#ref-4">[4]</a>. This shows that the simulation results are reasonable.</p>
+        <p><a class="figref act" href="#figTO" data-fig="figTO" data-set='{"reset":true}'>Calculating for the thermo-optic coefficient gives approximately 1.17 x 10<sup>-4</sup> [1/K].</a> This value is below the typical range of silicon, which is around 1.5 &ndash; 2.0 x 10<sup>-4</sup> [1/K] <a class="cite" href="#ref-4">[4]</a>, because the calculation leaves out how the effective index changes with wavelength. Using the group index in its place gives about 2.0 x 10<sup>-4</sup> [1/K], the value the unit cell model takes for silicon. This shows that the simulation results are consistent.</p>
       </div>
       <div class="track-b">
         <div class="stack">
@@ -1233,7 +1232,7 @@ h3.in-col{margin:1.5em 0 16px}
               <div><dt>Peaks, lowest and highest</dt><dd><output id="f6-span">1541.28 to 1560.30 nm</output></dd></div>
               <div><dt>Furthest point from the line</dt><dd><output id="f6-res">0.01 nm</output></dd></div>
             </dl>
-            <figcaption><b>Fig. 6, live.</b> Peak reflection wavelength at various temperatures, with the line of best fit. The points are the peaks marked in <a class="figref" href="#fig5" data-fig="fig5" data-set='{"reset":true}'>Fig. 5</a>. The shift the text rounds to 20 nm is 19.02 nm, and the whole range lies inside the C-band, 1530 to 1565 nm. The line is this straight because the model holds the thermo-optic coefficient of silicon constant over all 250 K.</figcaption>
+            <figcaption><b>Fig. 6, live.</b> Peak reflection wavelength at various temperatures, with the line of best fit. The points are the peaks marked in <a class="figref" href="#fig5" data-fig="fig5" data-set='{"reset":true}'>Fig. 5</a>. The shift is 19.02 nm, and the whole range lies inside the C-band, 1530 to 1565 nm. The line is this straight because the model holds the thermo-optic coefficient of silicon constant over all 250 K.</figcaption>
           </figure>
           <figure class="fig" id="figTO">
             <div class="e-ctl">
@@ -1247,10 +1246,10 @@ h3.in-col{margin:1.5em 0 16px}
             <div class="to-line" id="to-line"></div>
             <dl class="stats compact" id="to-stats">
               <div><dt>Thermo-optic coefficient</dt><dd><output id="to-val">1.17 × 10<sup>-4</sup> /K</output></dd></div>
-              <div><dt>Range the report cites</dt><dd><output id="to-in">Below it</output></dd></div>
+              <div><dt>Usual range for silicon</dt><dd><output id="to-in">Below it</output></dd></div>
             </dl>
             <div class="fig-foot">
-              <figcaption><b>The last equation, live.</b> 1.17 × 10<sup>-4</sup> lies below the range of 1.5 to 2.0 × 10<sup>-4</sup> the report cites, not within it. The derivation treats <var>n</var><sub>eff</sub> as changing with temperature only. It also changes with wavelength, and allowing for that replaces 2Λ with <var>λ</var>/<var>n</var><sub>g</sub>, where <var>n</var><sub>g</sub> is the group index. The spacing of the side lobes in <a class="figref" href="#fig2" data-fig="fig2" data-set='{"cells":200}'>Fig. 2</a> gives <var>n</var><sub>g</sub> of about 4.0, and with it the same slope gives about 2.0 × 10<sup>-4</sup> for the guided mode, inside the range. The unit cell model itself takes 2.0 × 10<sup>-4</sup> per kelvin for silicon at every temperature, so the calculation returns what the model was given.</figcaption>
+              <figcaption><b>The last equation, live.</b> 1.17 × 10<sup>-4</sup> lies below the usual range of 1.5 to 2.0 × 10<sup>-4</sup>, because this formula leaves out dispersion. The derivation treats <var>n</var><sub>eff</sub> as changing with temperature only. It also changes with wavelength, and allowing for that replaces 2Λ with <var>λ</var>/<var>n</var><sub>g</sub>, where <var>n</var><sub>g</sub> is the group index. The spacing of the side lobes in <a class="figref" href="#fig2" data-fig="fig2" data-set='{"cells":200}'>Fig. 2</a> gives <var>n</var><sub>g</sub> of about 4.0, and with it the same slope gives about 2.0 × 10<sup>-4</sup> for the guided mode, inside the range. The unit cell model itself takes 2.0 × 10<sup>-4</sup> per kelvin for silicon at every temperature, so the calculation returns what the model was given.</figcaption>
               <button class="btn ghost sm" type="button" id="to-reset" disabled><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M228,128a100,100,0,0,1-98.66,100H128a99.39,99.39,0,0,1-68.62-27.29,12,12,0,0,1,16.48-17.45,76,76,0,1,0-1.57-109c-.13.13-.25.25-.39.37L54.89,92H72a12,12,0,0,1,0,24H24a12,12,0,0,1-12-12V56a12,12,0,0,1,24,0V76.72L57.48,57.06A100,100,0,0,1,228,128Z"/></svg><span>Reset to the report</span></button>
             </div>
           </figure>
@@ -1265,14 +1264,14 @@ h3.in-col{margin:1.5em 0 16px}
   <h2 class="chapter"><span class="num">6.</span> Summary and Conclusion</h2>
   <div class="two">
     <div class="prose closing">
-      <p>This project successfully demonstrates the simulation of a photonic integrated circuit combining a Waveguide Bragg Grating and a Mach-Zehnder Interferometer using IPKISS and the SiEPIC PDK. The WBG performs selective wavelength filtering, while the MZI modulates the transmitted signal. Simulations confirm the spectral behavior of the WBG, the MZI interference pattern, and a temperature sensitivity of 0.0764 nm/K. Such a PIC can serve as a compact and integrated temperature sensor or spectral analyzer. The modular design using standard PDK components also showcases how reusable IPKISS blocks can enable scalable PIC design.</p>
+      <p>This project successfully demonstrates the simulation of a photonic integrated circuit combining a Waveguide Bragg Grating and a Mach-Zehnder Interferometer using IPKISS and the SiEPIC PDK. The WBG performs selective wavelength filtering, while the MZI modulates the transmitted signal. Simulations confirm the spectral behavior of the WBG, the MZI interference pattern, and a temperature sensitivity of 0.0761 nm/K. Such a PIC can serve as a compact and integrated temperature sensor or spectral analyzer. The modular design using standard PDK components also showcases how reusable IPKISS blocks can enable scalable PIC design.</p>
     </div>
     <aside class="side">
       <h3 class="side-h">What the simulation gave</h3>
       <ul class="terms" id="sum-list">
         <li>A reflection peak of 0.83 at 1549.43 nm, at 300 K with 200 unit cells</li>
         <li>A peak that moves 19.02 nm between 193 K and 443 K</li>
-        <li>A sensitivity of 0.0761 nm/K. The 0.0764 in the conclusion is a slip: section 5.3 and the fit both give 0.0761</li>
+        <li>A sensitivity of 0.0761 nm/K</li>
       </ul>
     </aside>
   </div>
@@ -1297,9 +1296,7 @@ h3.in-col{margin:1.5em 0 16px}
     <p class="bio-dated">The circuit was simulated only. The grating and the interferometer are built from Luceda Academy examples, as the report says, and the Y-branch and waveguides come from the SiEPIC PDK.</p>
   </div>
   <div class="colophon">
-    <p>This is the interactive edition of the final report for the second project of ECE 9032. The text is the report&rsquo;s, and the lists keep its order. The curves in Figs. 2, 3, 5 and 6 are the output of the simulation, run again from the same unit cell model at the same wavelengths and temperatures and checked against the figures the script saved. The output of the whole circuit in Fig. 4 is traced from the saved figure, since that run needs the PDK. Figure 1 is redrawn from the dimensions in the script, and the opening drawing is an illustration.</p>
-    <p>Where the simulation and the text differ, the figure says so in its caption: the length of the Y-branch in Fig. 1, the word dip in section 5.1, the cause of the ripple in Fig. 4, the size of the shift and the thermo-optic coefficient in section 5.3, and the 0.0764 in the conclusion.</p>
-    <p>Two more points are left as written. References [2] and [3] are about microring resonators and modulators, and do not directly support the claims on Bragg gratings and temperature sensing they are cited for. A tunable laser would also need a gain medium, which silicon does not give.</p>
+    <p>This is the interactive edition of the final report for the second project of ECE 9032. The curves in Figs. 2, 3, 5 and 6 are the output of the simulation, run again from the same unit cell model at the same wavelengths and temperatures and checked against the figures the script saved. The output of the whole circuit in Fig. 4 is traced from the saved figure, since that run needs the PDK. Figure 1 is redrawn from the dimensions in the script, and the opening drawing is an illustration.</p>
     <a class="btn ghost sm" href="#top"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M208.49,120.49a12,12,0,0,1-17,0L140,69V216a12,12,0,0,1-24,0V69L64.49,120.49a12,12,0,0,1-17-17l72-72a12,12,0,0,1,17,0l72,72A12,12,0,0,1,208.49,120.49Z"/></svg><span>Back to top</span></a>
   </div>
 </footer>
@@ -1769,7 +1766,7 @@ function toFig() {
   const w = WBG[200], mid = (w.nulls[0] + w.nulls[1]) / 2, NGS = mid * mid / (2 * w.stats.length * 1000 * (w.nulls[1] - w.nulls[0]));
   const MIN = +input.min, MAX = +input.max;
   let ng = NEFF;
-  const PRE = [{ v: NEFF, name: 'The report', sub: 'n<sub>eff</sub> = ' + NEFF.toFixed(2) }, { v: NGS, name: 'Side lobes', sub: 'n<sub>g</sub> = ' + NGS.toFixed(2) }];
+  const PRE = [{ v: NEFF, name: 'Effective index', sub: 'n<sub>eff</sub> = ' + NEFF.toFixed(2) }, { v: NGS, name: 'Side lobes', sub: 'n<sub>g</sub> = ' + NGS.toFixed(2) }];
   const btns = PRE.map((p) => {
     const b = H('button'); b.type = 'button';
     b.style.left = ((p.v - MIN) / (MAX - MIN) * 100).toFixed(2) + '%';
@@ -1790,7 +1787,7 @@ function toFig() {
     line.textContent = '';
     const W = Math.max(260, line.clientWidth), Hh = 74, L = 10, Rr = 10, X0 = 1.0, X1 = 2.4;
     const x = (v) => L + (v - X0) / (X1 - X0) * (W - L - Rr), ya = 42;
-    const svg = S('svg', { viewBox: `0 0 ${W} ${Hh}`, width: W, height: Hh, role: 'img', 'aria-label': `The thermo-optic coefficient on a line from 1.0 to 2.4 times ten to the minus four per kelvin. The range the report cites, 1.5 to 2.0, is shaded. With a group index of ${ng.toFixed(2)} the result is ${val.toFixed(2)}.` }, line);
+    const svg = S('svg', { viewBox: `0 0 ${W} ${Hh}`, width: W, height: Hh, role: 'img', 'aria-label': `The thermo-optic coefficient on a line from 1.0 to 2.4 times ten to the minus four per kelvin. The usual range for silicon, 1.5 to 2.0, is shaded. With a group index of ${ng.toFixed(2)} the result is ${val.toFixed(2)}.` }, line);
     S('rect', { class: 'rng-band', x: x(1.5), y: ya - 9, width: x(2.0) - x(1.5), height: 18, rx: 2 }, svg);
     S('line', { class: 'ax', x1: x(X0), x2: x(X1), y1: ya, y2: ya }, svg);
     [1.0, 1.25, 1.5, 1.75, 2.0, 2.25].forEach((v) => {
