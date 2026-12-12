@@ -93,7 +93,7 @@ const etaShots = [
             <h3 class="display">Simulating the electrostatic actuator</h3>
             <p>I modelled a four-beam ESA in COMSOL Multiphysics, and got the model to solve by adding an airbox between the nitride and aluminum layers.<span class="ref">454B 2.3</span></p>
             <p>The model stacks 0.3 um of chromium, 0.3 um of nitride, a 3 um air gap and 1.2 um of aluminum. Its mesh came to 161,759 tetrahedra and 1,097,840 degrees of freedom, and seven voltage steps took 22 minutes to solve.<span class="ref">ESA model</span></p>
-            <p>Over those steps the plate moved 1.84E-4 um at most, and the capacitance held at 1.8877 pF. Fig. 3 replays the sweep. At true scale the motion cannot be seen, so the figure can magnify it.<span class="ref">ESA model</span></p>
+            <p>Over those steps the largest displacement in the model was 1.84E-4 um, and the capacitance held at 1.8877 pF. Fig. 3 replays the sweep. At true scale the motion cannot be seen, so the figure can magnify it.<span class="ref">ESA model</span></p>
             <figure class="still">
               <Image src={esaPlot} alt="COMSOL plot of the electrostatic actuator at 0.61 V: the four beams shaded by vertical displacement, zero at their outer ends and largest where they meet the plate" widths={[560, 1120]} sizes="(max-width: 860px) 90vw, 520px" />
               <figcaption class="small"><b>Fig. 2.</b> COMSOL's own plot of the last step, 0.61 V. The colour is displacement in um, on a scale of 1E-4: zero at the beams' outer ends, largest where they meet the plate.</figcaption>
@@ -116,11 +116,11 @@ const etaShots = [
               <label>Voltage <input type="range" name="v" min="0.01" max="0.61" step="0.01" value="0.61" /><output data-out="v"></output></label>
             </div>
             <dl class="read three">
-              <div><dt>Displacement</dt><dd data-out="w"></dd></div>
+              <div><dt>Largest displacement</dt><dd data-out="w"></dd></div>
               <div><dt>Share of the 1 um target</dt><dd data-out="share"></dd></div>
               <div><dt>Capacitance</dt><dd data-out="c"></dd></div>
             </dl>
-            <figcaption class="small"><b>Fig. 3.</b> The ESA sweep from the COMSOL model report. The side view is drawn to the model's dimensions with the vertical scale stretched 70 times, and the shape of the bending beams is an illustration. The seven plotted points and the capacitance are the report's tables. Between points the figure follows the square law they sit on.</figcaption>
+            <figcaption class="small"><b>Fig. 3.</b> The ESA sweep from the COMSOL model report. The side view is drawn to the model's dimensions with the vertical scale stretched 70 times. In the model the solid mechanics was applied to the four beams and not to the plate, so only the beams deflect, as in Fig. 2, and the plate stays where it is drawn. The curve of the beams is an illustration. The seven plotted points and the capacitance are the report's tables. Between points the figure follows the square law they sit on.</figcaption>
           </figure>
         </div>
 
@@ -657,7 +657,7 @@ const etaShots = [
         var out = function (k) { return root.querySelector('[data-out=' + k + ']'); };
         var mag = 5000, sx = .4, sz = 28, X = function (u) { return 40 + (u + 300) * sx; }, Z = function (z) { return 196 - sz * z; };
         var top = Z(4.8), bot = Z(3.6);
-        var g = '<svg class="draw" viewBox="0 0 640 226" role="img" aria-label="Side view of the electrostatic actuator model">';
+        var g = '<svg class="draw" viewBox="0 0 640 226" role="img" aria-label="Side view of the electrostatic actuator model: the two beams bend down toward the plate, which stays still">';
         g += '<path class="dim" d="M' + X(-300) + ' 26v8M' + X(0) + ' 26v8M' + X(800) + ' 26v8M' + X(1100) + ' 26v8M' + X(-300) + ' 30H' + X(1100) + '"/>';
         g += '<text class="faint" x="' + X(-150) + '" y="20" text-anchor="middle">Beam, 300 um</text><text class="faint" x="' + X(400) + '" y="20" text-anchor="middle">Plate, 800 um</text><text class="faint" x="' + X(950) + '" y="20" text-anchor="middle">Beam, 300 um</text>';
         g += '<rect class="air" x="' + X(-300) + '" y="' + Z(3.6) + '" width="' + (1400 * sx) + '" height="' + (3 * sz) + '"/>';
@@ -665,27 +665,28 @@ const etaShots = [
         g += '<rect class="sin" x="' + X(0) + '" y="' + Z(.6) + '" width="' + (800 * sx) + '" height="' + (.3 * sz) + '"/>';
         g += '<rect class="cr" x="' + X(0) + '" y="' + Z(.3) + '" width="' + (800 * sx) + '" height="' + (.3 * sz) + '"/>';
         g += '<line class="base" x1="24" x2="616" y1="' + Z(0) + '" y2="' + Z(0) + '"/>';
+        g += '<rect class="al" x="' + X(0) + '" y="' + top + '" width="' + (800 * sx) + '" height="' + (bot - top) + '"/>';
         g += '<path class="al" data-al d=""/>';
         g += '<line class="fixed" x1="' + X(-300) + '" x2="' + X(-300) + '" y1="' + (top - 6) + '" y2="' + (bot + 6) + '"/><line class="fixed" x1="' + X(1100) + '" x2="' + X(1100) + '" y1="' + (top - 6) + '" y2="' + (bot + 6) + '"/>';
         g += '<text class="faint" x="' + (X(-300) + 8) + '" y="' + (bot + 46) + '">Fixed end</text><text class="faint" x="' + (X(1100) - 8) + '" y="' + (bot + 46) + '" text-anchor="end">Fixed end</text>';
-        g += '<text data-lab x="' + X(400) + '" y="0" text-anchor="middle" style="fill: var(--surface); font-weight: 600">Aluminum, 1.2 um</text>';
+        g += '<text x="' + X(400) + '" y="' + f((top + bot) / 2 + 4, 1) + '" text-anchor="middle" style="fill: var(--surface); font-weight: 600">Aluminum, 1.2 um</text>';
         g += '<text x="' + X(400) + '" y="' + (Z(1.5) + 4) + '" text-anchor="middle">Air gap, 3 um</text>';
         g += '<text x="' + X(400) + '" y="' + (Z(0) + 19) + '" text-anchor="middle">Nitride, 0.3 um, over chromium, 0.3 um</text>';
         drawEl.innerHTML = g + '</svg>';
-        var al = drawEl.querySelector('[data-al]'), lab = drawEl.querySelector('[data-lab]');
-        function shape(D) {
-          var up = [], dn = [], n = 14, k, s, x;
-          for (k = 0; k <= n; k++) { s = k / n; x = X(-300) + 300 * sx * s; up.push([x, D * (3 * s * s - 2 * s * s * s)]); }
-          for (k = 0; k <= n; k++) { s = 1 - k / n; x = X(800) + 300 * sx * (1 - s); up.push([x, D * (3 * s * s - 2 * s * s * s)]); }
-          var p = '';
-          up.forEach(function (q, i) { p += (i ? 'L' : 'M') + f(q[0], 1) + ' ' + f(top + q[1], 2); });
-          for (k = up.length - 1; k >= 0; k--) p += 'L' + f(up[k][0], 1) + ' ' + f(bot + up[k][1], 2);
+        var al = drawEl.querySelector('[data-al]');
+        // Only the beams deflect, as in the model's own plot (Fig. 2): each is held at its outer end and
+        // moves most where it meets the plate. The curve between is a cantilever's, as an illustration.
+        function beam(x0, dir, D) {
+          var q = [], n = 14, k, s, p = '';
+          for (k = 0; k <= n; k++) { s = k / n; q.push([x0 + dir * 300 * sx * s, D * s * s * (6 - 4 * s + s * s) / 3]); }
+          q.forEach(function (c, i) { p += (i ? 'L' : 'M') + f(c[0], 1) + ' ' + f(top + c[1], 2); });
+          for (k = n; k >= 0; k--) p += 'L' + f(q[k][0], 1) + ' ' + f(bot + q[k][1], 2);
           return p + 'Z';
         }
+        function shape(D) { return beam(X(-300), 1, D) + beam(X(1100), -1, D); }
         function up() {
           var v = +iV.value, wv = at(ESA_W, ESA_K, v, .01, .1), D = wv * mag * sz;
           al.setAttribute('d', shape(D));
-          lab.setAttribute('y', f((top + bot) / 2 + 4 + D, 2));
           chartEl.innerHTML = sweepChart({ label: 'Simulated ESA displacement against voltage', xmax: .7, ymax: 2, xt: [0, .1, .2, .3, .4, .5, .6, .7], yt: [0, .5, 1, 1.5, 2], yl: 'Displacement toward the electrode, 1E-4 um', pts: ESA_W.map(function (q, i) { return [.01 + .1 * i, q * 1e4]; }), k: ESA_K * 1e4, v: v, val: wv * 1e4, end: '1.84E-4 um at 0.61 V' });
           out('v').textContent = f(v, 2) + ' V';
           var e = wv.toExponential(2).split('e');
