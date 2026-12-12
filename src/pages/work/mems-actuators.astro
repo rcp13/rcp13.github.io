@@ -4,6 +4,11 @@ import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import esaLayout from '../../assets/mems-esa-layout.png';
 import etaLayout from '../../assets/mems-eta-layout.png';
+import totalLayout from '../../assets/mems-total-layout.png';
+import esaPlot from '../../assets/mems-comsol-esa-displacement.png';
+import etaPlot from '../../assets/mems-comsol-eta-temperature.png';
+// The mask geometry, read from the GDS layout file by scripts/mems-mask-data.py.
+import mask from '../../data/mems-mask.json';
 ---
 <Base title="MEMS actuators" description="Electrostatic and electrothermal MEMS actuators: lumped model, COMSOL, mask layout, cleanroom fabrication, electrical test and failure analysis.">
   <div class="shell mems">
@@ -53,17 +58,115 @@ import etaLayout from '../../assets/mems-eta-layout.png';
 
         <div class="track">
           <div class="body">
-            <h3 class="display">Simulation and layout</h3>
-            <p>I modelled a four-beam ESA and an electrothermal actuator (ETA) in COMSOL Multiphysics, and got the ESA model to solve by adding an airbox between the nitride and aluminum layers. The COMSOL ESA used different dimensions from the lumped model: an 800 um square plate on beams 300 um long and 100 um wide.<span class="ref">454B 2.3, 3.2</span></p>
+            <h3 class="display">Simulating the electrostatic actuator</h3>
+            <p>I modelled a four-beam ESA in COMSOL Multiphysics, and got the model to solve by adding an airbox between the nitride and aluminum layers. The COMSOL ESA used different dimensions from the lumped model: an 800 um square plate on beams 300 um long and 100 um wide.<span class="ref">454B 2.3</span></p>
+            <p>The model stacks 0.3 um of chromium, 0.3 um of nitride, a 3 um air gap and 1.2 um of aluminum. Its mesh came to 161,759 tetrahedra and 1,097,840 degrees of freedom, and seven voltage steps took 22 minutes to solve.<span class="ref">ESA model</span></p>
+            <p>Over those steps the plate moved 1.84E-4 um at most, and the capacitance held at 1.8877 pF. Fig. 3 replays the sweep. At true scale the motion cannot be seen, so the figure can magnify it.<span class="ref">ESA model</span></p>
+            <figure class="still">
+              <Image src={esaPlot} alt="COMSOL plot of the electrostatic actuator at 0.61 V: the four beams shaded by vertical displacement, zero at their outer ends and largest where they meet the plate" widths={[560, 1120]} sizes="(max-width: 860px) 90vw, 520px" />
+              <figcaption class="small"><b>Fig. 2.</b> COMSOL's own plot of the last step, 0.61 V. The colour is displacement in um, on a scale of 1E-4: zero at the beams' outer ends, largest where they meet the plate.</figcaption>
+            </figure>
+          </div>
+          <figure class="panel" data-esa>
+            <div class="panel-top">
+              <div class="legend"><span><i class="key dots"></i>COMSOL sweep points</span><span><i class="key"></i>Square law through them</span></div>
+              <button class="btn btn-ghost btn-sm" type="button" data-play>Play</button>
+            </div>
+            <div data-draw></div>
+            <div class="seg" role="group" aria-label="How much the motion is magnified in the drawing">
+              <span class="seg-label">Motion drawn</span>
+              <button type="button" data-mag="1" aria-pressed="false">True scale</button>
+              <button type="button" data-mag="1000" aria-pressed="false">1,000 times larger</button>
+              <button type="button" data-mag="5000" aria-pressed="true">5,000 times larger</button>
+            </div>
+            <div data-chart></div>
+            <div class="ctl">
+              <label>Voltage <input type="range" name="v" min="0.01" max="0.61" step="0.01" value="0.61" /><output data-out="v"></output></label>
+            </div>
+            <dl class="read three">
+              <div><dt>Displacement</dt><dd data-out="w"></dd></div>
+              <div><dt>Share of the 1 um target</dt><dd data-out="share"></dd></div>
+              <div><dt>Capacitance</dt><dd data-out="c"></dd></div>
+            </dl>
+            <figcaption class="small"><b>Fig. 3.</b> The ESA sweep from the COMSOL model report. The side view is drawn to the model's dimensions with the vertical scale stretched 70 times, and the shape of the bending beams is an illustration. The seven plotted points and the capacitance are the report's tables. Between points the figure follows the square law they sit on.</figcaption>
+          </figure>
+        </div>
+
+        <div class="track">
+          <div class="body">
+            <h3 class="display">Simulating the electrothermal actuator</h3>
+            <p>The electrothermal actuator (ETA) is one layer of aluminum, 1.2 um thick: a hot arm 80 um wide and 900 um long beside a cold arm 450 um wide and 600 um long, 50 um apart and joined at the free end. A flexure 80 um wide carries the cold arm back to its anchor.<span class="ref">ETA model</span></p>
+            <p>The model couples three kinds of physics. Current through the aluminum heats it. The heat spreads and leaves by convection, at a heat transfer coefficient of 25,000 W/(m2 K), to surroundings at 293.15 K. Thermal expansion then bends the arms: the narrow hot arm heats and lengthens more than the wide cold arm, so the free end swings toward the cold side.<span class="ref">ETA model</span></p>
+            <p>This model was light, at 123,090 degrees of freedom, and all 15 steps from 0.01 V to 0.71 V solved in 48 seconds. The free end passes the 10 um target between the 0.51 V and 0.56 V steps. At 0.56 V it reads 10.27 um with the hottest point at 561 K, and at 0.71 V it reads 16.51 um and 724 K. Fig. 5 replays the sweep.<span class="ref">ETA model</span></p>
+            <figure class="still">
+              <Image src={etaPlot} alt="COMSOL plot of the electrothermal actuator at 0.61 V shaded by temperature: the hot arm and the flexure near 600 K, the wide cold arm much cooler" widths={[570, 1140]} sizes="(max-width: 860px) 90vw, 520px" />
+              <figcaption class="small"><b>Fig. 4.</b> COMSOL's own temperature plot at 0.61 V, in kelvin. The hot arm and the flexure sit near 600 K, and the wide cold arm stays much cooler.</figcaption>
+            </figure>
+          </div>
+          <figure class="panel" data-eta>
+            <div class="panel-top">
+              <div class="legend"><span><i class="key dots"></i>COMSOL sweep points</span><span><i class="key dashed"></i>Target, 10 um</span></div>
+              <button class="btn btn-ghost btn-sm" type="button" data-play>Play</button>
+            </div>
+            <div data-draw></div>
+            <div data-chart></div>
+            <div class="ctl">
+              <label>Voltage <input type="range" name="v" min="0.01" max="0.71" step="0.01" value="0.71" /><output data-out="v"></output></label>
+            </div>
+            <dl class="read three">
+              <div><dt>Free end displacement</dt><dd data-out="u"></dd></div>
+              <div><dt>Maximum temperature</dt><dd data-out="t"></dd></div>
+              <div><dt>10 um target</dt><dd data-out="goal"></dd></div>
+            </dl>
+            <figcaption class="small"><b>Fig. 5.</b> The ETA sweep from the COMSOL model report, seen from above and drawn to the model's dimensions. The 15 plotted points, the displacement and the maximum temperature are the report's tables, and between points the figure follows the square law they sit on. The bend is drawn 4 times larger than scale and its shape is an illustration. The red tint tracks the maximum temperature and is not the temperature field, and the moving dashes only mark the current's path.</figcaption>
+          </figure>
+        </div>
+
+        <div class="track">
+          <div class="body">
+            <h3 class="display">Layout</h3>
             <p>I then drew 12 mask layouts in LayoutEditor: three ESA and three ETA designs, plus a modified variant of each.<span class="ref">454B 4</span></p>
+            <p>Fig. 7 redraws the mask from the layout file itself. Each ESA is an aluminum plate on two beams, over a chromium electrode covered in nitride. Each ETA is aluminum alone. The sacrificial resist sits under the moving parts, and the aluminum reaches past it to anchor. The 3,350 release holes, each 10 um square, open the aluminum above the resist.<span class="ref">GDS</span></p>
           </div>
           <figure class="panel">
-            <div class="shots">
-              <Image src={esaLayout} alt="Mask layouts of my electrostatic actuator designs and their modified variants" widths={[400, 801]} sizes="(max-width: 860px) 90vw, 340px" />
-              <Image src={etaLayout} alt="Mask layouts of my electrothermal actuator designs and their modified variants" widths={[400, 576]} sizes="(max-width: 860px) 90vw, 280px" />
+            <div class="shots three">
+              <Image class="tall" src={totalLayout} alt="The whole mask in LayoutEditor: six electrostatic actuator layouts above six electrothermal ones, inside a frame" widths={[361]} sizes="(max-width: 860px) 45vw, 210px" />
+              <Image src={esaLayout} alt="Mask layouts of my electrostatic actuator designs and their modified variants" widths={[400, 801]} sizes="(max-width: 860px) 45vw, 230px" />
+              <Image src={etaLayout} alt="Mask layouts of my electrothermal actuator designs and their modified variants" widths={[400, 576]} sizes="(max-width: 860px) 45vw, 230px" />
             </div>
-            <figcaption class="small"><b>Fig. 2.</b> All 12 of my layouts in LayoutEditor: three ESA designs and their modified variants (left), and the same for the ETA (right). These are my designs. The devices fabricated in NE 455B were the class's.</figcaption>
+            <figcaption class="small"><b>Fig. 6.</b> All 12 of my layouts in LayoutEditor: the whole mask (left), the three ESA designs and their modified variants (top right), and the same for the ETA (bottom right). These are my designs. The devices fabricated in NE 455B were the class's.</figcaption>
           </figure>
+        </div>
+
+        <div class="track wide">
+          <figure class="panel" data-mask>
+            <div class="panel-top">
+              <div class="chips" role="group" aria-label="Mask layers">
+                <button type="button" class="chip" data-layer="cr" aria-pressed="true"><i class="sw cr"></i>Chromium electrode</button>
+                <button type="button" class="chip" data-layer="sin" aria-pressed="true"><i class="sw sin"></i>Nitride</button>
+                <button type="button" class="chip" data-layer="resist" aria-pressed="true"><i class="sw resist"></i>Sacrificial resist</button>
+                <button type="button" class="chip" data-layer="al" aria-pressed="true"><i class="sw al"></i>Aluminum</button>
+              </div>
+              <button class="btn btn-ghost btn-sm" type="button" data-build>Replay the build</button>
+            </div>
+            <div class="mask-grid">
+              <div class="mask-die">
+                <div data-die></div>
+                <p class="small">The whole mask. Pick a device.</p>
+              </div>
+              <div class="mask-detail" data-detail></div>
+              <div class="mask-side">
+                <div class="mask-pick">
+                  <button class="btn btn-ghost btn-sm" type="button" data-step="-1" aria-label="Previous device"><Icon name="arrow-left" size={14} weight="bold" /></button>
+                  <p class="mask-name display" data-out="name" aria-live="polite"></p>
+                  <button class="btn btn-ghost btn-sm" type="button" data-step="1" aria-label="Next device"><Icon name="arrow-right" size={14} weight="bold" /></button>
+                </div>
+                <dl class="mask-facts" data-out="facts"></dl>
+              </div>
+            </div>
+            <figcaption class="small"><b>Fig. 7.</b> My mask, redrawn from the polygons in the GDS layout file: 12 devices inside a 4 mm by 8 mm frame. Pick a device, switch layers on and off, or replay the build in process order. The sizes and hole counts are read from the file. The file numbers its layers without naming them, so the layer names here follow the process order, and the lettering on the mask is left out.</figcaption>
+          </figure>
+          <script type="application/json" id="mems-mask" is:inline set:html={JSON.stringify(mask)}></script>
         </div>
 
         <div class="track">
@@ -107,7 +210,7 @@ import etaLayout from '../../assets/mems-eta-layout.png';
           <figure class="panel">
             <div class="panel-top"><div class="legend"><span><i class="key"></i>Measured</span><span><i class="key dashed"></i>Expected up-state</span></div></div>
             <div data-fig="cv"></div>
-            <figcaption class="small"><b>Fig. 3.</b> The capacitance-voltage sweep on the fabricated ESA, NE 455B report Table 2. A moving plate would raise the capacitance as it is pulled down. This one read 1.15 pF at every step, close to the 1.06 pF expected with the plate up, so the device was intact but could not move. The device tested was a two-beam layout, not the four-beam design of the lumped model, so the 4.68 V above is not its pull-in voltage.</figcaption>
+            <figcaption class="small"><b>Fig. 8.</b> The capacitance-voltage sweep on the fabricated ESA, NE 455B report Table 2. A moving plate would raise the capacitance as it is pulled down. This one read 1.15 pF at every step, close to the 1.06 pF expected with the plate up, so the device was intact but could not move. The device tested was a two-beam layout, not the four-beam design of the lumped model, so the 4.68 V above is not its pull-in voltage.</figcaption>
           </figure>
         </div>
       </section>
@@ -143,6 +246,9 @@ import etaLayout from '../../assets/mems-eta-layout.png';
           <ul>
             <li><span class="ref lead">454B</span> NE 454B Nano-instrumentation Laboratory 1, final report, Fall 2023, single author. Sections 2.2 (lumped model), 2.3 and 3.2 (COMSOL), 4 (layouts).</li>
             <li><span class="ref lead">455B</span> NE 455B Nano-instrumentation Laboratory 2, final report, Winter 2024, team of three. Sections 2.1 to 2.4, Tables 1 to 3, section 4.</li>
+            <li><span class="ref lead">ESA model</span> Lab 2 ESA Simulation, COMSOL 5.3 model report, 16 November 2023. Parameters, mesh statistics, study settings, Tables 1 to 3 and the displacement plot.</li>
+            <li><span class="ref lead">ETA model</span> Lab 2 ETA Simulation, COMSOL 5.3 model report, 16 November 2023. Parameters, heat flux settings, Study 2, the displacement and temperature tables and the temperature plot.</li>
+            <li><span class="ref lead">GDS</span> NE 454B Lab 3 final layouts, the GDS file of the mask.</li>
           </ul>
           <p class="small">The reports themselves are coursework and are not posted. The numbers on this page are quoted from them. The live figures were built with an AI coding assistant.</p>
         </div></div>
@@ -203,6 +309,105 @@ import etaLayout from '../../assets/mems-eta-layout.png';
 
     .mems .shots { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; align-items: start; }
     .mems .shots img { width: 100%; height: auto; border-radius: var(--r-s); background: #000; }
+    /* Three screenshots: the whole mask down the left, the two close-ups stacked beside it. */
+    .mems .shots.three { grid-template-columns: 1fr 1.03fr; }
+    .mems .shots.three .tall { grid-row: span 2; }
+
+    /* COMSOL's own plots keep their white ground in both themes, as a photograph would. */
+    .mems .still { margin: .5em 0 0; }
+    .mems .still img { display: block; width: 100%; height: auto; border-radius: var(--r-s); border: 1px solid var(--rule); background: #fff; }
+
+    /* The layer colours of the mask and the cross-sections. They reuse the page's own colours. */
+    .mems { --m-cr: var(--ink-3); --m-sin: var(--r); --m-pr: var(--i); --m-al: var(--s); }
+    .mems .track.wide { grid-template-columns: minmax(0, 1fr); }
+    .mems .panel svg.icon { display: inline-block; width: 14px; height: 14px; flex: none; }
+    .mems .key.dots { width: 9px; height: 9px; border: 0; border-radius: 50%; background: var(--s); }
+    .mems .read.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .mems .read.three dd { font-size: 24px; }
+
+    .mems .draw text { font: 500 13px/1 var(--f-display); fill: var(--ink-2); }
+    .mems .draw .faint { fill: var(--ink-3); }
+    .mems .draw .dim { stroke: var(--ink-3); stroke-width: 1; fill: none; }
+    .mems .draw .ghost { fill: none; stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 3 4; }
+    .mems .draw .al { fill: var(--m-al); fill-opacity: .82; stroke: var(--m-al); stroke-width: 1; stroke-linejoin: round; }
+    .mems .draw .cr { fill: var(--m-cr); }
+    .mems .draw .sin { fill: var(--m-sin); fill-opacity: .6; }
+    .mems .draw .air { fill: none; stroke: var(--rule-2); stroke-width: 1; stroke-dasharray: 2 4; }
+    .mems .draw .base { stroke: var(--rule-2); stroke-width: 1; }
+    .mems .draw .fixed { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+    .mems .draw .metal { fill: var(--ink-3); fill-opacity: .2; stroke: var(--ink-3); stroke-width: 1.25; stroke-linejoin: round; }
+    .mems .draw .heat { fill: var(--i); stroke: none; }
+    .mems .draw .pad { fill: var(--ink-3); fill-opacity: .3; stroke: var(--ink-3); stroke-width: 1; }
+    .mems .draw .flow { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 2 9; stroke-linecap: round; stroke-linejoin: round; opacity: .55; }
+    .mems .draw .flow.run { animation: mems-flow 1.1s linear infinite; }
+    @keyframes mems-flow { to { stroke-dashoffset: -22; } }
+    .mems .draw .mark { stroke: var(--ink); stroke-width: 1.25; fill: none; }
+    .mems .plot .pt { fill: var(--surface); stroke: var(--s); stroke-width: 1.75; }
+    .mems .plot .target { stroke: var(--ink-3); stroke-width: 1.5; stroke-dasharray: 5 5; }
+
+    .mems .seg { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 12px; font: 500 13px/1.2 var(--f-display); color: var(--ink-2); }
+    .mems .seg-label { margin-right: 4px; }
+    .mems .seg button, .mems .chip { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--rule-2); background: transparent; color: var(--ink-2); font: 500 13px/1 var(--f-display); cursor: pointer; white-space: nowrap; transition: border-color .2s, background-color .2s, color .2s, opacity .2s; }
+    .mems .seg button:hover, .mems .chip:hover { border-color: var(--ink); color: var(--ink); }
+    .mems .seg button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+    .mems .chip[aria-pressed='true'] { color: var(--ink); border-color: var(--ink-3); }
+    .mems .chip[aria-pressed='false'] .sw { opacity: .25; }
+    .mems .chip:disabled { opacity: .4; cursor: default; border-color: var(--rule); color: var(--ink-3); }
+    .mems .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .mems .sw { width: 12px; height: 12px; border-radius: 3px; flex: none; border: 1.5px solid currentColor; }
+    .mems .sw.cr { color: var(--m-cr); background: var(--m-cr); }
+    .mems .sw.sin { color: var(--m-sin); background: color-mix(in srgb, var(--m-sin) 45%, transparent); }
+    .mems .sw.resist { color: var(--m-pr); background: repeating-linear-gradient(45deg, var(--m-pr) 0 1.5px, transparent 1.5px 4px); }
+    .mems .sw.al { color: var(--m-al); background: color-mix(in srgb, var(--m-al) 45%, transparent); }
+
+    .mems .mask-grid { display: grid; grid-template-columns: minmax(150px, 210px) minmax(0, 1fr) minmax(200px, 280px); gap: clamp(16px, 2.6vw, 36px); align-items: start; margin-top: 6px; }
+    .mems .mask-die .small { margin-top: 8px; color: var(--ink-3); }
+    .mems .mask-die svg, .mems .mask-detail svg { background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r-s); overflow: hidden; }
+    .mems .mask-die .frame { fill: var(--rule-2); opacity: .55; }
+    .mems .mask-die .dev { cursor: pointer; outline: none; }
+    .mems .mask-die .dev .hit { fill: transparent; stroke: transparent; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+    .mems .mask-die .dev .o-pr { fill: var(--m-pr); fill-opacity: .16; }
+    .mems .mask-die .dev .o-al { fill: var(--m-al); fill-opacity: .7; }
+    .mems .mask-die .dev text { font: 500 165px/1 var(--f-display); fill: var(--ink-3); text-anchor: middle; }
+    .mems .mask-die .dev:hover .hit, .mems .mask-die .dev:focus-visible .hit { stroke: var(--ink-3); }
+    .mems .mask-die .dev[aria-pressed='true'] .hit { stroke: var(--ink); }
+    .mems .mask-die .dev[aria-pressed='true'] text { fill: var(--ink); }
+    .mems .mask-detail .layer { transition: opacity .5s var(--ease), transform .5s var(--ease); }
+    .mems .mask-detail .layer.off { opacity: 0; transform: translateY(-46px); }
+    .mems .mask-detail .l-cr { fill: var(--m-cr); fill-opacity: .5; stroke: var(--m-cr); }
+    .mems .mask-detail .l-sin { fill: var(--m-sin); fill-opacity: .2; stroke: var(--m-sin); }
+    .mems .mask-detail .l-resist { stroke: var(--m-pr); }
+    .mems .mask-detail .l-al { fill: var(--m-al); fill-opacity: .5; stroke: var(--m-al); }
+    .mems .mask-detail .layer > * { stroke-width: 1.25; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+    .mems .mask-detail .hatch { stroke: var(--m-pr); stroke-width: 2.2; opacity: .7; }
+    .mems .mask-detail .bar { stroke: var(--ink-2); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+    .mems .mask-detail text { font: 500 34px/1 var(--f-display); fill: var(--ink-2); }
+    .mems .mask-side { display: grid; gap: 16px; align-content: start; font-family: var(--f-display); }
+    .mems .mask-pick { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; }
+    .mems .mask-pick .btn { padding: 0; width: 34px; }
+    .mems .mask-name { font-size: 28px; line-height: 1.1; text-align: center; font-variant-numeric: lining-nums; }
+    .mems .mask-facts { display: grid; }
+    .mems .mask-facts div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 10px 0; border-top: 1px solid var(--rule); font-size: 14px; line-height: 1.35; }
+    .mems .mask-facts div:last-child { border-bottom: 1px solid var(--rule); }
+    .mems .mask-facts dt { color: var(--ink-2); }
+    .mems .mask-facts dd { font: 500 13.5px/1.35 var(--f-mono); color: var(--ink); text-align: right; white-space: nowrap; }
+    @media (max-width: 980px) {
+      .mems .mask-grid { grid-template-columns: minmax(130px, 180px) minmax(0, 1fr); }
+      .mems .mask-side { grid-column: 1 / -1; }
+    }
+    @media (max-width: 560px) {
+      .mems .mask-grid { grid-template-columns: 1fr; }
+      .mems .mask-die { max-width: 200px; justify-self: center; }
+      .mems .read.three { grid-template-columns: 1fr; }
+      /* The drawings shrink with the screen, so their lettering is set larger to stay readable. */
+      .mems .draw text { font-size: 18px; }
+      .mems .plot text, .mems .plot .note { font-size: 16px; }
+      .mems .mask-detail text { font-size: 60px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mems .draw .flow.run { animation: none; }
+      .mems .mask-detail .layer { transition: none; }
+    }
 
     .mems .aside { display: grid; gap: 14px; min-width: 0; font-family: var(--f-display); }
     .mems .aside h3 { font: 500 11.5px/1.3 var(--f-display); font-stretch: 108%; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); }
@@ -215,7 +420,7 @@ import etaLayout from '../../assets/mems-eta-layout.png';
     .mems th:last-child, .mems td:last-child { padding-right: 0; }
 
     @media (max-width: 760px) {
-      .mems .shots { grid-template-columns: 1fr; }
+      .mems .shots:not(.three) { grid-template-columns: 1fr; }
       .mems .ctl label { grid-template-columns: minmax(0, 1fr) 4.6em; }
       .mems .ctl label input { grid-column: 1 / -1; grid-row: 2; }
       .mems table.results thead { display: none; }
@@ -229,7 +434,7 @@ import etaLayout from '../../assets/mems-eta-layout.png';
   </style>
 
   <script is:inline>
-    // The two data figures. Every plotted number comes from the report named in the figure's caption.
+    // The live figures. Every plotted number comes from the report or file named in the figure's caption.
     (function () {
       var f = function (v, n) { return Number(v).toFixed(n); };
       function axes(W, H, m, xt, yt, xl, yl) {
@@ -303,8 +508,261 @@ import etaLayout from '../../assets/mems-eta-layout.png';
         el.innerHTML = g + '</svg>';
       }
 
+      // ---- The COMSOL sweeps. The tables are copied from the two model reports. ----
+      var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Runs a range input from its lowest to its highest value, once the figure is in view and on Play.
+      function player(root, input, update, ms) {
+        var btn = root.querySelector('[data-play]'), raf = 0, t0 = 0, lo = +input.min, hi = +input.max;
+        function halt() { if (raf) cancelAnimationFrame(raf); raf = 0; btn.textContent = 'Play'; }
+        function frame(t) {
+          if (!t0) t0 = t;
+          var q = Math.min(1, (t - t0) / ms), e = q < .5 ? 2 * q * q : 1 - Math.pow(2 - 2 * q, 2) / 2;
+          input.value = (lo + (hi - lo) * e).toFixed(2);
+          update();
+          if (q < 1) raf = requestAnimationFrame(frame); else halt();
+        }
+        function play() { if (raf) { halt(); return; } t0 = 0; btn.textContent = 'Pause'; raf = requestAnimationFrame(frame); }
+        btn.addEventListener('click', play);
+        input.addEventListener('input', function () { halt(); update(); });
+        if (!still && 'IntersectionObserver' in window) {
+          var io = new IntersectionObserver(function (es) {
+            es.forEach(function (e) { if (e.isIntersecting) { io.disconnect(); if (!raf) play(); } });
+          }, { threshold: .6 });
+          io.observe(root.querySelector('[data-draw]'));
+        }
+      }
+
+      // A sweep chart: the report's points, the square law through them, and a cursor at the chosen voltage.
+      function sweepChart(o) {
+        var Wd = 640, H = o.h || 230, m = { l: 46, r: 16, t: 26, b: 40 }, w = Wd - m.l - m.r, h = H - m.t - m.b;
+        var X = function (v) { return m.l + w * v / o.xmax; }, Y = function (y) { return m.t + h * (1 - y / o.ymax); };
+        var g = '<svg class="plot" viewBox="0 0 ' + Wd + ' ' + H + '" role="img" aria-label="' + o.label + '">';
+        g += axes(Wd, H, m, o.xt.map(function (v) { return { x: X(v), s: v }; }), o.yt.map(function (y) { return { y: Y(y), s: y, base: y === 0 }; }), 'Voltage, V', o.yl);
+        if (o.target) {
+          g += '<line class="target" x1="' + X(0) + '" x2="' + X(o.xmax) + '" y1="' + Y(o.target) + '" y2="' + Y(o.target) + '"/>';
+          g += '<text class="note" x="' + (X(0) + 8) + '" y="' + (Y(o.target) - 8) + '">' + o.targetLabel + '</text>';
+        }
+        var p = '', vEnd = o.pts[o.pts.length - 1][0];
+        for (var k = 0; k <= 60; k++) { var v = vEnd * k / 60; p += (k ? 'L' : 'M') + f(X(v), 1) + ' ' + f(Y(o.k * v * v), 1); }
+        g += '<path class="area" d="' + p + 'L' + f(X(vEnd), 1) + ' ' + Y(0) + 'L' + X(0) + ' ' + Y(0) + 'Z"/><path class="ln" d="' + p + '"/>';
+        o.pts.forEach(function (q) { g += '<circle class="pt" cx="' + f(X(q[0]), 1) + '" cy="' + f(Y(q[1]), 1) + '" r="3.5"/>'; });
+        g += '<line class="v" x1="' + f(X(o.v), 1) + '" x2="' + f(X(o.v), 1) + '" y1="' + m.t + '" y2="' + Y(0) + '"/><circle class="dot" cx="' + f(X(o.v), 1) + '" cy="' + f(Y(o.val), 1) + '" r="5.5"/>';
+        if (o.end) g += '<text class="note strong" x="' + (X(vEnd) - 10) + '" y="' + (Y(o.pts[o.pts.length - 1][1]) + 4) + '" text-anchor="end">' + o.end + '</text>';
+        return g + '</svg>';
+      }
+      // The report's value at a sweep point, the square law between points.
+      function at(tab, k, v, v0, dv) {
+        var i = Math.round((v - v0) / dv);
+        return i >= 0 && i < tab.length && Math.abs(v - (v0 + dv * i)) < 1e-6 ? tab[i] : k * v * v;
+      }
+
+      // ESA model report, Table 1 (displacement, um, toward the electrode) and Tables 2 and 3 (capacitance).
+      var ESA_W = [4.9465e-8, 5.9853e-6, 2.1815e-5, 4.7538e-5, 8.3156e-5, 1.2867e-4, 1.8409e-4], ESA_K = 4.9471e-4;
+      function esa(root) {
+        var drawEl = root.querySelector('[data-draw]'), chartEl = root.querySelector('[data-chart]'), iV = root.querySelector('[name=v]');
+        var out = function (k) { return root.querySelector('[data-out=' + k + ']'); };
+        var mag = 5000, sx = .4, sz = 28, X = function (u) { return 40 + (u + 300) * sx; }, Z = function (z) { return 196 - sz * z; };
+        var top = Z(4.8), bot = Z(3.6);
+        var g = '<svg class="draw" viewBox="0 0 640 226" role="img" aria-label="Side view of the electrostatic actuator model">';
+        g += '<path class="dim" d="M' + X(-300) + ' 26v8M' + X(0) + ' 26v8M' + X(800) + ' 26v8M' + X(1100) + ' 26v8M' + X(-300) + ' 30H' + X(1100) + '"/>';
+        g += '<text class="faint" x="' + X(-150) + '" y="20" text-anchor="middle">Beam, 300 um</text><text class="faint" x="' + X(400) + '" y="20" text-anchor="middle">Plate, 800 um</text><text class="faint" x="' + X(950) + '" y="20" text-anchor="middle">Beam, 300 um</text>';
+        g += '<rect class="air" x="' + X(-300) + '" y="' + Z(3.6) + '" width="' + (1400 * sx) + '" height="' + (3 * sz) + '"/>';
+        g += '<rect class="ghost" x="' + X(-300) + '" y="' + top + '" width="' + (1400 * sx) + '" height="' + (bot - top) + '"/>';
+        g += '<rect class="sin" x="' + X(0) + '" y="' + Z(.6) + '" width="' + (800 * sx) + '" height="' + (.3 * sz) + '"/>';
+        g += '<rect class="cr" x="' + X(0) + '" y="' + Z(.3) + '" width="' + (800 * sx) + '" height="' + (.3 * sz) + '"/>';
+        g += '<line class="base" x1="24" x2="616" y1="' + Z(0) + '" y2="' + Z(0) + '"/>';
+        g += '<path class="al" data-al d=""/>';
+        g += '<line class="fixed" x1="' + X(-300) + '" x2="' + X(-300) + '" y1="' + (top - 6) + '" y2="' + (bot + 6) + '"/><line class="fixed" x1="' + X(1100) + '" x2="' + X(1100) + '" y1="' + (top - 6) + '" y2="' + (bot + 6) + '"/>';
+        g += '<text class="faint" x="' + (X(-300) + 8) + '" y="' + (bot + 46) + '">Fixed end</text><text class="faint" x="' + (X(1100) - 8) + '" y="' + (bot + 46) + '" text-anchor="end">Fixed end</text>';
+        g += '<text data-lab x="' + X(400) + '" y="0" text-anchor="middle" style="fill: var(--surface); font-weight: 600">Aluminum, 1.2 um</text>';
+        g += '<text x="' + X(400) + '" y="' + (Z(1.5) + 4) + '" text-anchor="middle">Air gap, 3 um</text>';
+        g += '<text x="' + X(400) + '" y="' + (Z(0) + 19) + '" text-anchor="middle">Nitride, 0.3 um, over chromium, 0.3 um</text>';
+        drawEl.innerHTML = g + '</svg>';
+        var al = drawEl.querySelector('[data-al]'), lab = drawEl.querySelector('[data-lab]');
+        function shape(D) {
+          var up = [], dn = [], n = 14, k, s, x;
+          for (k = 0; k <= n; k++) { s = k / n; x = X(-300) + 300 * sx * s; up.push([x, D * (3 * s * s - 2 * s * s * s)]); }
+          for (k = 0; k <= n; k++) { s = 1 - k / n; x = X(800) + 300 * sx * (1 - s); up.push([x, D * (3 * s * s - 2 * s * s * s)]); }
+          var p = '';
+          up.forEach(function (q, i) { p += (i ? 'L' : 'M') + f(q[0], 1) + ' ' + f(top + q[1], 2); });
+          for (k = up.length - 1; k >= 0; k--) p += 'L' + f(up[k][0], 1) + ' ' + f(bot + up[k][1], 2);
+          return p + 'Z';
+        }
+        function up() {
+          var v = +iV.value, wv = at(ESA_W, ESA_K, v, .01, .1), D = wv * mag * sz;
+          al.setAttribute('d', shape(D));
+          lab.setAttribute('y', f((top + bot) / 2 + 4 + D, 2));
+          chartEl.innerHTML = sweepChart({ label: 'Simulated ESA displacement against voltage', xmax: .7, ymax: 2, xt: [0, .1, .2, .3, .4, .5, .6, .7], yt: [0, .5, 1, 1.5, 2], yl: 'Displacement toward the electrode, 1E-4 um', pts: ESA_W.map(function (q, i) { return [.01 + .1 * i, q * 1e4]; }), k: ESA_K * 1e4, v: v, val: wv * 1e4, end: '1.84E-4 um at 0.61 V' });
+          out('v').textContent = f(v, 2) + ' V';
+          var e = wv.toExponential(2).split('e');
+          out('w').innerHTML = e[0] + 'E' + (+e[1]) + ' <small>um</small>';
+          out('share').innerHTML = (wv * 100).toPrecision(2).replace(/e-(\d+)/, 'E-$1') + ' <small>%</small>';
+          out('c').innerHTML = '1.8877 <small>pF, at every step</small>';
+        }
+        root.querySelectorAll('[data-mag]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            mag = +b.dataset.mag;
+            root.querySelectorAll('[data-mag]').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+            up();
+          });
+        });
+        player(root, iV, up, 3600);
+        up();
+      }
+
+      // ETA model report, Study 2: displacement of the free end in x (um) and maximum temperature (K), 0.01 V to 0.71 V.
+      var ETA_U = [.0032757, .11793, .39636, .83859, 1.4446, 2.2144, 3.1480, 4.2453, 5.5065, 6.9314, 8.5202, 10.273, 12.189, 14.269, 16.513], ETA_KU = 32.7574;
+      var ETA_T = [293.24, 296.22, 303.48, 315.02, 330.82, 350.89, 375.23, 403.84, 436.73, 473.88, 515.31, 561.00, 610.97, 665.20, 723.71], ETA_KT = 854.117, T0 = 293.15;
+      function eta(root) {
+        var drawEl = root.querySelector('[data-draw]'), chartEl = root.querySelector('[data-chart]'), iV = root.querySelector('[name=v]');
+        var out = function (k) { return root.querySelector('[data-out=' + k + ']'); };
+        // Model coordinates in um: x across the arms, y along them, anchors at y = 900. Drawn with y running right to left.
+        var sc = .5, GAIN = 4, px = function (y) { return 100 + (900 - y) * sc; }, py = function (x) { return 34 + x * sc; };
+        function P(x, y, d) { var s = (900 - y) / 900; return f(px(y), 1) + ' ' + f(py(x) + d * s * s, 2); }
+        function poly(c, d) {
+          var p = '';
+          for (var i = 0; i < c.length; i++) {
+            var a = c[i], b = c[(i + 1) % c.length], n = Math.max(1, Math.round(Math.abs(b[1] - a[1]) / 45));
+            for (var k = 0; k < n; k++) p += (p ? 'L' : 'M') + P(a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n, d);
+          }
+          return p + 'Z';
+        }
+        var BODY = [[0, 900], [0, 0], [580, 0], [580, 600], [210, 600], [210, 900], [130, 900], [130, 100], [80, 100], [80, 900]];
+        var HOT = [[0, 900], [0, 0], [80, 0], [80, 900]], FLEX = [[130, 900], [130, 600], [210, 600], [210, 900]];
+        var FLOW = [[40, 900], [40, 50], [170, 50], [170, 900]];
+        function flow(d) {
+          var p = '';
+          for (var i = 0; i < FLOW.length - 1; i++) {
+            var a = FLOW[i], b = FLOW[i + 1], n = Math.max(1, Math.round(Math.abs(b[1] - a[1]) / 45));
+            for (var k = 0; k <= n; k++) p += (p ? 'L' : 'M') + P(a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n, d);
+          }
+          return p;
+        }
+        var g = '<svg class="draw" viewBox="0 0 640 386" role="img" aria-label="Top view of the electrothermal actuator model">';
+        g += '<rect class="pad" x="70" y="' + py(0) + '" width="30" height="' + (80 * sc) + '"/><rect class="pad" x="70" y="' + py(130) + '" width="30" height="' + (80 * sc) + '"/>';
+        g += '<text class="faint" x="62" y="' + (py(40) + 4) + '" text-anchor="end">Terminal</text><text class="faint" x="62" y="' + (py(170) + 4) + '" text-anchor="end">Ground</text>';
+        g += '<path class="ghost" d="' + poly(BODY, 0) + '"/>';
+        g += '<path class="metal" data-body d=""/><path class="heat" data-hot d=""/><path class="heat" data-flex d=""/><path class="flow' + (still ? '' : ' run') + '" data-flow d=""/>';
+        g += '<text x="' + px(450) + '" y="24" text-anchor="middle">Hot arm, 80 um wide</text>';
+        g += '<text x="' + px(750) + '" y="' + (py(210) + 19) + '" text-anchor="middle">Flexure</text>';
+        g += '<text data-cold x="' + px(300) + '" y="0" text-anchor="middle">Cold arm, 450 um wide</text>';
+        g += '<path class="mark" data-mark d=""/><text data-tip x="' + (px(0) + 20) + '" y="0"></text>';
+        g += '<text class="faint" x="' + px(0) + '" y="380" text-anchor="end">Bend drawn 4 times larger than scale</text>';
+        drawEl.innerHTML = g + '</svg>';
+        var q = function (k) { return drawEl.querySelector('[data-' + k + ']'); };
+        var body = q('body'), hot = q('hot'), flex = q('flex'), fl = q('flow'), cold = q('cold'), mark = q('mark'), tip = q('tip');
+        function up() {
+          var v = +iV.value, u = at(ETA_U, ETA_KU, v, .01, .05), T = at(ETA_T.map(function (t) { return t - T0; }), ETA_KT, v, .01, .05) + T0;
+          var d = u * GAIN * sc, heat = .8 * (T - T0) / (ETA_T[14] - T0);
+          body.setAttribute('d', poly(BODY, d));
+          hot.setAttribute('d', poly(HOT, d)); flex.setAttribute('d', poly(FLEX, d));
+          hot.setAttribute('fill-opacity', f(heat, 3)); flex.setAttribute('fill-opacity', f(heat, 3));
+          fl.setAttribute('d', flow(d));
+          cold.setAttribute('y', f(py(355) + 4 + d * 4 / 9, 1));
+          var x = px(0) + 11, y0 = py(580), y1 = y0 + d;
+          mark.setAttribute('d', 'M' + (x - 5) + ' ' + y0 + 'h10M' + (x - 5) + ' ' + f(y1, 2) + 'h10M' + x + ' ' + y0 + 'V' + f(y1, 2));
+          tip.setAttribute('y', f((y0 + y1) / 2 + 4, 1)); tip.textContent = f(u, 2) + ' um';
+          chartEl.innerHTML = sweepChart({ label: 'Simulated ETA displacement against voltage', xmax: .75, ymax: 18, xt: [0, .15, .3, .45, .6, .75], yt: [0, 5, 10, 15], yl: 'Free end displacement, um', pts: ETA_U.map(function (w, i) { return [.01 + .05 * i, w]; }), k: ETA_KU, v: v, val: u, target: 10, targetLabel: 'Target, 10 um' });
+          out('v').textContent = f(v, 2) + ' V';
+          out('u').innerHTML = f(u, 2) + ' <small>um</small>';
+          out('t').innerHTML = f(T, 0) + ' <small>K, ' + f(T - 273.15, 0) + ' C</small>';
+          out('goal').innerHTML = u >= 10 ? '<span class="met">Met</span>' : '<span class="miss">' + f(10 - u, 2) + '</span> <small>um short</small>';
+        }
+        player(root, iV, up, 4200);
+        up();
+      }
+
+      // ---- The mask, drawn from the polygons of the GDS layout file (scripts/mems-mask-data.py). ----
+      function mask(root) {
+        var M = JSON.parse(document.getElementById('mems-mask').textContent), devs = M.devices, cur = 0, timers = [];
+        var ORDER = ['cr', 'sin', 'resist', 'al'], on = { cr: true, sin: true, resist: true, al: true };
+        var die = root.querySelector('[data-die]'), det = root.querySelector('[data-detail]');
+        var out = function (k) { return root.querySelector('[data-out=' + k + ']'); };
+        var path = function (a) { return 'M' + a.map(function (q) { return q[0] + ' ' + q[1]; }).join('L') + 'Z'; };
+        var rect = function (r, cls) { return '<rect' + (cls ? ' class="' + cls + '"' : '') + ' x="' + r[0] + '" y="' + r[1] + '" width="' + r[2] + '" height="' + r[3] + '"/>'; };
+        var has = function (d, l) { return l === 'cr' ? !!d.cr : l === 'sin' ? !!d.sin : true; };
+
+        var g = '<svg viewBox="0 0 ' + M.size[0] + ' ' + M.size[1] + '" role="group" aria-label="The whole mask, 12 devices">';
+        M.frame.forEach(function (r) { g += rect(r, 'frame'); });
+        devs.forEach(function (d, i) {
+          var b = d.box;
+          g += '<g class="dev" data-i="' + i + '" tabindex="0" role="button" aria-pressed="false" aria-label="' + d.name + '">';
+          g += '<rect class="hit" x="' + (b[0] - 110) + '" y="' + (b[1] - 110) + '" width="' + (b[2] - b[0] + 220) + '" height="' + (b[3] - b[1] + 420) + '" rx="60"/>';
+          g += rect(d.resist, 'o-pr') + '<path class="o-al" d="' + path(d.al) + '"/>';
+          g += '<text x="' + (b[0] + b[2]) / 2 + '" y="' + (b[3] + 230) + '">' + d.name + '</text></g>';
+        });
+        die.innerHTML = g + '</svg>';
+
+        function draw(d) {
+          var b = d.box, VW = 1500, VH = 1400, vx = (b[0] + b[2]) / 2 - VW / 2, vy = (b[1] + b[3]) / 2 - VH / 2;
+          var s = '<svg viewBox="' + vx + ' ' + vy + ' ' + VW + ' ' + VH + '" role="img" aria-label="' + d.name + ', its mask layers">';
+          s += '<defs><pattern id="mems-hatch" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="hatch" x1="0" y1="0" x2="0" y2="18"/></pattern></defs>';
+          if (d.cr) s += '<g class="layer l-cr" data-l="cr"><path d="' + path(d.cr) + '"/></g>';
+          if (d.sin) s += '<g class="layer l-sin" data-l="sin"><path d="' + path(d.sin) + '"/></g>';
+          s += '<g class="layer l-resist" data-l="resist"><rect fill="url(#mems-hatch)" x="' + d.resist[0] + '" y="' + d.resist[1] + '" width="' + d.resist[2] + '" height="' + d.resist[3] + '"/></g>';
+          var p = path(d.al), hs = M.hole;
+          d.holeRows.forEach(function (r) { d.holeLists[r[1]].forEach(function (x) { p += 'M' + x + ' ' + r[0] + 'h' + hs + 'v' + hs + 'h-' + hs + 'z'; }); });
+          s += '<g class="layer l-al" data-l="al"><path fill-rule="evenodd" d="' + p + '"/>' + d.pads.map(function (r) { return rect(r); }).join('') + '</g>';
+          s += '<line class="bar" x1="' + (vx + 60) + '" x2="' + (vx + 260) + '" y1="' + (vy + VH - 60) + '" y2="' + (vy + VH - 60) + '"/><text x="' + (vx + 60) + '" y="' + (vy + VH - 78) + '">200 um</text>';
+          det.innerHTML = s + '</svg>';
+        }
+        function apply() {
+          det.querySelectorAll('.layer').forEach(function (el) { el.classList.toggle('off', !on[el.dataset.l]); });
+          root.querySelectorAll('[data-layer]').forEach(function (c) {
+            var l = c.dataset.layer, ok = has(devs[cur], l);
+            c.disabled = !ok; c.setAttribute('aria-pressed', ok && on[l] ? 'true' : 'false');
+          });
+        }
+        function clear() { timers.forEach(clearTimeout); timers = []; }
+        // Lays the layers down one at a time, in the order the process deposits them.
+        function build(step) {
+          clear();
+          if (still) { ORDER.forEach(function (l) { on[l] = true; }); apply(); return; }
+          ORDER.forEach(function (l) { on[l] = false; }); apply();
+          var k = 0;
+          ORDER.forEach(function (l) {
+            if (!has(devs[cur], l)) { on[l] = true; return; }
+            timers.push(setTimeout(function () { on[l] = true; apply(); }, 260 + step * k++));
+          });
+        }
+        function facts(d) {
+          var m = d.dims, rows = d.kind === 'esa'
+            ? [['Plate', m.plate[0] + ' x ' + m.plate[1] + ' um'], ['Beams', 'two'], ['Beam length', m.beam[0] + ' um'], ['Beam width', m.beam[1] + ' um']]
+            : [['Hot arm, width by length', m.hot[0] + ' x ' + m.hot[1] + ' um'], ['Cold arm, width by length', m.cold[0] + ' x ' + m.cold[1] + ' um'], ['Flexure, width by length', m.flexure[0] + ' x ' + m.flexure[1] + ' um'], ['Gap between the arms', m.gap + ' um']];
+          rows.push(['Release holes, 10 um square', d.holes], ['Mask layers', d.kind === 'esa' ? 4 : 2]);
+          return rows.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('');
+        }
+        function select(i, quiet) {
+          cur = (i + devs.length) % devs.length;
+          var d = devs[cur];
+          draw(d);
+          die.querySelectorAll('.dev').forEach(function (el) { el.setAttribute('aria-pressed', +el.dataset.i === cur ? 'true' : 'false'); });
+          out('name').textContent = d.name;
+          out('facts').innerHTML = facts(d);
+          if (quiet) { clear(); apply(); } else build(240);
+        }
+        die.querySelectorAll('.dev').forEach(function (el) {
+          el.addEventListener('click', function () { select(+el.dataset.i); });
+          el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(+el.dataset.i); } });
+        });
+        root.querySelectorAll('[data-step]').forEach(function (b) { b.addEventListener('click', function () { select(cur + +b.dataset.step); }); });
+        root.querySelectorAll('[data-layer]').forEach(function (c) {
+          c.addEventListener('click', function () { clear(); ORDER.forEach(function (l) { if (!has(devs[cur], l)) on[l] = true; }); on[c.dataset.layer] = !on[c.dataset.layer]; apply(); });
+        });
+        root.querySelector('[data-build]').addEventListener('click', function () { build(620); });
+        select(0, true);
+        if (!still && 'IntersectionObserver' in window) {
+          var io = new IntersectionObserver(function (es) {
+            es.forEach(function (e) { if (e.isIntersecting) { io.disconnect(); build(620); } });
+          }, { threshold: .5 });
+          io.observe(det);
+        }
+      }
+
       var F = { pullin: pullin, cv: cv };
       document.querySelectorAll('[data-fig]').forEach(function (el) { F[el.dataset.fig](el); });
+      [['[data-esa]', esa], ['[data-eta]', eta], ['[data-mask]', mask]].forEach(function (r) { var el = document.querySelector(r[0]); if (el) r[1](el); });
     })();
   </script>
 </Base>

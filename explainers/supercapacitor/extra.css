@@ -1,0 +1,138 @@
+/* What this explainer adds to the shared look. Colour always means the same thing here:
+   blue is the week 1 cell (the set recipe, organic electrolyte), red is the week 2 cell (the
+   group's design, aqueous electrolyte), and green marks the reading a calculation uses. */
+.site-strip{background:var(--sunk);border-bottom:1px solid var(--rule);font:500 13px/1 var(--f-display)}
+.site-strip a{display:inline-flex;align-items:center;gap:8px;min-height:40px;color:var(--ink-2);text-decoration:none}
+.site-strip a:hover{color:var(--ink)}
+.site-strip svg{width:15px;height:15px;fill:currentColor;flex:none}
+.brand-mark path{fill:none;stroke-linecap:round}
+.brand-mark .bm-wire{stroke:var(--ink);stroke-width:2}
+.brand-mark .bm-a{stroke:var(--s);stroke-width:3}
+.brand-mark .bm-b{stroke:var(--i);stroke-width:3}
+.lk-w1{border-color:var(--s)} .lk-w2{border-color:var(--i)} .lk-mid{border-color:var(--r)}
+.lk-ghost{border-color:var(--ghost)}
+.dotk{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--r);flex:none}
+.gloss.req{margin-top:2px}
+.gloss.req div{grid-template-columns:4.6em minmax(0,1fr)}
+.two > .track-side{grid-column:2;grid-row:1 / span 2}
+.two > .side.p2{margin-top:28px}
+.seg.wrapseg{flex-wrap:wrap;border-radius:19px}
+.fig-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:10px 20px}
+.fig-foot figcaption{min-width:0}
+.fig-foot .btn{flex:none}
+figcaption a.figref{font-weight:600}
+.fig-table.always{margin-top:18px;padding-top:6px;border-top:1px solid var(--rule)}
+#tab56 .fig-table.always{margin-top:0;padding-top:0;border-top:0}
+.dt td.name{font-family:var(--f-display)}
+.dt + .dt{margin-top:14px}
+.dt td:first-child{font-family:var(--f-display);font-weight:500}
+.derived .head{margin-top:6px;color:var(--ink)}
+.derived .head dt{font-weight:600;color:var(--ink)}
+.derived .head:first-child{margin-top:0}
+.derived .src{color:var(--ink-3);font-size:12.5px}
+.derived .src dt{flex:1}
+.derived dt{min-width:0}
+.rail-one,.rail-all{display:grid;gap:15px;align-content:start}
+.fig-rail .seg{justify-self:start}
+.fig-rail .rail-h + .seg{margin-top:-6px}
+
+/* ---------- hero: the cell ---------- */
+#hero-svg{display:block;width:min(100%,62vh,520px);height:auto;overflow:visible}
+#hero-svg text{font:500 12px/1 var(--f-display);fill:var(--ink)}
+#hero-svg .h-sub{font-weight:400;font-size:11.5px;fill:var(--ink-3)}
+#hero-svg .h-part{font:600 12px/1 var(--f-mono);fill:var(--ink)}
+.h-wire{fill:none;stroke:var(--ink-2);stroke-width:1.75;stroke-linejoin:round}
+.h-box{fill:var(--surface);stroke:var(--ink-2);stroke-width:1.25}
+.h-head{fill:var(--ink);transition:transform .2s}
+.h-elyte{fill:var(--s);opacity:var(--wash)}
+/* Carbon is dark in both themes, so the charge on it is always written in a light ink. */
+.h-carbon{fill:#3d4247}
+.h-coll{fill:var(--ink-3)}
+.h-sep{stroke:var(--ink-3);stroke-width:1.25;stroke-dasharray:4 5}
+#hero-svg .h-charge text{font:600 15px/1 var(--f-mono);fill:#f2f3f1}
+.h-charge{transition:opacity .14s linear}
+.h-ion{transition:transform .14s linear}
+.h-ion circle{stroke:var(--ink);stroke-width:1.5}
+.h-ion.pos circle{fill:var(--ink)}
+.h-ion.neg circle{fill:var(--surface)}
+#hero-svg .h-ion text{font:600 12.5px/1 var(--f-mono)}
+#hero-svg .h-ion.pos text{fill:var(--paper)}
+#hero-svg .h-ion.neg text{fill:var(--ink)}
+#hero-mini .mini-v{stroke:var(--i)}
+.field-counts dd{padding-left:0;min-width:9ch}
+
+/* ---------- series ---------- */
+.plot .ln.cv-sel{stroke-width:2.4}
+.plot .ln.cv-sel.thin{stroke-width:1.9}
+.plot .ln.w1,.plot .avg.w1{stroke:var(--s)}
+.plot .ln.w2,.plot .avg.w2{stroke:var(--i)}
+.plot .ln[data-dim="1"]{opacity:.4}
+.plot .pt.w1{fill:var(--s);stroke:var(--surface);stroke-width:1.5}
+.plot .pt.w2{fill:var(--i);stroke:var(--surface);stroke-width:1.5}
+.plot .cv-ghost .ln{stroke:var(--ghost);stroke-width:1.4}
+.plot .cv-ghost .lbl{fill:var(--ink-3);font-size:11px}
+.plot .ln.ext{stroke-width:1.4;opacity:.45}
+.plot .cv-mid{stroke:var(--r);stroke-width:1.25;stroke-dasharray:4 5}
+.plot .lbl.mid{fill:var(--r);font-weight:600}
+.plot .cv-midpt{fill:var(--r);stroke:var(--surface);stroke-width:2}
+.plot .cv-dot{stroke:var(--surface);stroke-width:2}
+.plot .cv-dot.w1{fill:var(--s)} .plot .cv-dot.w2{fill:var(--i)}
+.plot .lbl.strong{fill:var(--ink);font-weight:600}
+.plot .drop{fill:none;stroke:var(--r);stroke-width:2;stroke-linecap:round}
+.plot .goal{stroke:var(--r);stroke-width:1.25;stroke-dasharray:6 5}
+.plot .avg{stroke-width:1.25;stroke-dasharray:3 4}
+#f2-note{min-height:2.9em}
+.seg .wk{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:.02em}
+.seg .wk.w1{background:var(--s)} .seg .wk.w2{background:var(--i)}
+#fig4 .stats.compact,#figE .stats.compact{grid-template-columns:repeat(2,minmax(0,1fr))}
+#fig4 .seg span{padding:7px 10px}
+
+/* ---------- equations 1 and 2 ---------- */
+.e-ctl{display:grid;gap:12px;margin-bottom:16px}
+.e-svg{cursor:default}
+.plot .e-head{font-weight:600;fill:var(--ink);font-size:12.5px}
+.plot .e-lbl{fill:var(--ink-2);font-size:12px}
+.plot .e-val{font:500 12px/1 var(--f-mono);fill:var(--ink)}
+.e-bar.b-eq{fill:var(--ink)} .e-bar.b-w1{fill:var(--s)} .e-bar.b-w2{fill:var(--i)}
+
+/* ---------- Table 1 ---------- */
+.plot .ln.g1{stroke:var(--s);stroke-width:2.6}
+.plot .ln.g2,.g-sw .ln.g2{stroke:var(--ink);stroke-width:1.75}
+.plot .ln.g3,.g-sw .ln.g3{stroke:var(--ink);stroke-width:1.75;stroke-dasharray:6 4}
+.plot .ln.g4,.g-sw .ln.g4{stroke:var(--ink-3);stroke-width:1.75;stroke-dasharray:2 4}
+.g-sw .ln{fill:none;stroke-linecap:round}
+.g-sw .ln.g1{stroke:var(--s);stroke-width:2.6}
+.pt.g1{fill:var(--s);stroke:var(--surface);stroke-width:1.5}
+.pt.g2{fill:var(--ink);stroke:var(--surface);stroke-width:1.5}
+.pt.g3{fill:var(--surface);stroke:var(--ink);stroke-width:1.75}
+.pt.g4{fill:var(--ink-3);stroke:var(--surface);stroke-width:1.5}
+.t1-line{transition:opacity .2s}
+.t1-line[data-dim="1"]{opacity:.22}
+.groups{list-style:none;margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.groups button{display:grid;grid-template-columns:30px minmax(0,1fr);gap:1px 9px;align-items:center;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:var(--r-s);padding:7px 8px;font:400 12.5px/1.3 var(--f-display);color:var(--ink-2);cursor:pointer;transition:background-color .2s,border-color .2s}
+.groups button:hover,.groups button[aria-pressed="true"]{background:var(--sunk);border-color:var(--rule)}
+.groups b{font-weight:600;font-size:13px;color:var(--ink)}
+.groups span,.groups small{grid-column:2}
+.groups small{font-size:12px;color:var(--ink-3)}
+.g-sw{width:30px;height:12px;grid-row:1}
+
+/* ---------- Tables 5 and 6 beside the coin cells ---------- */
+.cmp{display:grid;gap:16px;margin-top:16px;padding-top:14px;border-top:1px solid var(--rule)}
+.cmp-h{margin:0 0 6px;font:600 13px/1.2 var(--f-display)}
+.cmp-row{display:grid;grid-template-columns:10.5em minmax(0,1fr) 3.6em;gap:10px;align-items:center;font:400 12.5px/1.3 var(--f-display);color:var(--ink-2);padding:2px 0}
+.cmp-bar{display:block;height:10px;border-radius:2px;background:var(--sunk)}
+.cmp-bar i{display:block;height:100%;border-radius:2px;min-width:2px}
+.cmp-bar .b-eq{background:var(--ink)} .cmp-bar .b-w1{background:var(--s)} .cmp-bar .b-w2{background:var(--i)}
+.cmp-row b{font:500 12.5px/1 var(--f-mono);color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+
+@media (max-width:1120px){
+  .two > .track-side{grid-column:1;grid-row:auto;margin-top:28px;padding-top:22px;border-top:1px solid var(--rule);max-width:var(--measure)}
+}
+@media (max-width:600px){
+  .hero-meta span{flex-basis:100%}
+  .hero-meta span + span{margin-left:0;padding-left:0;border-left:0}
+  #hero-svg text{font-size:13px}
+  .groups{grid-template-columns:minmax(0,1fr)}
+  .fig-foot{flex-direction:column;align-items:flex-start}
+  .cmp-row{grid-template-columns:8.6em minmax(0,1fr) 3.4em}
+}

@@ -9,15 +9,17 @@ It is a static site built with [Astro](https://astro.build) and published with G
 
 | Path | What it is |
 |---|---|
-| `src/pages/` | The pages: home, about, and one page per project under `work/`. `work/mems-actuators.astro` carries its own two live figures |
+| `src/pages/` | The pages: home, about, and one page per project under `work/`. `work/mems-actuators.astro` carries its own live figures: the pull-in model, the two COMSOL sweeps, the mask and the measured sweep |
 | `src/layouts/Base.astro` | The frame every page shares: head, header, footer, theme switch |
 | `src/components/` | Header, footer, the icon loader (Phosphor icons) and `ThemedImage`, which shows a picture's light or dark capture to match the theme |
 | `src/styles/global.css` | All the styling, in the locked look of 2026-11-26: soft white paper in light mode and Midnight in dark, Cormorant Garamond headings, STIX text, Archivo labels and controls, ink pills. Colours and fonts are tokens at the top, for light and dark. The explainers use the same tokens and type |
 | `public/fonts/` | Cormorant Garamond, served from the site itself |
+| `src/data/mems-mask.json` | The mask geometry the MEMS page draws. `python scripts/mems-mask-data.py path/to/layouts.GDS` writes it from the GDS layout file (it needs `gdstk`, which the build does not). The GDS file stays out of this repo |
 | `src/assets/` | Screenshots of the real projects, used as pictures on the site. Each has a light capture and a `-dark` one. `node scripts/retake-pictures.mjs <preview URL>` retakes them all after a change of look (it needs Playwright, which the build does not) |
 | `public/work/sir-model/live/` | The SIR explainer, running as it is |
-| `explainers/` | The source of explainers written for this site. `fiber-sensor/` is the fiber optic level sensor |
-| `public/work/fiber-sensor/live/` | The built sensor explainer and the report's photographs |
+| `explainers/` | The source of explainers written for this site. `fiber-sensor/` is the fiber optic level sensor and `supercapacitor/` the coin cell supercapacitors |
+| `public/work/fiber-sensor/live/` | The built sensor explainer and the report's photographs, each at full size and at 800 px wide |
+| `public/work/supercapacitor/live/` | The built supercapacitor explainer |
 | `scripts/` | Makes the live copies from their originals (see below) |
 | `.github/workflows/deploy.yml` | Builds and publishes the site when `main` changes |
 
@@ -63,6 +65,14 @@ colours and type when `scripts/build-demos.mjs --sir` builds it from the origina
 
 ```bash
 node scripts/build-explainers.mjs
+```
+
+The supercapacitor explainer, in `explainers/supercapacitor/`, has a fourth file, `data.js`: the
+recorded scans and cycling data its figures plot. The build puts it in ahead of `app.js`. It is
+made from the lab's own data files, which are not in this repo (it needs `openpyxl` and `xlrd`):
+
+```bash
+python3 scripts/supercap-data.py "path/to/NE455D"
 ```
 
 ## Publishing
