@@ -94,6 +94,7 @@ const etaShots = [
             <p>I modelled a four-beam ESA in COMSOL Multiphysics, and got the model to solve by adding an airbox between the nitride and aluminum layers.<span class="ref">454B 2.3</span></p>
             <p>The model stacks 0.3 um of chromium, 0.3 um of nitride, a 3 um air gap and 1.2 um of aluminum. Its mesh came to 161,759 tetrahedra and 1,097,840 degrees of freedom, and seven voltage steps took 22 minutes to solve.<span class="ref">ESA model</span></p>
             <p>Over those steps the largest displacement in the model was 1.84E-4 um, and the capacitance held at 1.8877 pF. Fig. 3 replays the sweep. At true scale the motion cannot be seen, so the figure can magnify it.<span class="ref">ESA model</span></p>
+            <p>Fig. 3 also runs my lumped equations at the model's dimensions, to set the motion I intended beside the one the model returned.<span class="ref">454B 2.2</span></p>
             <figure class="still">
               <Image src={esaPlot} alt="COMSOL plot of the electrostatic actuator at 0.61 V: the four beams shaded by vertical displacement, zero at their outer ends and largest where they meet the plate" widths={[560, 1120]} sizes="(max-width: 860px) 90vw, 520px" />
               <figcaption class="small"><b>Fig. 2.</b> COMSOL's own plot of the last step, 0.61 V. The colour is displacement in um, on a scale of 1E-4: zero at the beams' outer ends, largest where they meet the plate.</figcaption>
@@ -101,26 +102,26 @@ const etaShots = [
           </div>
           <figure class="panel" data-esa>
             <div class="panel-top">
-              <div class="legend"><span><i class="key dots"></i>COMSOL sweep points</span><span><i class="key"></i>Square law through them</span></div>
+              <div class="legend"><span><i class="key ink"></i>As intended, lumped equations</span><span><i class="key dots"></i>COMSOL sweep points</span><span><i class="key"></i>Square law through them</span></div>
               <button class="btn btn-ghost btn-sm" type="button" data-play>Play</button>
             </div>
             <div data-draw></div>
-            <div class="seg" role="group" aria-label="How much the motion is magnified in the drawing">
+            <div class="seg" role="group" aria-label="How much the motion is magnified in the two drawings">
               <span class="seg-label">Motion drawn</span>
-              <button type="button" data-mag="1" aria-pressed="false">True scale</button>
-              <button type="button" data-mag="1000" aria-pressed="false">1,000 times larger</button>
-              <button type="button" data-mag="5000" aria-pressed="true">5,000 times larger</button>
+              <button type="button" data-mag="1,1" aria-pressed="false">True scale</button>
+              <button type="button" data-mag="20,20" aria-pressed="false">Both 20 times larger</button>
+              <button type="button" data-mag="20,5000" aria-pressed="true">20 and 5,000 times larger</button>
             </div>
             <div data-chart></div>
             <div class="ctl">
               <label>Voltage <input type="range" name="v" min="0.01" max="0.61" step="0.01" value="0.61" /><output data-out="v"></output></label>
             </div>
             <dl class="read three">
-              <div><dt>Largest displacement</dt><dd data-out="w"></dd></div>
-              <div><dt>Share of the 1 um target</dt><dd data-out="share"></dd></div>
-              <div><dt>Capacitance</dt><dd data-out="c"></dd></div>
+              <div><dt>As intended</dt><dd data-out="wi"></dd></div>
+              <div><dt>As the model returned</dt><dd data-out="w"></dd></div>
+              <div><dt>Intended over returned</dt><dd data-out="ratio"></dd></div>
             </dl>
-            <figcaption class="small"><b>Fig. 3.</b> The ESA sweep from the COMSOL model report. The side view is drawn to the model's dimensions with the vertical scale stretched 70 times. In the model the solid mechanics was applied to the four beams and not to the plate, so only the beams deflect, as in Fig. 2, and the plate stays where it is drawn. The curve of the beams is an illustration. The seven plotted points and the capacitance are the report's tables. Between points the figure follows the square law they sit on.</figcaption>
+            <figcaption class="small"><b>Fig. 3.</b> The same actuator twice, on one voltage sweep. Top: the motion as intended, from the lumped equations of NE 454B report 2.2 at the COMSOL model's dimensions, with the force taken at the resting gap. Four guided beams lower the plate. Bottom: what the COMSOL model returned. Its solid mechanics was applied to the four beams and not to the plate, so only the beams deflect, as in Fig. 2, and the plate stays where it is drawn. The seven plotted points are the model report's table, and between points the figure follows the square law they sit on. The side views are drawn to the model's dimensions with the vertical scale stretched 70 times, and the curves of the beams are illustrations.</figcaption>
           </figure>
         </div>
 
@@ -393,6 +394,10 @@ const etaShots = [
     .mems .track.wide { grid-template-columns: minmax(0, 1fr); }
     .mems .panel svg.icon { display: inline-block; width: 14px; height: 14px; flex: none; }
     .mems .key.dots { width: 9px; height: 9px; border: 0; border-radius: 50%; background: var(--s); }
+    .mems .key.ink { border-top-color: var(--ink); }
+    .mems .plot .ln.ink { stroke: var(--ink); }
+    .mems .plot .dot.ink { fill: var(--ink); }
+    .mems .draw .title { font-weight: 600; fill: var(--ink); }
     .mems .read.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .mems .read.three dd { font-size: 24px; }
 
@@ -652,55 +657,103 @@ const etaShots = [
 
       // ESA model report, Table 1 (displacement, um, toward the electrode) and Tables 2 and 3 (capacitance).
       var ESA_W = [4.9465e-8, 5.9853e-6, 2.1815e-5, 4.7538e-5, 8.3156e-5, 1.2867e-4, 1.8409e-4], ESA_K = 4.9471e-4;
+      // The motion as intended: the lumped equations of report 2.2 at the COMSOL model's dimensions (four beams
+      // 300 um long and 100 um wide, an 800 um square plate, a 3 um gap), the force taken at the resting gap.
+      // In um per volt squared: 0.1757, so 0.0654 um at 0.61 V.
+      var ESA_KI = e0 * 6.4e-7 / (2 * 9e-12 * 4 * E * 100e-6 * Math.pow(T / 300e-6, 3)) * 1e6;
       function esa(root) {
         var drawEl = root.querySelector('[data-draw]'), chartEl = root.querySelector('[data-chart]'), iV = root.querySelector('[name=v]');
         var out = function (k) { return root.querySelector('[data-out=' + k + ']'); };
-        var mag = 5000, sx = .4, sz = 28, X = function (u) { return 40 + (u + 300) * sx; }, Z = function (z) { return 196 - sz * z; };
-        var top = Z(4.8), bot = Z(3.6);
-        var g = '<svg class="draw" viewBox="0 0 640 226" role="img" aria-label="Side view of the electrostatic actuator model: the two beams bend down toward the plate, which stays still">';
-        g += '<path class="dim" d="M' + X(-300) + ' 26v8M' + X(0) + ' 26v8M' + X(800) + ' 26v8M' + X(1100) + ' 26v8M' + X(-300) + ' 30H' + X(1100) + '"/>';
-        g += '<text class="faint" x="' + X(-150) + '" y="20" text-anchor="middle">Beam, 300 um</text><text class="faint" x="' + X(400) + '" y="20" text-anchor="middle">Plate, 800 um</text><text class="faint" x="' + X(950) + '" y="20" text-anchor="middle">Beam, 300 um</text>';
-        g += '<rect class="air" x="' + X(-300) + '" y="' + Z(3.6) + '" width="' + (1400 * sx) + '" height="' + (3 * sz) + '"/>';
-        g += '<rect class="ghost" x="' + X(-300) + '" y="' + top + '" width="' + (1400 * sx) + '" height="' + (bot - top) + '"/>';
-        g += '<rect class="sin" x="' + X(0) + '" y="' + Z(.6) + '" width="' + (800 * sx) + '" height="' + (.3 * sz) + '"/>';
-        g += '<rect class="cr" x="' + X(0) + '" y="' + Z(.3) + '" width="' + (800 * sx) + '" height="' + (.3 * sz) + '"/>';
-        g += '<line class="base" x1="24" x2="616" y1="' + Z(0) + '" y2="' + Z(0) + '"/>';
-        g += '<rect class="al" x="' + X(0) + '" y="' + top + '" width="' + (800 * sx) + '" height="' + (bot - top) + '"/>';
-        g += '<path class="al" data-al d=""/>';
-        g += '<line class="fixed" x1="' + X(-300) + '" x2="' + X(-300) + '" y1="' + (top - 6) + '" y2="' + (bot + 6) + '"/><line class="fixed" x1="' + X(1100) + '" x2="' + X(1100) + '" y1="' + (top - 6) + '" y2="' + (bot + 6) + '"/>';
-        g += '<text class="faint" x="' + (X(-300) + 8) + '" y="' + (bot + 46) + '">Fixed end</text><text class="faint" x="' + (X(1100) - 8) + '" y="' + (bot + 46) + '" text-anchor="end">Fixed end</text>';
-        g += '<text x="' + X(400) + '" y="' + f((top + bot) / 2 + 4, 1) + '" text-anchor="middle" style="fill: var(--surface); font-weight: 600">Aluminum, 1.2 um</text>';
-        g += '<text x="' + X(400) + '" y="' + (Z(1.5) + 4) + '" text-anchor="middle">Air gap, 3 um</text>';
-        g += '<text x="' + X(400) + '" y="' + (Z(0) + 19) + '" text-anchor="middle">Nitride, 0.3 um, over chromium, 0.3 um</text>';
+        var mags = [20, 5000], sx = .4, sz = 28, X = function (u) { return 40 + (u + 300) * sx; };
+        var eNote = function (x) { var e = x.toExponential(2).split('e'); return e[0] + 'E' + (+e[1]); };
+        // One side view. y0 is the top of its aluminum at rest.
+        function view(y0, key, title, sub, first) {
+          var top = y0, bot = y0 + 1.2 * sz, base = y0 + 4.8 * sz, Z = function (z) { return base - sz * z; };
+          var g = '<text class="title" x="24" y="' + (y0 - (first ? 84 : 46)) + '">' + title + '</text>';
+          g += '<text class="faint" x="24" y="' + (y0 - (first ? 63 : 25)) + '">' + sub + ' <tspan data-mag-note="' + key + '"></tspan></text>';
+          if (first) {
+            g += '<path class="dim" d="M' + X(-300) + ' ' + (y0 - 34) + 'v8M' + X(0) + ' ' + (y0 - 34) + 'v8M' + X(800) + ' ' + (y0 - 34) + 'v8M' + X(1100) + ' ' + (y0 - 34) + 'v8M' + X(-300) + ' ' + (y0 - 30) + 'H' + X(1100) + '"/>';
+            g += '<text class="faint" x="' + X(-150) + '" y="' + (y0 - 40) + '" text-anchor="middle">Beam, 300 um</text><text class="faint" x="' + X(400) + '" y="' + (y0 - 40) + '" text-anchor="middle">Plate, 800 um</text><text class="faint" x="' + X(950) + '" y="' + (y0 - 40) + '" text-anchor="middle">Beam, 300 um</text>';
+          }
+          g += '<rect class="air" x="' + X(-300) + '" y="' + Z(3.6) + '" width="' + (1400 * sx) + '" height="' + (3 * sz) + '"/>';
+          g += '<rect class="ghost" x="' + X(-300) + '" y="' + top + '" width="' + (1400 * sx) + '" height="' + (bot - top) + '"/>';
+          g += '<rect class="sin" x="' + X(0) + '" y="' + Z(.6) + '" width="' + (800 * sx) + '" height="' + (.3 * sz) + '"/>';
+          g += '<rect class="cr" x="' + X(0) + '" y="' + Z(.3) + '" width="' + (800 * sx) + '" height="' + (.3 * sz) + '"/>';
+          g += '<line class="base" x1="24" x2="616" y1="' + Z(0) + '" y2="' + Z(0) + '"/>';
+          g += '<path class="al" data-al="' + key + '" d=""/>';
+          g += '<line class="fixed" x1="' + X(-300) + '" x2="' + X(-300) + '" y1="' + (top - 6) + '" y2="' + (bot + 6) + '"/><line class="fixed" x1="' + X(1100) + '" x2="' + X(1100) + '" y1="' + (top - 6) + '" y2="' + (bot + 6) + '"/>';
+          g += '<text class="faint" x="' + (X(-300) + 8) + '" y="' + (bot + 46) + '">Fixed end</text><text class="faint" x="' + (X(1100) - 8) + '" y="' + (bot + 46) + '" text-anchor="end">Fixed end</text>';
+          g += '<text data-lab="' + key + '" x="' + X(400) + '" y="' + f((top + bot) / 2 + 4, 1) + '" text-anchor="middle" style="fill: var(--surface); font-weight: 600">Aluminum, 1.2 um</text>';
+          g += '<text x="' + X(400) + '" y="' + (Z(0) + 19) + '" text-anchor="middle">Nitride, 0.3 um, over chromium, 0.3 um</text>';
+          return g;
+        }
+        var yA = 100, yB = 330, hA = 1.2 * sz;
+        var g = '<svg class="draw" viewBox="0 0 640 492" role="img" aria-label="Two side views of the electrostatic actuator. As intended, the plate moves down on its four beams. As set up in COMSOL, the beams bend and the plate stays still.">';
+        g += view(yA, 'i', 'As intended', 'The plate rides down on its four beams.', true);
+        g += view(yB, 'm', 'As set up in COMSOL', 'Only the beams were solved as solids.', false);
         drawEl.innerHTML = g + '</svg>';
-        var al = drawEl.querySelector('[data-al]');
-        // Only the beams deflect, as in the model's own plot (Fig. 2): each is held at its outer end and
-        // moves most where it meets the plate. The curve between is a cantilever's, as an illustration.
-        function beam(x0, dir, D) {
-          var q = [], n = 14, k, s, p = '';
-          for (k = 0; k <= n; k++) { s = k / n; q.push([x0 + dir * 300 * sx * s, D * s * s * (6 - 4 * s + s * s) / 3]); }
+        var alI = drawEl.querySelector('[data-al=i]'), alM = drawEl.querySelector('[data-al=m]'), labI = drawEl.querySelector('[data-lab=i]');
+        var noteI = drawEl.querySelector('[data-mag-note=i]'), noteM = drawEl.querySelector('[data-mag-note=m]');
+        // An aluminum outline from a list of [x, drop] along its top edge.
+        function outline(q, top) {
+          var p = '', k;
           q.forEach(function (c, i) { p += (i ? 'L' : 'M') + f(c[0], 1) + ' ' + f(top + c[1], 2); });
-          for (k = n; k >= 0; k--) p += 'L' + f(q[k][0], 1) + ' ' + f(bot + q[k][1], 2);
+          for (k = q.length - 1; k >= 0; k--) p += 'L' + f(q[k][0], 1) + ' ' + f(top + hA + q[k][1], 2);
           return p + 'Z';
         }
-        function shape(D) { return beam(X(-300), 1, D) + beam(X(1100), -1, D); }
-        function up() {
-          var v = +iV.value, wv = at(ESA_W, ESA_K, v, .01, .1), D = wv * mag * sz;
-          al.setAttribute('d', shape(D));
-          chartEl.innerHTML = sweepChart({ label: 'Simulated ESA displacement against voltage', xmax: .7, ymax: 2, xt: [0, .1, .2, .3, .4, .5, .6, .7], yt: [0, .5, 1, 1.5, 2], yl: 'Displacement toward the electrode, 1E-4 um', pts: ESA_W.map(function (q, i) { return [.01 + .1 * i, q * 1e4]; }), k: ESA_K * 1e4, v: v, val: wv * 1e4, end: '1.84E-4 um at 0.61 V' });
-          out('v').textContent = f(v, 2) + ' V';
-          var e = wv.toExponential(2).split('e');
-          out('w').innerHTML = e[0] + 'E' + (+e[1]) + ' <small>um</small>';
-          out('share').innerHTML = (wv * 100).toPrecision(2).replace(/e-(\d+)/, 'E-$1') + ' <small>%</small>';
-          out('c').innerHTML = '1.8877 <small>pF, at every step</small>';
+        // As intended: guided beams, level at both ends, carry the plate down by D.
+        function intended(D) {
+          var q = [], n = 14, k, s;
+          for (k = 0; k <= n; k++) { s = k / n; q.push([X(-300) + 300 * sx * s, D * (3 * s * s - 2 * s * s * s)]); }
+          for (k = 0; k <= n; k++) { s = 1 - k / n; q.push([X(800) + 300 * sx * (1 - s), D * (3 * s * s - 2 * s * s * s)]); }
+          return outline(q, yA);
         }
-        root.querySelectorAll('[data-mag]').forEach(function (b) {
-          b.addEventListener('click', function () {
-            mag = +b.dataset.mag;
-            root.querySelectorAll('[data-mag]').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
-            up();
-          });
-        });
+        // As modelled: only the beams deflect, as in the model's own plot (Fig. 2). Each is held at its outer
+        // end and moves most where it meets the plate. The curve between is a cantilever's, as an illustration.
+        function beam(x0, dir, D) {
+          var q = [], n = 14, k, s;
+          for (k = 0; k <= n; k++) { s = k / n; q.push([x0 + dir * 300 * sx * s, D * s * s * (6 - 4 * s + s * s) / 3]); }
+          return outline(q, yB);
+        }
+        function modelled(D) { return beam(X(-300), 1, D) + beam(X(1100), -1, D) + outline([[X(0), 0], [X(800), 0]], yB); }
+        function magNote(m) { return m === 1 ? 'Drawn at true scale.' : 'Motion drawn ' + (m >= 1000 ? (m / 1000) + ',000' : m) + ' times larger.'; }
+        // Both displacements on a log scale, so two results some 350 times apart can share a chart.
+        function chart(v, wi, wm) {
+          var Wd = 640, H = 250, m = { l: 46, r: 16, t: 26, b: 40 }, w = Wd - m.l - m.r, h = H - m.t - m.b;
+          var CX = function (x) { return m.l + w * x / .7; }, CY = function (y) { return m.t + h * (0 - Math.log(y) / Math.LN10) / 8; };
+          var c = '<svg class="plot" viewBox="0 0 ' + Wd + ' ' + H + '" role="img" aria-label="Displacement against voltage on a log scale, as intended and as the COMSOL model returned">';
+          c += axes(Wd, H, m, [0, .1, .2, .3, .4, .5, .6, .7].map(function (x) { return { x: CX(x), s: x }; }), [[1e-8, '1E-8'], [1e-6, '1E-6'], [1e-4, '1E-4'], [1e-2, '0.01'], [1, '1']].map(function (t, i) { return { y: CY(t[0]), s: t[1], base: i === 0 }; }), 'Voltage, V', 'Displacement, um. Each line is 100 times the one below');
+          c += '<line class="target" x1="' + CX(0) + '" x2="' + CX(.7) + '" y1="' + CY(1) + '" y2="' + CY(1) + '"/><text class="note" x="' + (CX(0) + 8) + '" y="' + (CY(1) + 16) + '">Target, 1 um</text>';
+          var pi = '', pm = '', k, x;
+          for (k = 0; k <= 60; k++) { x = .01 + .6 * k / 60; pi += (k ? 'L' : 'M') + f(CX(x), 1) + ' ' + f(CY(ESA_KI * x * x), 1); pm += (k ? 'L' : 'M') + f(CX(x), 1) + ' ' + f(CY(ESA_K * x * x), 1); }
+          c += '<path class="ln ink" d="' + pi + '"/><path class="ln" d="' + pm + '"/>';
+          ESA_W.forEach(function (q, i) { c += '<circle class="pt" cx="' + f(CX(.01 + .1 * i), 1) + '" cy="' + f(CY(q), 1) + '" r="3.5"/>'; });
+          c += '<line class="v" x1="' + f(CX(v), 1) + '" x2="' + f(CX(v), 1) + '" y1="' + m.t + '" y2="' + CY(1e-8) + '"/>';
+          c += '<circle class="dot ink" cx="' + f(CX(v), 1) + '" cy="' + f(CY(wi), 1) + '" r="5.5"/><circle class="dot" cx="' + f(CX(v), 1) + '" cy="' + f(CY(wm), 1) + '" r="5.5"/>';
+          c += '<text class="note strong" x="' + (CX(.3)) + '" y="' + (CY(ESA_KI * .09) - 12) + '" text-anchor="middle">As intended</text>';
+          c += '<text class="note strong" x="' + (CX(.3)) + '" y="' + (CY(ESA_K * .09) + 22) + '" text-anchor="middle">COMSOL model</text>';
+          return c + '</svg>';
+        }
+        function up() {
+          var v = +iV.value, wm = at(ESA_W, ESA_K, v, .01, .1), wi = ESA_KI * v * v;
+          var DI = wi * mags[0] * sz, DM = wm * mags[1] * sz;
+          alI.setAttribute('d', intended(DI));
+          labI.setAttribute('y', f(yA + hA / 2 + 4 + DI, 2));
+          alM.setAttribute('d', modelled(DM));
+          chartEl.innerHTML = chart(v, wi, wm);
+          out('v').textContent = f(v, 2) + ' V';
+          out('wi').innerHTML = eNote(wi) + ' <small>um</small>';
+          out('w').innerHTML = eNote(wm) + ' <small>um</small>';
+          out('ratio').innerHTML = Math.round(wi / wm) + ' <small>times</small>';
+        }
+        function setMag(b) {
+          var q = b.dataset.mag.split(',');
+          mags = [+q[0], +q[1]];
+          noteI.textContent = magNote(mags[0]); noteM.textContent = magNote(mags[1]);
+          root.querySelectorAll('[data-mag]').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+        }
+        root.querySelectorAll('[data-mag]').forEach(function (b) { b.addEventListener('click', function () { setMag(b); up(); }); });
+        setMag(root.querySelector('[data-mag][aria-pressed=true]'));
         player(root, iV, up, 3600);
         up();
       }
