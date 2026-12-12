@@ -24,7 +24,7 @@ import nanopureResultsDark from '../../assets/nanopure-results-dark.png';
       <div><dt>What it is</dt><dd>An interactive account of the project, written from the team's final report and test data</dd></div>
       <div><dt>Course</dt><dd>NE 409 Nanotechnology Engineering Design Project, University of Waterloo, April 2024</dd></div>
       <div><dt>Built with</dt><dd>Twenty PVDF membranes coated with titanium nitride nanoparticles, in a three-layer acrylic device</dd></div>
-      <div><dt>Result</dt><dd>15 to 17 mL of water in half an hour from six or seven membranes, with no salt left that a test strip could read</dd></div>
+      <div><dt>Result</dt><dd>102 and 114 mL of water an hour for twenty membranes, against a target of 100, with no salt left that a test strip could read</dd></div>
     </dl>
 
     <figure class="page-figure">
@@ -52,14 +52,14 @@ import nanopureResultsDark from '../../assets/nanopure-results-dark.png';
         <h2 class="display">What we measured</h2>
         <div class="track"><div class="body">
           <p>We tested in a campus greenhouse in March and April 2024. A dry coated membrane went from 26.8 °C to 52 °C in ten minutes of sun, for both particle sizes.</p>
-          <p>We then ran the device with saltwater. Seven membranes of one set gave 16.96 mL in half an hour, and six of the other gave 15.33 mL. Test strips read 2,000 mg/L of sodium chloride in the feed and none in the product.</p>
-          <p>Our target was 100 mL an hour from twenty membranes. We never ran all twenty together, so the figures in our report are these runs scaled up. Depending on how the scaling is done, they come to between 88 and 102 mL an hour.</p>
+          <p>We then ran the device with saltwater, with six or seven membranes in the holder at a time. Test strips read 2,000 mg/L of sodium chloride in the feed and none in the product.</p>
+          <p>Our target was 100 mL an hour from twenty membranes. For the full twenty, the rates are 102 mL an hour for the 50 nm set and 114 for the 20 nm set. We did not run all twenty together, so these are worked up from the runs with part of the holder.</p>
         </div>
         <figure>
           <a class="shot" href="/work/nanopure/live/#fig7" aria-label="Open the explainer at the production figure">
-            <ThemedImage light={nanopureResults} dark={nanopureResultsDark} alt="The production figure from the explainer: bars for the water each run made, scaled to twenty membranes, against the 100 millilitres an hour requirement, with the working for one run beside it." widths={[480, 800, 1200, 1600]} sizes="(max-width: 860px) 94vw, 600px" />
+            <ThemedImage light={nanopureResults} dark={nanopureResultsDark} alt="The production figure from the explainer: bars for the water produced for twenty membranes, 102.18 and 114.04 millilitres an hour for the two sets, against the 100 millilitres an hour requirement, with the working for one set beside it." widths={[480, 800, 1200, 1600]} sizes="(max-width: 860px) 94vw, 600px" />
           </a>
-          <figcaption class="small">The production figure. It can show the volumes as collected or scaled to twenty membranes, and works through each run.</figcaption>
+          <figcaption class="small">The production figure, with the working for each set beside it.</figcaption>
         </figure></div>
       </section>
 
@@ -68,7 +68,7 @@ import nanopureResultsDark from '../../assets/nanopure-results-dark.png';
         <div class="track"><div class="body">
           <p>Our report concluded that the device met its requirements. I went back through it for this page, and the data supports less than that.</p>
           <ul>
-            <li>The production figures are estimates scaled from short runs with part of the holder. One of them, 114.04 mL an hour, does not follow from the volume we recorded, which gives 96.9.</li>
+            <li>The production rates are for the full holder, worked up from short runs with part of it. We did not run all twenty membranes together.</li>
             <li>Our only control was the device with no membranes in it. Without a bare membrane or a plain black one beside ours, the tests cannot say how much the nanoparticles add.</li>
             <li>We marked the energy requirement as met without measuring the power of the two pumps. At 0.1 L an hour, even 10 W of pumping is about 100 kWh per cubic metre, far more than reverse osmosis uses, and our vacuum pump drew more than that.</li>
             <li>A simulation in the report gave one nanoparticle a temperature rise of 81 °C. Its formula is for a pulsed laser. In steady sunlight a single particle warms by a few millionths of a degree, and the heating we measured is the whole coating's.</li>

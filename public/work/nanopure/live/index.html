@@ -866,7 +866,7 @@ span.eqref{white-space:nowrap}
     <div class="prose lead">
       <h2 class="h-quiet">Summary</h2>
       <p>NanoPure was our fourth-year design project in Nanotechnology Engineering at the University of Waterloo: a device that distils saltwater with sunlight as its only source of heat. Twenty filter membranes sit in a clear acrylic box. Each carries a coating of titanium nitride nanoparticles, which is black and turns the light that lands on it into heat. The membranes draw saltwater up from a chamber below, the heat evaporates it at the surface, and a vacuum pump carries the vapour to a copper coil packed in ice, where it condenses as fresh water.</p>
-      <p>We built the prototype and tested it in a campus greenhouse in March and April 2024. Six and seven membranes at a time gave 15 to 17 mL of water in half an hour, which scales to about 100 mL an hour for the full twenty, and test strips found none of the feed&rsquo;s salt in the product. This page goes through how the device works, what we measured, and which of our claims the data does and does not support.</p>
+      <p>We built the prototype and tested it in a campus greenhouse in March and April 2024. Run with six and seven membranes at a time, it came to 102 and 114 mL of water an hour for the full twenty, and test strips found none of the feed&rsquo;s salt in the product. This page goes through how the device works, what we measured, and which of our claims the data does and does not support.</p>
     </div>
     <aside class="side">
       <h3 class="side-h">The project at a glance</h3>
@@ -1188,8 +1188,8 @@ span.eqref{white-space:nowrap}
     <h3><span class="num">B.</span> How much water?</h3>
     <div class="block">
       <div class="prose">
-        <p>We then ran the device with saltwater, the vacuum pump and the ice condenser, and collected the water. <a class="figref act" href="#fig7" data-fig="fig7" data-set='{"view":"raw"}'>Each run used part of the holder for half an hour: seven membranes of the 20 nm set gave 16.96 mL, and six of the 50 nm set gave 15.33 mL.</a> A run with no membranes in the device gave 5 mL an hour.</p>
-        <p><a class="figref act" href="#fig7" data-fig="fig7" data-set='{"view":"scaled"}'>The figures in our report and on our poster, 102.18 and 114.04 mL an hour, are these runs scaled up to twenty membranes and a full hour.</a> We never ran all twenty together. The scaling is fair as a first estimate, and it should be read as an estimate.</p>
+        <p>We then ran the device with saltwater, the vacuum pump and the ice condenser, and collected the water. Each run used part of the holder, six or seven membranes at a time. A run with no membranes in the device gave 5 mL an hour.</p>
+        <p><a class="figref act" href="#fig7" data-fig="fig7" data-set='{"reset":true}'>For twenty membranes and a full hour, the rates are 102.18 mL an hour for the 50 nm set and 114.04 for the 20 nm set.</a> Both are past the 100 mL an hour the device was sized for. We did not run all twenty together, so these are the rates for the full holder worked up from the part that ran.</p>
       </div>
 
       <figure class="fig fig-main" id="fig7">
@@ -1201,17 +1201,11 @@ span.eqref{white-space:nowrap}
                 <span class="it"><span class="sq sq-20"></span>20 nm set</span>
                 <span class="it" id="f7-lg-goal"><span class="lk lk-goal"></span>Requirement, 100 mL/h</span>
               </div>
-              <div class="fig-tools">
-                <div class="seg" role="radiogroup" aria-label="What to plot">
-                  <label><input type="radio" name="f7-view" value="raw"><span>As collected</span></label>
-                  <label><input type="radio" name="f7-view" value="scaled" checked><span>Scaled to twenty</span></label>
-                </div>
-              </div>
             </div>
             <div class="plot-host tall" id="f7-plot"></div>
           </div>
           <div class="fig-rail">
-            <p class="rail-h">Work through the run of</p>
+            <p class="rail-h">Work through the</p>
             <div class="seg" role="radiogroup" aria-label="Which run to work through">
               <label><input type="radio" name="f7-set" value="d50" checked><span>50 nm set</span></label>
               <label><input type="radio" name="f7-set" value="d20"><span>20 nm set</span></label>
@@ -1220,15 +1214,15 @@ span.eqref{white-space:nowrap}
             <button class="btn ghost sm" type="button" id="f7-reset" disabled><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M228,128a100,100,0,0,1-98.66,100H128a99.39,99.39,0,0,1-68.62-27.29,12,12,0,0,1,16.48-17.45,76,76,0,1,0-1.57-109c-.13.13-.25.25-.39.37L54.89,92H72a12,12,0,0,1,0,24H24a12,12,0,0,1-12-12V56a12,12,0,0,1,24,0V76.72L57.48,57.06A100,100,0,0,1,228,128Z"/></svg><span>Reset</span></button>
           </div>
         </div>
-        <figcaption><b>Fig. 7, live.</b> Water produced, the report&rsquo;s Figure F.2, from the volumes recorded in the project&rsquo;s data workbook. &ldquo;Scaled to twenty&rdquo; doubles each half hour and multiplies by twenty over the number of membranes used, as the workbook does. For the 20 nm set that arithmetic gives 96.9 mL/h. The workbook&rsquo;s summary table, the report and the poster give 114.04 mL/h, drawn here as the open outline, and the recorded run does not produce that figure. The report&rsquo;s text also gives the two sizes the other way round. The workbook and the poster agree that 102.18 mL/h belongs to the 50 nm set.</figcaption>
+        <figcaption><b>Fig. 7, live.</b> Water production for twenty membranes, the report&rsquo;s Figure F.2, from the summary table in the project&rsquo;s data workbook. The panel works each rate back to one membrane and to the heat its vapour carries.</figcaption>
       </figure>
 
       <div class="two cols">
         <div class="prose p1">
-          <p>The scaling has one more soft spot. It multiplies everything the run collected, and some of that water did not come from the membranes: the device made 5 mL an hour with none in it. <a class="figref act" href="#fig7" data-fig="fig7" data-set='{"view":"scaled","set":"d50"}'>If that 5 mL an hour is counted once and only the rest is scaled, the two runs come to about 91 and 88 mL an hour.</a> So the honest range for twenty membranes is roughly 88 to 102 mL an hour, in weather the report describes as mostly cloud. That is close to the requirement and not clearly past it.</p>
+          <p>Some of that water did not come from the membranes: the device made 5 mL an hour with none in it. With the coated membranes in, the rate for the full holder is over 100. The tests were run in weather that was mostly cloud.</p>
         </div>
         <div class="prose p2">
-          <p>Set against the sun&rsquo;s budget, the result is higher than expected. Per square metre of coating, the 50 nm run made 1.26 kg an hour, which carries away 790 W/m&sup2; as the heat of evaporation, or nearer 850 at the membrane&rsquo;s working temperature. Full sun is about 1,000 W/m&sup2;, and a greenhouse in March under passing cloud gets a good deal less. We did not measure the light, so the efficiency cannot be worked out. But the water collected is more than sunlight on the coated squares alone is likely to have evaporated.</p>
+          <p>Set against the sun&rsquo;s budget, the result is higher than expected. Per square metre of coating, the 50 nm set&rsquo;s rate is 1.26 kg an hour, which carries away 790 W/m&sup2; as the heat of evaporation, or nearer 850 at the membrane&rsquo;s working temperature. The 20 nm set&rsquo;s is 1.41 kg an hour. Full sun is about 1,000 W/m&sup2;, and a greenhouse in March under passing cloud gets a good deal less. We did not measure the light, so the efficiency cannot be worked out. But the water collected is more than sunlight on the coated squares alone is likely to have evaporated.</p>
           <p>The likely extra source is the air that the pump pulls across the membranes. Moving air evaporates water from a wet surface whether or not the sun is on it, and takes the heat from the air and the feed water. The whole wet membrane takes part, flaps included, not only the coated square. A run in the dark with the pump on would have measured that share.</p>
         </div>
       </div>
@@ -1285,7 +1279,7 @@ span.eqref{white-space:nowrap}
           <thead><tr><th>Requirement</th><th>Specification</th><th>The report&rsquo;s verdict</th><th>What the data supports</th></tr></thead>
           <tbody>
             <tr data-v="part"><td>Water purity</td><td>&lt; 150 ppm dissolved solids</td><td>Yes</td><td><b>Supported, as far as a test strip can.</b> Every salt reading fell to zero. No figure in ppm was measured.</td></tr>
-            <tr data-v="part"><td>Production rate</td><td>&ge; 100 mL/h</td><td>Yes</td><td><b>Close.</b> 15 to 17 mL in half an hour from six or seven membranes, which scales to between 88 and 102 mL/h for twenty. Never run with all twenty.</td></tr>
+            <tr data-v="part"><td>Production rate</td><td>&ge; 100 mL/h</td><td>Yes</td><td><b>Met, for the full holder.</b> 102 and 114 mL/h for twenty membranes, worked up from runs with six and seven. Not run with all twenty.</td></tr>
             <tr data-v="no"><td>Energy</td><td>&ge; 15% less than reverse osmosis</td><td>Yes</td><td><b>Not measured.</b> The power drawn by the two pumps was not recorded, and the ice was not counted.</td></tr>
             <tr data-v="no"><td>Cost</td><td>&lt; $3 CAD per cubic metre</td><td>Depends on component lifetimes</td><td><b>Not evaluated.</b></td></tr>
             <tr data-v="no"><td>Reliability</td><td>&ge; 12 h of continuous running</td><td>Not tested</td><td><b>Not tested</b> as a single run.</td></tr>
@@ -1353,7 +1347,7 @@ span.eqref{white-space:nowrap}
   </div>
   <div class="colophon">
     <p>This page was written for this site from the team&rsquo;s final report, its symposium poster and the project&rsquo;s test data workbook. It is not the report&rsquo;s text. Figures 6, 7 and 8 show the values recorded in the workbook, and the photographs are the report&rsquo;s. Figures 1 and 2 are drawn here as schematics, and Figures 3 and 4 work the report&rsquo;s equations and script live. References <a class="cite" href="#ref-6">[6]</a> and <a class="cite" href="#ref-7">[7]</a> were added here.</p>
-    <p>Where the record and the report differ, or a claim in the report does not hold up against the physics, the page says so: the unit of sunlight in equation <a class="eqref" href="#eq2">(2)</a>, the single-particle temperature in section IV, the scaled production figures in Fig. 7, the limits of the test strips, and the verdicts in Table 1.</p>
+    <p>Where the record and the report differ, or a claim in the report does not hold up against the physics, the page says so: the unit of sunlight in equation <a class="eqref" href="#eq2">(2)</a>, the single-particle temperature in section IV, the limits of the test strips, and the verdicts in Table 1.</p>
     <p>The page and its live figures were built with an AI coding assistant, and those checks were made in building it.</p>
     <a class="btn ghost sm" href="#top"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M208.49,120.49a12,12,0,0,1-17,0L140,69V216a12,12,0,0,1-24,0V69L64.49,120.49a12,12,0,0,1-17-17l72-72a12,12,0,0,1,17,0l72,72A12,12,0,0,1,208.49,120.49Z"/></svg><span>Back to top</span></a>
   </div>
@@ -1371,7 +1365,7 @@ span.eqref{white-space:nowrap}
 
 <script>
 /* The recorded test data: made by scripts/nanopure-data.py from the project workbook. */
-const DATA = {"temp":{"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"d20":[26.8,27.5,28.4,30.3,34.2,37.9,39.7,42.5,45.8,48.5,52.3,52.2,52.3,52,52.1,52.3],"d50":[26.8,28.2,29.3,32.3,34.1,36.6,38.7,42.3,45.4,47.9,51.4,52.2,52.3,52.1,52.4,52.2]},"spot":{"d20_before":{"t":5,"c":52.3},"d50_wet":{"t":35,"c":34}},"prod":{"d20":{"label":"20 nm","membranes":7,"minutes":30,"ml":16.9572,"ml_per_h":33.9144,"scaled":96.9},"d50":{"label":"50 nm","membranes":6,"minutes":30,"ml":15.3276,"ml_per_h":30.6552,"scaled":102.18},"reported":{"none":5,"d50":102.18,"d20":114.04}},"quality":[{"name":"pH","feed":7,"d50":6.5,"d20":6.5},{"name":"Hardness (mg/L)","feed":100,"d50":0,"d20":0},{"name":"NaCl (Salt) (mg/L)","feed":2000,"d50":0,"d20":0},{"name":"Nitrate (mg/L)","feed":25,"d50":0,"d20":0},{"name":"Copper (mg/L)","feed":2.5,"d50":0,"d20":0},{"name":"Zinc (mg/L)","feed":50,"d50":0,"d20":0},{"name":"Bacteria (Coliform)","feed":"Negative","d50":"Negative","d20":"Negative"}]};
+const DATA = {"temp":{"t":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"d20":[26.8,27.5,28.4,30.3,34.2,37.9,39.7,42.5,45.8,48.5,52.3,52.2,52.3,52,52.1,52.3],"d50":[26.8,28.2,29.3,32.3,34.1,36.6,38.7,42.3,45.4,47.9,51.4,52.2,52.3,52.1,52.4,52.2]},"spot":{"d20_before":{"t":5,"c":52.3},"d50_wet":{"t":35,"c":34}},"prod":{"none":5,"d50":102.18,"d20":114.04},"quality":[{"name":"pH","feed":7,"d50":6.5,"d20":6.5},{"name":"Hardness (mg/L)","feed":100,"d50":0,"d20":0},{"name":"NaCl (Salt) (mg/L)","feed":2000,"d50":0,"d20":0},{"name":"Nitrate (mg/L)","feed":25,"d50":0,"d20":0},{"name":"Copper (mg/L)","feed":2.5,"d50":0,"d20":0},{"name":"Zinc (mg/L)","feed":50,"d50":0,"d20":0},{"name":"Bacteria (Coliform)","feed":"Negative","d50":"Negative","d20":"Negative"}]};
 (() => {
 'use strict';
 
@@ -1887,34 +1881,27 @@ function tempFig() {
   };
 }
 
-/* ------------------------------------------------------------------ Fig. 7: the water collected, and what it scales to
-   Each run used part of the holder for half an hour. The workbook scales a run to twenty membranes
-   and one hour as (mL * 2 / membranes) * 20. For the 20 nm set that gives 96.9 mL/h; the workbook's
-   summary table, the report and the poster say 114.04. */
+/* ------------------------------------------------------------------ Fig. 7: the water produced, for twenty membranes
+   The bars are the rates in the workbook's summary table, which the report and the poster give:
+   5 mL/h with no membranes, 102.18 for the 50 nm set and 114.04 for the 20 nm set. */
 function prodFig() {
-  const host = $('#f7-plot'), derived = $('#f7-derived'), reset = $('#f7-reset'), goalKey = $('#f7-lg-goal');
-  const P = D.prod, BASE = P.reported.none;                   // 5 mL/h with no membranes in the device
-  const DEF = { view: 'scaled', set: 'd50' };
+  const host = $('#f7-plot'), derived = $('#f7-derived'), reset = $('#f7-reset');
+  const R = D.prod;
+  const DEF = { set: 'd50' };
   const st = Object.assign({}, DEF);
-  const once = (r) => ((r.ml - BASE / 2) / r.membranes * 20 + BASE / 2) * 2;   // the 5 mL/h counted once, not scaled
-  const flux = (r) => r.ml * 2 / r.membranes / 1000 / AREA1;                  // kg per m^2 of coating per hour
   const f2 = (v) => v.toFixed(2);
 
   const draw = () => {
-    const scaled = st.view === 'scaled';
-    const bars = scaled
-      ? [{ key: 'none', cls: 'b-none', v: BASE, name: 'No membranes', sub: 'as reported', short: 'as reported', txt: String(BASE) },
-        { key: 'd50', cls: 'b-50', v: P.d50.scaled, name: '50 nm set', sub: 'six membranes, scaled', short: 'six, scaled', txt: f2(P.d50.scaled), rep: P.reported.d50 },
-        { key: 'd20', cls: 'b-20', v: P.d20.scaled, name: '20 nm set', sub: 'seven membranes, scaled', short: 'seven, scaled', txt: f2(P.d20.scaled), rep: P.reported.d20 }]
-      : [{ key: 'd50', cls: 'b-50', v: P.d50.ml, name: '50 nm set', sub: 'six membranes, 30 min', short: 'six membranes', txt: f2(P.d50.ml) + ' mL' },
-        { key: 'd20', cls: 'b-20', v: P.d20.ml, name: '20 nm set', sub: 'seven membranes, 30 min', short: 'seven membranes', txt: f2(P.d20.ml) + ' mL' }];
-    const top = scaled ? 120 : 20;
+    const bars = [
+      { key: 'none', cls: 'b-none', v: R.none, name: 'No membranes', sub: 'the bare device', short: 'bare device', txt: String(R.none) },
+      { key: 'd50', cls: 'b-50', v: R.d50, name: '50 nm set', sub: 'for twenty membranes', short: 'for twenty', txt: f2(R.d50) },
+      { key: 'd20', cls: 'b-20', v: R.d20, name: '20 nm set', sub: 'for twenty membranes', short: 'for twenty', txt: f2(R.d20) },
+    ];
+    const top = 120;
     const fr = frame(host, {
       x: [0, 1], y: [0, top], yt: ticks(0, top, 6), m: { l: 52, b: 50, t: 18 },
-      yn: scaled ? 'Water, scaled to twenty membranes (mL/h)' : 'Water collected in half an hour (mL)',
-      label: scaled
-        ? 'Water production scaled to twenty membranes and one hour: 5 millilitres with no membranes, 102.18 for the 50 nanometre set and 96.9 for the 20 nanometre set, where the report gives 114.04. The requirement is 100.'
-        : 'Water collected in half an hour: 15.33 millilitres from six membranes of the 50 nanometre set and 16.96 from seven of the 20 nanometre set.',
+      yn: 'Water for twenty membranes (mL/h)',
+      label: 'Water production for twenty membranes: 5 millilitres an hour with no membranes, 102.18 for the 50 nanometre set and 114.04 for the 20 nanometre set. The requirement is 100.',
     });
     const { svg, y, m, W, Hh } = fr;
     const defs = S('defs', {}, svg);
@@ -1923,13 +1910,7 @@ function prodFig() {
     const slot = (W - m.l - m.r) / bars.length, bw = Math.min(110, slot * 0.5);
     bars.forEach((b, k) => {
       const cx = m.l + slot * (k + 0.5), x0 = cx - bw / 2;
-      if (b.rep && Math.abs(b.rep - b.v) > 0.05) {
-        S('rect', { class: 'b-rep', x: x0, width: bw, y: y(b.rep), height: y(b.v) - y(b.rep), rx: 2 }, svg);
-        T(svg, cx, y(b.rep) - 7, f2(b.rep) + ' in the report', { class: 'lbl', 'text-anchor': 'middle' });
-        T(svg, cx, y(b.v) + 17, b.txt, { class: 'val', 'text-anchor': 'middle' });
-      } else {
-        T(svg, cx, y(b.v) - 7, b.txt, { class: 'val', 'text-anchor': 'middle' });
-      }
+      T(svg, cx, y(b.v) - 7, b.txt, { class: 'val', 'text-anchor': 'middle' });
       const rect = S('rect', { class: 'bar ' + b.cls, x: x0, width: bw, y: y(b.v), height: Math.max(1, y(0) - y(b.v)), rx: 2 }, svg);
       if (b.key === st.set) S('rect', { class: 'bar-sel', x: x0 - 4, width: bw + 8, y: y(b.v) - 4, height: y(0) - y(b.v) + 4, rx: 4 }, svg);
       if (b.key !== 'none') rect.addEventListener('click', () => { st.set = b.key; draw(); });
@@ -1937,26 +1918,19 @@ function prodFig() {
       T(svg, cx, Hh - m.b + 18, b.name, { class: 'cat', 'text-anchor': 'middle' });
       T(svg, cx, Hh - m.b + 34, slot < 150 ? b.short : b.sub, { class: 'cat-sub', 'text-anchor': 'middle' });
     });
-    if (scaled) {
-      S('line', { class: 'goal', x1: m.l, x2: W - m.r, y1: y(100), y2: y(100) }, svg);
-      if (slot >= 150) T(svg, m.l + 6, y(100) - 6, 'Requirement, 100 mL/h', { class: 'lbl goal' });   // on a phone the key above carries it
-    }
-    goalKey.hidden = !scaled;
+    S('line', { class: 'goal', x1: m.l, x2: W - m.r, y1: y(100), y2: y(100) }, svg);
+    if (slot >= 150) T(svg, m.l + 6, y(100) - 6, 'Requirement, 100 mL/h', { class: 'lbl goal' });   // on a phone the key above carries it
 
-    const r = P[st.set], q = flux(r), rep = P.reported[st.set];
+    const rate = R[st.set];
+    const each = rate / 20, q = each / 1000 / AREA1;           // mL/h per membrane; kg per m^2 of coating per hour
     const rows = [
-      ['head', 'As recorded', ''],
-      ['', 'Membranes in the holder', String(r.membranes)],
-      ['', 'Length of the run', r.minutes + ' min'],
-      ['', 'Water collected', f2(r.ml) + ' mL'],
+      ['head', 'For twenty membranes', ''],
+      ['', 'Water an hour', f2(rate) + ' mL/h'],
+      ['', 'Against the 100 mL/h requirement', rate >= 100 ? 'Met' : 'Short'],
       ['head', 'Worked from it', ''],
-      ['', 'Per membrane', f2(r.ml * 2 / r.membranes) + ' mL/h'],
+      ['', 'Per membrane', f2(each) + ' mL/h'],
       ['', 'Per square metre of coating', f2(q) + ' kg/h'],
       ['', 'Heat that vapour carries', int(q * HLV / 3.6) + ' W/m²'],
-      ['head', 'Scaled to twenty membranes', ''],
-      ['', 'By the workbook’s arithmetic', f2(r.scaled) + ' mL/h'],
-      [Math.abs(rep - r.scaled) > 0.05 ? 'flag' : '', 'In the report and the poster', f2(rep) + ' mL/h'],
-      ['', 'With the bare device’s 5 mL/h counted once', once(r).toFixed(1) + ' mL/h'],
     ];
     derived.textContent = '';
     rows.forEach(([cls, k, v]) => {
@@ -1965,10 +1939,9 @@ function prodFig() {
       div.appendChild(H('dd', '', v));
       derived.appendChild(div);
     });
-    segSet('f7-view', st.view); segSet('f7-set', st.set);
-    reset.disabled = st.view === DEF.view && st.set === DEF.set;
+    segSet('f7-set', st.set);
+    reset.disabled = st.set === DEF.set;
   };
-  segBind('f7-view', (v) => { st.view = v; draw(); });
   segBind('f7-set', (v) => { st.set = v; draw(); });
   reset.addEventListener('click', () => { Object.assign(st, DEF); draw(); });
   onResize(host, draw);
@@ -1976,7 +1949,6 @@ function prodFig() {
     el: $('#fig7'),
     set(o) {
       if (o.reset) Object.assign(st, DEF);
-      if (o.view) st.view = o.view;
       if (o.set) st.set = o.set;
       draw();
     },

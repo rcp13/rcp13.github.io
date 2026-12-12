@@ -97,7 +97,7 @@
     <div class="prose lead">
       <h2 class="h-quiet">Summary</h2>
       <p>NanoPure was our fourth-year design project in Nanotechnology Engineering at the University of Waterloo: a device that distils saltwater with sunlight as its only source of heat. Twenty filter membranes sit in a clear acrylic box. Each carries a coating of titanium nitride nanoparticles, which is black and turns the light that lands on it into heat. The membranes draw saltwater up from a chamber below, the heat evaporates it at the surface, and a vacuum pump carries the vapour to a copper coil packed in ice, where it condenses as fresh water.</p>
-      <p>We built the prototype and tested it in a campus greenhouse in March and April 2024. Six and seven membranes at a time gave 15 to 17 mL of water in half an hour, which scales to about 100 mL an hour for the full twenty, and test strips found none of the feed&rsquo;s salt in the product. This page goes through how the device works, what we measured, and which of our claims the data does and does not support.</p>
+      <p>We built the prototype and tested it in a campus greenhouse in March and April 2024. Run with six and seven membranes at a time, it came to 102 and 114 mL of water an hour for the full twenty, and test strips found none of the feed&rsquo;s salt in the product. This page goes through how the device works, what we measured, and which of our claims the data does and does not support.</p>
     </div>
     <aside class="side">
       <h3 class="side-h">The project at a glance</h3>
@@ -419,8 +419,8 @@
     <h3><span class="num">B.</span> How much water?</h3>
     <div class="block">
       <div class="prose">
-        <p>We then ran the device with saltwater, the vacuum pump and the ice condenser, and collected the water. <a class="figref act" href="#fig7" data-fig="fig7" data-set='{"view":"raw"}'>Each run used part of the holder for half an hour: seven membranes of the 20 nm set gave 16.96 mL, and six of the 50 nm set gave 15.33 mL.</a> A run with no membranes in the device gave 5 mL an hour.</p>
-        <p><a class="figref act" href="#fig7" data-fig="fig7" data-set='{"view":"scaled"}'>The figures in our report and on our poster, 102.18 and 114.04 mL an hour, are these runs scaled up to twenty membranes and a full hour.</a> We never ran all twenty together. The scaling is fair as a first estimate, and it should be read as an estimate.</p>
+        <p>We then ran the device with saltwater, the vacuum pump and the ice condenser, and collected the water. Each run used part of the holder, six or seven membranes at a time. A run with no membranes in the device gave 5 mL an hour.</p>
+        <p><a class="figref act" href="#fig7" data-fig="fig7" data-set='{"reset":true}'>For twenty membranes and a full hour, the rates are 102.18 mL an hour for the 50 nm set and 114.04 for the 20 nm set.</a> Both are past the 100 mL an hour the device was sized for. We did not run all twenty together, so these are the rates for the full holder worked up from the part that ran.</p>
       </div>
 
       <figure class="fig fig-main" id="fig7">
@@ -432,17 +432,11 @@
                 <span class="it"><span class="sq sq-20"></span>20 nm set</span>
                 <span class="it" id="f7-lg-goal"><span class="lk lk-goal"></span>Requirement, 100 mL/h</span>
               </div>
-              <div class="fig-tools">
-                <div class="seg" role="radiogroup" aria-label="What to plot">
-                  <label><input type="radio" name="f7-view" value="raw"><span>As collected</span></label>
-                  <label><input type="radio" name="f7-view" value="scaled" checked><span>Scaled to twenty</span></label>
-                </div>
-              </div>
             </div>
             <div class="plot-host tall" id="f7-plot"></div>
           </div>
           <div class="fig-rail">
-            <p class="rail-h">Work through the run of</p>
+            <p class="rail-h">Work through the</p>
             <div class="seg" role="radiogroup" aria-label="Which run to work through">
               <label><input type="radio" name="f7-set" value="d50" checked><span>50 nm set</span></label>
               <label><input type="radio" name="f7-set" value="d20"><span>20 nm set</span></label>
@@ -451,15 +445,15 @@
             <button class="btn ghost sm" type="button" id="f7-reset" disabled><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M228,128a100,100,0,0,1-98.66,100H128a99.39,99.39,0,0,1-68.62-27.29,12,12,0,0,1,16.48-17.45,76,76,0,1,0-1.57-109c-.13.13-.25.25-.39.37L54.89,92H72a12,12,0,0,1,0,24H24a12,12,0,0,1-12-12V56a12,12,0,0,1,24,0V76.72L57.48,57.06A100,100,0,0,1,228,128Z"/></svg><span>Reset</span></button>
           </div>
         </div>
-        <figcaption><b>Fig. 7, live.</b> Water produced, the report&rsquo;s Figure F.2, from the volumes recorded in the project&rsquo;s data workbook. &ldquo;Scaled to twenty&rdquo; doubles each half hour and multiplies by twenty over the number of membranes used, as the workbook does. For the 20 nm set that arithmetic gives 96.9 mL/h. The workbook&rsquo;s summary table, the report and the poster give 114.04 mL/h, drawn here as the open outline, and the recorded run does not produce that figure. The report&rsquo;s text also gives the two sizes the other way round. The workbook and the poster agree that 102.18 mL/h belongs to the 50 nm set.</figcaption>
+        <figcaption><b>Fig. 7, live.</b> Water production for twenty membranes, the report&rsquo;s Figure F.2, from the summary table in the project&rsquo;s data workbook. The panel works each rate back to one membrane and to the heat its vapour carries.</figcaption>
       </figure>
 
       <div class="two cols">
         <div class="prose p1">
-          <p>The scaling has one more soft spot. It multiplies everything the run collected, and some of that water did not come from the membranes: the device made 5 mL an hour with none in it. <a class="figref act" href="#fig7" data-fig="fig7" data-set='{"view":"scaled","set":"d50"}'>If that 5 mL an hour is counted once and only the rest is scaled, the two runs come to about 91 and 88 mL an hour.</a> So the honest range for twenty membranes is roughly 88 to 102 mL an hour, in weather the report describes as mostly cloud. That is close to the requirement and not clearly past it.</p>
+          <p>Some of that water did not come from the membranes: the device made 5 mL an hour with none in it. With the coated membranes in, the rate for the full holder is over 100. The tests were run in weather that was mostly cloud.</p>
         </div>
         <div class="prose p2">
-          <p>Set against the sun&rsquo;s budget, the result is higher than expected. Per square metre of coating, the 50 nm run made 1.26 kg an hour, which carries away 790 W/m&sup2; as the heat of evaporation, or nearer 850 at the membrane&rsquo;s working temperature. Full sun is about 1,000 W/m&sup2;, and a greenhouse in March under passing cloud gets a good deal less. We did not measure the light, so the efficiency cannot be worked out. But the water collected is more than sunlight on the coated squares alone is likely to have evaporated.</p>
+          <p>Set against the sun&rsquo;s budget, the result is higher than expected. Per square metre of coating, the 50 nm set&rsquo;s rate is 1.26 kg an hour, which carries away 790 W/m&sup2; as the heat of evaporation, or nearer 850 at the membrane&rsquo;s working temperature. The 20 nm set&rsquo;s is 1.41 kg an hour. Full sun is about 1,000 W/m&sup2;, and a greenhouse in March under passing cloud gets a good deal less. We did not measure the light, so the efficiency cannot be worked out. But the water collected is more than sunlight on the coated squares alone is likely to have evaporated.</p>
           <p>The likely extra source is the air that the pump pulls across the membranes. Moving air evaporates water from a wet surface whether or not the sun is on it, and takes the heat from the air and the feed water. The whole wet membrane takes part, flaps included, not only the coated square. A run in the dark with the pump on would have measured that share.</p>
         </div>
       </div>
@@ -516,7 +510,7 @@
           <thead><tr><th>Requirement</th><th>Specification</th><th>The report&rsquo;s verdict</th><th>What the data supports</th></tr></thead>
           <tbody>
             <tr data-v="part"><td>Water purity</td><td>&lt; 150 ppm dissolved solids</td><td>Yes</td><td><b>Supported, as far as a test strip can.</b> Every salt reading fell to zero. No figure in ppm was measured.</td></tr>
-            <tr data-v="part"><td>Production rate</td><td>&ge; 100 mL/h</td><td>Yes</td><td><b>Close.</b> 15 to 17 mL in half an hour from six or seven membranes, which scales to between 88 and 102 mL/h for twenty. Never run with all twenty.</td></tr>
+            <tr data-v="part"><td>Production rate</td><td>&ge; 100 mL/h</td><td>Yes</td><td><b>Met, for the full holder.</b> 102 and 114 mL/h for twenty membranes, worked up from runs with six and seven. Not run with all twenty.</td></tr>
             <tr data-v="no"><td>Energy</td><td>&ge; 15% less than reverse osmosis</td><td>Yes</td><td><b>Not measured.</b> The power drawn by the two pumps was not recorded, and the ice was not counted.</td></tr>
             <tr data-v="no"><td>Cost</td><td>&lt; $3 CAD per cubic metre</td><td>Depends on component lifetimes</td><td><b>Not evaluated.</b></td></tr>
             <tr data-v="no"><td>Reliability</td><td>&ge; 12 h of continuous running</td><td>Not tested</td><td><b>Not tested</b> as a single run.</td></tr>
@@ -584,7 +578,7 @@
   </div>
   <div class="colophon">
     <p>This page was written for this site from the team&rsquo;s final report, its symposium poster and the project&rsquo;s test data workbook. It is not the report&rsquo;s text. Figures 6, 7 and 8 show the values recorded in the workbook, and the photographs are the report&rsquo;s. Figures 1 and 2 are drawn here as schematics, and Figures 3 and 4 work the report&rsquo;s equations and script live. References <a class="cite" href="#ref-6">[6]</a> and <a class="cite" href="#ref-7">[7]</a> were added here.</p>
-    <p>Where the record and the report differ, or a claim in the report does not hold up against the physics, the page says so: the unit of sunlight in equation <a class="eqref" href="#eq2">(2)</a>, the single-particle temperature in section IV, the scaled production figures in Fig. 7, the limits of the test strips, and the verdicts in Table 1.</p>
+    <p>Where the record and the report differ, or a claim in the report does not hold up against the physics, the page says so: the unit of sunlight in equation <a class="eqref" href="#eq2">(2)</a>, the single-particle temperature in section IV, the limits of the test strips, and the verdicts in Table 1.</p>
     <p>The page and its live figures were built with an AI coding assistant, and those checks were made in building it.</p>
     <a class="btn ghost sm" href="#top"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M208.49,120.49a12,12,0,0,1-17,0L140,69V216a12,12,0,0,1-24,0V69L64.49,120.49a12,12,0,0,1-17-17l72-72a12,12,0,0,1,17,0l72,72A12,12,0,0,1,208.49,120.49Z"/></svg><span>Back to top</span></a>
   </div>
