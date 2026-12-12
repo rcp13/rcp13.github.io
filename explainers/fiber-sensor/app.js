@@ -567,6 +567,10 @@ function resultsFig() {
     const c1 = S('circle', { class: 'p-mean', r: 5.5 }, cross), c2 = S('circle', { class: 'p-max', r: 5.2 }, cross);
     const tag = S('g', { class: 'tag' }, cross);
     const tagR = S('rect', { rx: 4, height: 20, y: m.t - 4 }, tag), tagT = T(tag, 0, m.t + 10, '', { 'text-anchor': 'middle' });
+    // the first run, before sanding: no readings were recorded, so it is drawn as a flat line at the starting value
+    const before = S('g', { class: 'f8-before' }, svg);
+    S('line', { x1: x(0), x2: x(6), y1: y(MEAN[0]), y2: y(MEAN[0]) }, before);
+    T(before, x(3), y(MEAN[0]) - 12, 'Before sanding: about 92 mV at every level (not recorded)', { 'text-anchor': 'middle', class: 'lbl' });
     geo = { svg, x, y, m, W, Hh, span, chord, cv, c1, c2, tagR, tagT, reads };
     const pick = (e) => {
       const r = svg.getBoundingClientRect();
@@ -603,7 +607,7 @@ function resultsFig() {
   const render = () => {
     if (!geo) return;
     const after = st.run === 'after';
-    host.hidden = !after; stepsHost.hidden = !after; empty.hidden = after;
+    geo.svg.dataset.run = st.run; stepsHost.hidden = !after; empty.hidden = after;
     tableHost.hidden = !(st.table && after);
     tableBtn.setAttribute('aria-pressed', String(st.table));
     tableBtn.disabled = !after;

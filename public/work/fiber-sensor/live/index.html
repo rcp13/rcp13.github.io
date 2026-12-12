@@ -729,7 +729,11 @@ h4 .num{color:var(--ink-3);font-weight:400;margin-right:.36em}
 .plot .lbl.strong{fill:var(--ink);font-weight:600}
 .steps{margin-top:18px;padding-top:14px;border-top:1px solid var(--rule)}
 .steps-svg{cursor:default}
-.f8-empty{margin:0;padding:64px 16px;text-align:center;font:400 15px/1.5 var(--f-display);color:var(--ink-2);border:1px dashed var(--rule-2);border-radius:var(--r-s);text-wrap:balance}
+.f8-empty{margin:10px 0 0;padding:12px 16px;text-align:center;font:400 15px/1.5 var(--f-display);color:var(--ink-2);border:1px dashed var(--rule-2);border-radius:var(--r-s);text-wrap:balance}
+.f8-before{display:none}
+.f8-before line{stroke:var(--i);stroke-width:2;stroke-dasharray:7 5}
+.plot[data-run="before"] .f8-before{display:block}
+.plot[data-run="before"] :is(.f8-reads,.ln,.mk,.cross,.f8-span,.f8-chord){display:none!important}
 #fig8 .fig-rail .seg{justify-self:start}
 #fig8 .rail-h + .seg{margin-top:-6px}
 
@@ -1112,7 +1116,7 @@ h4 .num{color:var(--ink-3);font-weight:400;margin-right:.36em}
               </div>
             </div>
             <div class="plot-host tall" id="f8-plot"></div>
-            <p class="f8-empty" id="f8-empty" hidden>No change in the output voltage was measured in this first run. The report records no values for it.</p>
+            <p class="f8-empty" id="f8-empty" hidden>No change in the output voltage was measured in this first run, on the stripped fiber with no roughening. Its readings were not recorded. The output stayed at about 92 mV at every level, so the run is drawn as a flat line.</p>
             <div class="fig-table" id="f8-table" hidden></div>
           </div>
           <div class="fig-rail">
@@ -1821,6 +1825,10 @@ function resultsFig() {
     const c1 = S('circle', { class: 'p-mean', r: 5.5 }, cross), c2 = S('circle', { class: 'p-max', r: 5.2 }, cross);
     const tag = S('g', { class: 'tag' }, cross);
     const tagR = S('rect', { rx: 4, height: 20, y: m.t - 4 }, tag), tagT = T(tag, 0, m.t + 10, '', { 'text-anchor': 'middle' });
+    // the first run, before sanding: no readings were recorded, so it is drawn as a flat line at the starting value
+    const before = S('g', { class: 'f8-before' }, svg);
+    S('line', { x1: x(0), x2: x(6), y1: y(MEAN[0]), y2: y(MEAN[0]) }, before);
+    T(before, x(3), y(MEAN[0]) - 12, 'Before sanding: about 92 mV at every level (not recorded)', { 'text-anchor': 'middle', class: 'lbl' });
     geo = { svg, x, y, m, W, Hh, span, chord, cv, c1, c2, tagR, tagT, reads };
     const pick = (e) => {
       const r = svg.getBoundingClientRect();
@@ -1857,7 +1865,7 @@ function resultsFig() {
   const render = () => {
     if (!geo) return;
     const after = st.run === 'after';
-    host.hidden = !after; stepsHost.hidden = !after; empty.hidden = after;
+    geo.svg.dataset.run = st.run; stepsHost.hidden = !after; empty.hidden = after;
     tableHost.hidden = !(st.table && after);
     tableBtn.setAttribute('aria-pressed', String(st.table));
     tableBtn.disabled = !after;
