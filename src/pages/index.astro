@@ -9,6 +9,8 @@ import fiberTop from '../assets/fiber-top.png';
 import fiberTopDark from '../assets/fiber-top-dark.png';
 import supercapTop from '../assets/supercap-top.png';
 import supercapTopDark from '../assets/supercap-top-dark.png';
+import photonicTop from '../assets/photonic-top.png';
+import photonicTopDark from '../assets/photonic-top-dark.png';
 import sirTop from '../assets/sir-top.png';
 import sirTopDark from '../assets/sir-top-dark.png';
 import sirDots from '../assets/sir-dots.png';
@@ -82,6 +84,18 @@ import sirDotsDark from '../assets/sir-dots-dark.png';
     </article>
 
     <article class="feature-split flip">
+      <a class="shot" href="/work/photonic-circuit/" data-reveal aria-label="Photonic circuit, project page">
+        <ThemedImage light={photonicTop} dark={photonicTopDark} alt="The opening of the photonic circuit explainer: light at 1549.4 nanometres enters a waveguide Bragg grating, which sends 83 percent of it back, ahead of a Mach-Zehnder interferometer." widths={[480, 800, 1200, 1600]} sizes="(max-width: 860px) 94vw, 640px" />
+      </a>
+      <div class="feature-copy" data-reveal>
+        <p class="status">Live</p>
+        <h3 class="display h-item"><a href="/work/photonic-circuit/">Photonic circuit: Bragg grating and Mach-Zehnder</a></h3>
+        <p>A silicon photonic circuit simulated in IPKISS with the SiEPIC PDK. The grating's reflection peak moves 0.0761 nm for every kelvin from 193 K to 443 K. The explainer plots the simulation's own spectra, and marks where my report got the physics wrong.</p>
+        <a class="text-link" href="/work/photonic-circuit/">About this project<Icon name="arrow-right" size={14} weight="bold" /></a>
+      </div>
+    </article>
+
+    <article class="feature-split flip mirror">
       <a class="shot" href="/work/sir-model/" data-reveal aria-label="SIR model explainer, project page">
         <ThemedImage light={sirTop} dark={sirTopDark} alt="The opening of the SIR explainer: a town of 100,000 people drawn as dots, part way through an outbreak." widths={[480, 800, 1200, 1600]} sizes="(max-width: 860px) 94vw, 640px" />
       </a>

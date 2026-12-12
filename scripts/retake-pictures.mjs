@@ -75,6 +75,20 @@ for (const scheme of ['light', 'dark']) {
   await page.locator('#tab4').screenshot({ path: file('supercap-cycling') });
   await page.close();
 
+  // Photonic circuit explainer: the opening at the reflection peak, the grating spectrum with
+  // 200 unit cells, and the temperature sweep with 443 K picked out.
+  page = await open('/work/photonic-circuit/live/', 1440, 810);
+  await settle(page);
+  await page.screenshot({ path: file('photonic-top') });
+  await page.close();
+  page = await open('/work/photonic-circuit/live/', 1440, 1000, '.site-strip,.nav');
+  await page.locator('#fig2').scrollIntoViewIfNeeded(); await settle(page);
+  await page.locator('#fig2').screenshot({ path: file('photonic-spectrum') });
+  await page.locator('#fig5').scrollIntoViewIfNeeded();
+  await page.locator('input[name="f5-temp"][value="5"]').check({ force: true }); await settle(page);
+  await page.locator('#fig5').screenshot({ path: file('photonic-temperature') });
+  await page.close();
+
   // MEMS page: its opening, with the title beside the live figure.
   page = await open('/work/mems-actuators/', 1440, 810, '.none');
   await settle(page);
@@ -82,6 +96,6 @@ for (const scheme of ['light', 'dark']) {
   const factsTop = await page.evaluate(() => document.querySelector('.fact-strip').getBoundingClientRect().top + window.scrollY);
   await page.screenshot({ path: file('mems-top'), clip: { x: 0, y: 0, width: 1440, height: Math.round(factsTop) - 14 } });
   await page.close();
-  console.log(`${scheme}: 10 pictures`);
+  console.log(`${scheme}: 13 pictures`);
 }
 await browser.close();
