@@ -144,7 +144,7 @@ h4 .num{color:var(--ink-3);font-weight:400;margin-right:.36em}
 .steps-svg{cursor:default}
 .f8-empty{margin:10px 0 0;padding:12px 16px;text-align:center;font:400 15px/1.5 var(--f-display);color:var(--ink-2);border:1px dashed var(--rule-2);border-radius:var(--r-s);text-wrap:balance}
 .f8-before{display:none}
-.f8-before line{stroke:var(--i);stroke-width:2;stroke-dasharray:7 5}
+.f8-before line{stroke:var(--i);stroke-width:2}
 .plot[data-run="before"] .f8-before{display:block}
 .plot[data-run="before"] :is(.f8-reads,.ln,.mk,.cross,.f8-span,.f8-chord){display:none!important}
 #fig8 .fig-rail .seg{justify-self:start}
