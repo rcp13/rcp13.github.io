@@ -75,6 +75,19 @@ for (const scheme of ['light', 'dark']) {
   await page.locator('#tab4').screenshot({ path: file('supercap-cycling') });
   await page.close();
 
+  // NanoPure explainer: the opening after ten minutes in the sun, the cross-section of one
+  // membrane in the device, and the production figure scaled to twenty membranes.
+  page = await open('/work/nanopure/live/', 1440, 810);
+  await setRange(page, '#hero-t', 10); await settle(page);
+  await page.screenshot({ path: file('nanopure-top') });
+  await page.close();
+  page = await open('/work/nanopure/live/', 1440, 1000, '.site-strip,.nav');
+  await page.locator('#fig2').scrollIntoViewIfNeeded(); await settle(page);
+  await page.locator('#fig2').screenshot({ path: file('nanopure-cross') });
+  await page.locator('#fig7').scrollIntoViewIfNeeded(); await settle(page);
+  await page.locator('#fig7').screenshot({ path: file('nanopure-results') });
+  await page.close();
+
   // MEMS page: its opening, with the title beside the live figure.
   page = await open('/work/mems-actuators/', 1440, 810, '.none');
   await settle(page);
@@ -82,6 +95,6 @@ for (const scheme of ['light', 'dark']) {
   const factsTop = await page.evaluate(() => document.querySelector('.fact-strip').getBoundingClientRect().top + window.scrollY);
   await page.screenshot({ path: file('mems-top'), clip: { x: 0, y: 0, width: 1440, height: Math.round(factsTop) - 14 } });
   await page.close();
-  console.log(`${scheme}: 10 pictures`);
+  console.log(`${scheme}: 13 pictures`);
 }
 await browser.close();

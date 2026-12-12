@@ -18,9 +18,10 @@ It is a static site built with [Astro](https://astro.build) and published with G
 | `src/data/mems-profiles.json` | The stylus profilometer traces the MEMS page plots. `python scripts/mems-profile-data.py path/to/scan-folder` writes it from the lab's `.csv` files |
 | `src/assets/` | Screenshots of the real projects, used as pictures on the site. Each has a light capture and a `-dark` one. `node scripts/retake-pictures.mjs <preview URL>` retakes them all after a change of look (it needs Playwright, which the build does not) |
 | `public/work/sir-model/live/` | The SIR explainer, running as it is |
-| `explainers/` | The source of explainers written for this site. `fiber-sensor/` is the fiber optic level sensor and `supercapacitor/` the coin cell supercapacitors |
+| `explainers/` | The source of explainers written for this site. `fiber-sensor/` is the fiber optic level sensor, `supercapacitor/` the coin cell supercapacitors and `nanopure/` the solar water purification design project |
 | `public/work/fiber-sensor/live/` | The built sensor explainer and the report's photographs, each at full size and at 800 px wide |
 | `public/work/supercapacitor/live/` | The built supercapacitor explainer |
+| `public/work/nanopure/live/` | The built NanoPure explainer and the report's photographs, each at full size and at 800 px wide |
 | `scripts/` | Makes the live copies from their originals (see below) |
 | `.github/workflows/deploy.yml` | Builds and publishes the site when `main` changes |
 
@@ -74,6 +75,16 @@ made from the lab's own data files, which are not in this repo (it needs `openpy
 
 ```bash
 python3 scripts/supercap-data.py "path/to/NE455D"
+```
+
+The NanoPure explainer, in `explainers/nanopure/`, is built the same way. Its `data.js` holds the
+readings from the project's test data workbook, and its photographs are taken out of the final
+report with their metadata removed. Neither source file is in this repo, and neither path is
+written into it (the scripts need `openpyxl`, Pillow and poppler's `pdfimages`):
+
+```bash
+python3 scripts/nanopure-data.py "path/to/test-data.xlsx"
+python3 scripts/nanopure-pictures.py "path/to/final-report.pdf"
 ```
 
 ## Publishing

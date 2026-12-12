@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NanoPure: Solar-Powered Water Purification | Rhydham Patel</title>
+<meta name="description" content="A fourth-year design project that distils saltwater with sunlight, using membranes coated in titanium nitride nanoparticles. Every chart plots the recorded test data, and the claims are checked against it.">
+<link rel="canonical" href="https://rcp13.github.io/work/nanopure/live/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- The theme picked on the site carries over. With nothing saved, the system setting decides. -->
+<script>(function(){try{var t=localStorage.getItem('site.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap">
+<style>
+{{BASE_CSS}}
+</style>
+<style>
+{{EXTRA_CSS}}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#summary">Skip to the write-up</a>
+
+<div class="site-strip"><div class="wrap"><a href="/work/nanopure/"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg><span>Rhydham Patel, about this project</span></a></div></div>
+
+<header class="nav" id="top">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="NanoPure, back to top">
+      <svg class="brand-mark" viewBox="0 0 40 16" aria-hidden="true"><circle class="bm-sun" cx="9" cy="6" r="4"/><path class="bm-coat" d="M18 9.5h20"/><path class="bm-water" d="M18 13.5h20"/></svg>
+      <span>NanoPure</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#problem">Problem</a>
+      <a href="#principle">How it works</a>
+      <a href="#design">Design</a>
+      <a href="#models">Models</a>
+      <a href="#prototype">Prototype</a>
+      <a href="#tests">Tests</a>
+      <a href="#verdict">Verdict</a>
+      <a href="#references">References</a>
+    </nav>
+    <details class="nav-menu">
+      <summary><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M228,128a12,12,0,0,1-12,12H40a12,12,0,0,1,0-24H216A12,12,0,0,1,228,128ZM40,76H216a12,12,0,0,0,0-24H40a12,12,0,0,0,0,24ZM216,180H40a12,12,0,0,0,0,24H216a12,12,0,0,0,0-24Z"/></svg><span>Contents</span></summary>
+      <div class="nav-pop">
+        <a href="#problem">Problem</a>
+        <a href="#principle">How it works</a>
+        <a href="#design">Design</a>
+        <a href="#models">Models</a>
+        <a href="#prototype">Prototype</a>
+        <a href="#tests">Tests</a>
+        <a href="#verdict">Verdict</a>
+        <a href="#references">References</a>
+      </div>
+    </details>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+
+<main>
+
+<!-- ============================== HERO ============================== -->
+<section class="hero wrap" aria-labelledby="title">
+  <div class="hero-text">
+    <p class="hero-meta"><span>Rhydham C. Patel, in a team of five</span><span>NE 409 Design Project</span><span>April 2024</span></p>
+    <h1 id="title">NanoPure: Solar-Powered Water Purification</h1>
+    <p class="hero-sub">A fourth-year design project: twenty membranes coated with titanium nitride nanoparticles, which turn sunlight into heat and saltwater into distilled water. The charts of the tests plot what we recorded.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#fig1" data-fig="fig1" data-set='{"play":true}'>Put a membrane in the sun</a>
+      <a class="btn ghost" href="#fig7" data-fig="fig7" data-set='{"reset":true}'>See the results</a>
+    </div>
+  </div>
+
+  <div class="hero-vis" id="fig1">
+    <div class="field-head">
+      <div class="field-day"><span>In sunlight for</span><output id="hero-min" for="hero-t">0</output><span>min</span></div>
+      <dl class="field-counts">
+        <div><dt><span class="lk lk-50"></span>50 nm coating</dt><dd id="hero-50">26.8 °C</dd></div>
+        <div><dt><span class="lk lk-20"></span>20 nm coating</dt><dd id="hero-20">26.8 °C</dd></div>
+      </dl>
+    </div>
+    <div class="field"><svg id="hero-svg" viewBox="0 0 458 400" role="img" aria-label="Two white filter membranes lying in sunlight, each with a black square of titanium nitride nanoparticles on it. As the minutes pass, the surface temperature of each coating rises from 26.8 degrees Celsius to about 52."></svg></div>
+    <div class="scrub">
+      <button class="icon-btn" id="hero-play" type="button" aria-label="Put the membranes in the sun"><span class="i-play"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg></span><span class="i-pause"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z"/></svg></span></button>
+      <div class="scrub-track">
+        <svg id="hero-mini" aria-hidden="true"></svg>
+        <div class="scrub-head" aria-hidden="true"></div>
+        <input type="range" id="hero-t" min="0" max="15" step="1" value="0" aria-label="Minutes in sunlight">
+      </div>
+    </div>
+    <p class="field-cap">The drawing is a schematic. The temperatures are the readings we took with an infrared thermometer on two dry membranes, one a minute for fifteen minutes.</p>
+  </div>
+</section>
+
+<!-- ============================== SUMMARY ============================== -->
+<section class="sec wrap" id="summary" data-spy="problem">
+  <div class="two">
+    <div class="prose lead">
+      <h2 class="h-quiet">Summary</h2>
+      <p>NanoPure was our fourth-year design project in Nanotechnology Engineering at the University of Waterloo: a device that distils saltwater with sunlight as its only source of heat. Twenty filter membranes sit in a clear acrylic box. Each carries a coating of titanium nitride nanoparticles, which is black and turns the light that lands on it into heat. The membranes draw saltwater up from a chamber below, the heat evaporates it at the surface, and a vacuum pump carries the vapour to a copper coil packed in ice, where it condenses as fresh water.</p>
+      <p>We built the prototype and tested it in a campus greenhouse in March and April 2024. Six and seven membranes at a time gave 15 to 17 mL of water in half an hour, which scales to about 100 mL an hour for the full twenty, and test strips found none of the feed&rsquo;s salt in the product. This page goes through how the device works, what we measured, and which of our claims the data does and does not support.</p>
+    </div>
+    <aside class="side">
+      <h3 class="side-h">The project at a glance</h3>
+      <dl class="gloss vals req">
+        <div><dt>Goal</dt><dd>100 mL of fresh water an hour from brine as salty as the sea, heated by sunlight alone</dd></div>
+        <div><dt>Coating</dt><dd>Titanium nitride nanoparticles, 20 nm and 50 nm, on 90 mm PVDF membranes</dd></div>
+        <div><dt>My part</dt><dd>I co-designed the system, coated the membranes and ran both prototype tests</dd></div>
+        <div><dt>Tested</dt><dd>In a campus greenhouse, March and April 2024</dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<!-- ============================== I. PROBLEM ============================== -->
+<section class="sec wrap" id="problem" data-spy="problem">
+  <h2 class="chapter"><span class="num">I.</span> The problem</h2>
+  <div class="two">
+    <div class="prose p1">
+      <p class="first"><span class="sc">Fresh water</span> is scarce on many coasts that face an ocean. Reverse osmosis, the usual way to take the salt out of seawater, pushes the water through a membrane at high pressure. It works well, and it needs a steady supply of electricity and a plant to run it. The brief we set ourselves was a small device for places that have neither: one that makes drinkable water from seawater with the sun doing the heating.</p>
+      <p>Distillation is simple in principle. Evaporate the water, leave the salt behind, condense the vapour. Its cost is the heat: evaporating one kilogram of water takes 2,256 kJ, about 0.63 kWh. A solar still that warms a whole basin of water is slow for that reason. The idea we took from the literature is to put the heat only where the evaporation happens. A thin black layer sits at the surface of the water, absorbs the sunlight there, and heats a film of water in place of the whole basin <a class="cite" href="#ref-2">[2]</a>.</p>
+    </div>
+    <aside class="side guide track-side">
+      <h3 class="side-h">Reading the live figures</h3>
+      <ul class="guide-list">
+        <li>The charts in the tests section plot the values we recorded, not a model. The figures with sliders work an equation from this page with the numbers you set.</li>
+        <li>Figure references in the text, such as <a class="figref" href="#fig7" data-fig="fig7" data-set='{"reset":true}'>Fig. 7</a>, take you to that figure and set it to the state being described.</li>
+        <li>Nothing is sent anywhere.</li>
+      </ul>
+      <ul class="guide-key" aria-label="Colour key used in every figure">
+        <li><span class="lk lk-water"></span>Water</li>
+        <li><span class="lk lk-heat"></span>Heat and vapour</li>
+        <li><span class="lk lk-goal"></span>A requirement</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<!-- ============================== II. HOW IT WORKS ============================== -->
+<section class="sec wrap" id="principle" data-spy="principle">
+  <h2 class="chapter"><span class="num">II.</span> How it works</h2>
+
+  <div class="sub">
+    <h3><span class="num">A.</span> Light into heat</h3>
+    <div class="two">
+      <div class="prose p1">
+        <p>The black layer is titanium nitride (TiN) in particles 20 to 50 nm across. TiN is a ceramic that conducts like a metal. Like gold and silver, its particles support a localized surface plasmon resonance: light near the right frequency drives the particle&rsquo;s free electrons back and forth together, and the particle absorbs far more light than its size suggests <a class="cite" href="#ref-5">[5]</a>. The electrons hand that energy to the lattice in well under a picosecond <a class="cite" href="#ref-9">[9]</a>, and it leaves the particle as heat.</p>
+        <p>Gold and silver have narrow resonances. TiN&rsquo;s is broad. In the study we built on, a TiN coating absorbed strongly across the whole 400 to 1,400 nm range it was measured over, with a broad peak near 680 nm <a class="cite" href="#ref-2">[2]</a>. That range holds most of the energy in sunlight. TiN is also hard, chemically inert and much cheaper than gold, and we preferred it to the silver particles of an earlier membrane design <a class="cite" href="#ref-3">[3]</a>.</p>
+      </div>
+      <aside class="side">
+        <h3 class="side-h">Terms</h3>
+        <dl class="gloss vals req terms-dl">
+          <div><dt>TiN</dt><dd>Titanium nitride</dd></div>
+          <div><dt>PVDF</dt><dd>Polyvinylidene fluoride, the membrane&rsquo;s polymer</dd></div>
+          <div><dt>LSPR</dt><dd>Localized surface plasmon resonance</dd></div>
+          <div><dt>One sun</dt><dd>Sunlight at 1 kW/m&sup2;, the standard for clear midday sun at the ground</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+
+  <div class="sub">
+    <h3><span class="num">B.</span> Heat into vapour</h3>
+    <div class="two">
+      <div class="prose p1">
+        <p>The particles sit on a PVDF filter membrane, 90 mm across, with 0.45 &micro;m pores. We used the hydrophilic grade, which soaks up water the way blotting paper does. Each membrane rests on an acrylic platform, and the four curved flaps outside its coated square fold down through slits into the saltwater below (<a class="figref" href="#fig2" data-fig="fig2" data-set='{"show":"water"}'>Fig. 2</a>). Water climbs the flaps and spreads through the membrane to the coating. <a class="figref act" href="#fig2" data-fig="fig2" data-set='{"show":"heat"}'>Sunlight comes through the clear lid, the coating warms, and water evaporates from the membrane&rsquo;s surface.</a> Salt does not evaporate, so it stays behind.</p>
+        <p>The platform matters as much as the coating. It keeps the warm surface out of contact with the bulk of the saltwater, so the heat goes into evaporating a thin film and not into warming the chamber. The published version of this arrangement, with a foam pad where we have the platform, turned 84.5% of one sun into vapour: 1.34 kg of water per square metre per hour <a class="cite" href="#ref-2">[2]</a>.</p>
+      </div>
+      <div class="prose p2">
+        <p><a class="figref act" href="#fig2" data-fig="fig2" data-set='{"show":"vapour"}'>A vacuum pump draws the vapour out of the top chamber</a> and pushes it through a copper coil packed in ice, where it condenses. A small hole in the lid lets air in, so the pump sweeps a steady stream of air across the membranes.</p>
+        <p>Our report calls this membrane distillation. Strictly, it is not. In membrane distillation the membrane is hydrophobic: it holds the liquid back, and only vapour crosses its pores <a class="cite" href="#ref-4">[4]</a>. Here the membrane is a wick and the separation happens at its open surface. The literature&rsquo;s name for that is solar-driven interfacial evaporation <a class="cite" href="#ref-2">[2]</a>, and it is the more accurate one.</p>
+      </div>
+      <div class="track-b">
+        <figure class="fig" id="fig2">
+          <div class="fig-top">
+            <div class="seg wrapseg" role="radiogroup" aria-label="What to pick out in the drawing">
+              <label><input type="radio" name="f2-show" value="all" checked><span>Everything</span></label>
+              <label><input type="radio" name="f2-show" value="water"><span>Saltwater</span></label>
+              <label><input type="radio" name="f2-show" value="heat"><span>Light and heat</span></label>
+              <label><input type="radio" name="f2-show" value="vapour"><span>Vapour</span></label>
+            </div>
+          </div>
+          <svg class="diagram" id="f2-svg" viewBox="0 0 520 340" role="img" aria-label="A cross-section of one membrane in the device. Saltwater flows through the bottom chamber. The membrane lies on an acrylic platform above it, with its flaps folded down through slits into the water. Sunlight comes through the lid onto the black coating on the membrane, and water vapour rises into the top chamber and leaves through an outlet to the vacuum pump."></svg>
+          <dl class="stats compact" id="f2-stats">
+            <div><dt>Membrane</dt><dd><output>90 mm</output></dd></div>
+            <div><dt>Coated square</dt><dd><output>40.5 cm&sup2;</output></dd></div>
+            <div><dt>Wet membrane, running</dt><dd><output>34 °C</output></dd></div>
+            <div><dt>Feed water</dt><dd><output>23 °C</output></dd></div>
+          </dl>
+          <figcaption><b>Fig. 2.</b> One membrane in the device, in cross-section, redrawn from the report&rsquo;s Figure 25. It is not to scale. The two temperatures were read with the infrared thermometer during a production test.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== III. DESIGN ============================== -->
+<section class="sec wrap" id="design" data-spy="design">
+  <h2 class="chapter"><span class="num">III.</span> Design</h2>
+
+  <div class="sub">
+    <h3><span class="num">A.</span> Requirements</h3>
+    <div class="two">
+      <div class="prose p1">
+        <p>We wrote the requirements before we chose a design. Four were primary: the purity of the water, how fast it is made, the energy used against reverse osmosis, and the cost per cubic metre. Three were secondary: running for twelve hours without a stop, water free of bacteria, and a device light enough to move.</p>
+        <p>The one that sized the device is the production rate. Everything in the next section follows from needing 100 mL of water an hour. The last section of this page, <a class="figref" href="#tab1">Table 1</a>, goes back through all seven and sets each against what we measured.</p>
+      </div>
+      <aside class="side">
+        <h3 class="side-h">The requirements</h3>
+        <dl class="gloss vals req reqs">
+          <div><dt>Purity</dt><dd><b>&lt; 150 ppm</b>dissolved solids</dd></div>
+          <div><dt>Rate</dt><dd><b>&ge; 100 mL/h</b></dd></div>
+          <div><dt>Energy</dt><dd><b>&ge; 15%</b>less than reverse osmosis</dd></div>
+          <div><dt>Cost</dt><dd><b>&lt; $3 CAD</b>per cubic metre</dd></div>
+          <div><dt>Reliability</dt><dd><b>&ge; 12 h</b>of continuous running</dd></div>
+          <div><dt>Bacteria</dt><dd>None, by a coliform test</dd></div>
+          <div><dt>Weight</dt><dd><b>&le; 100 kg</b></dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+
+  <div class="sub">
+    <h3><span class="num">B.</span> Sizing the membrane area</h3>
+    <div class="two">
+      <div class="prose p1">
+        <p>The published coating evaporated 1.34 kg m<sup>&minus;2</sup> h<sup>&minus;1</sup> under one sun <a class="cite" href="#ref-2">[2]</a>. At that rate, 100 mL an hour needs this much coated membrane in the light:</p>
+        <div class="eq" id="eq1"><div class="eq-b"><span class="w"><var>A</var></span><span class="op">=</span><span class="fr"><span>0.1 <span class="unit">kg h<sup>&minus;1</sup></span></span><span>1.34 <span class="unit">kg m<sup>&minus;2</sup> h<sup>&minus;1</sup></span></span></span><span class="op">=</span><span class="w">0.0746 <span class="unit">m&sup2;</span></span></div><span class="eq-n">(1)</span></div>
+        <p>A 90 mm disc holds a square 63.64 mm on a side, which is 40.5 cm&sup2;. That makes 18.4 membranes, so nineteen at the least. We built the holder for twenty, in a grid of four by five.</p>
+        <p>The same answer can be reached from the energy. Water evaporated per hour is the sunlight landing on the coating, times the share of it that ends up as vapour, divided by the heat it takes to evaporate a kilogram:</p>
+        <div class="eq" id="eq2"><div class="eq-b"><span class="w"><var>m</var></span><span class="op">=</span><span class="fr"><span><var>A</var> <var>Q</var> <var>&eta;</var></span><span><var>h</var><sub>LV</sub></span></span></div><span class="eq-n">(2)</span></div>
+      </div>
+      <div class="prose p2">
+        <p><a class="figref act" href="#fig3" data-fig="fig3" data-set='{"reset":true}'>With nineteen membranes, sunlight <var>Q</var> of 3,715 kJ m<sup>&minus;2</sup> h<sup>&minus;1</sup>, an efficiency <var>&eta;</var> of 84.5% and <var>h</var><sub>LV</sub> of 2,256 kJ/kg, equation <span class="eqref">(2)</span> gives 107 mL an hour</a>, just over the requirement.</p>
+        <p><a class="figref" href="#fig3" data-fig="fig3" data-set='{"reset":true}'>Fig. 3</a> works the equation live, and two settings are worth trying. <a class="figref act" href="#fig3" data-fig="fig3" data-set='{"n":20,"sun":1,"eff":100}'>Twenty membranes at one sun, with every bit of the light turned into vapour, make 129 mL an hour.</a> That is the ceiling: no coating can beat it, because the sunlight on the coating is all the energy there is. <a class="figref act" href="#fig3" data-fig="fig3" data-set='{"n":20,"sun":0.5,"eff":84.5}'>And under half a sun, a bright but hazy day, the same twenty membranes make 55 mL an hour.</a> The design meets its target only in close to full sun.</p>
+      </div>
+      <div class="track-b">
+        <figure class="fig" id="fig3">
+          <div class="e-ctl">
+            <div class="field-row">
+              <label for="f3-n">Membranes in the holder</label>
+              <output id="f3-n-o" for="f3-n">19</output>
+              <input class="rng" type="range" id="f3-n" min="1" max="20" step="1" value="19">
+            </div>
+            <div class="field-row">
+              <label for="f3-sun">Sunlight <var>Q</var></label>
+              <output id="f3-sun-o" for="f3-sun">1.03 kW/m²</output>
+              <input class="rng" type="range" id="f3-sun" min="0.1" max="1.1" step="0.002" value="1.032">
+            </div>
+            <div class="field-row">
+              <label for="f3-eff">Share of the light that becomes vapour <var>&eta;</var></label>
+              <output id="f3-eff-o" for="f3-eff">84.5%</output>
+              <input class="rng" type="range" id="f3-eff" min="10" max="100" step="0.5" value="84.5">
+            </div>
+          </div>
+          <svg class="diagram" id="f3-svg" viewBox="0 0 520 236" role="img" aria-label="The membrane holder from above, a grid of four by five slots, with the chosen number of coated membranes in place. Beside it a bar shows the water evaporated per hour against the 100 millilitre requirement."></svg>
+          <dl class="stats compact" id="f3-stats">
+            <div><dt>Coated area in the light</dt><dd><output id="f3-area">770 cm²</output></dd></div>
+            <div><dt>Sunlight landing on it</dt><dd><output id="f3-watts">79.4 W</output></dd></div>
+            <div><dt>Water evaporated</dt><dd><output id="f3-ml">107 mL/h</output></dd></div>
+            <div><dt>Against the 100 mL/h requirement</dt><dd><output id="f3-verdict">Met</output></dd></div>
+          </dl>
+          <div class="fig-foot">
+            <figcaption><b>Fig. 3, live.</b> Equation (2) with the report&rsquo;s values. The report writes the sunlight as 3,715.2 kg m<sup>&minus;2</sup> h<sup>&minus;1</sup>. The unit should be kJ m<sup>&minus;2</sup> h<sup>&minus;1</sup>, which is 1.03 kW/m&sup2;, a little over one sun.</figcaption>
+            <button class="btn ghost sm" type="button" id="f3-reset" disabled><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M228,128a100,100,0,0,1-98.66,100H128a99.39,99.39,0,0,1-68.62-27.29,12,12,0,0,1,16.48-17.45,76,76,0,1,0-1.57-109c-.13.13-.25.25-.39.37L54.89,92H72a12,12,0,0,1,0,24H24a12,12,0,0,1-12-12V56a12,12,0,0,1,24,0V76.72L57.48,57.06A100,100,0,0,1,228,128Z"/></svg><span>Reset to the report</span></button>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== IV. MODELS ============================== -->
+<section class="sec wrap" id="models" data-spy="models">
+  <h2 class="chapter"><span class="num">IV.</span> How hot does one particle get?</h2>
+  <div class="two">
+    <div class="prose p1">
+      <p>Alongside the sizing, the team simulated a single TiN particle in sunlight, with a script adapted from an open-source thermoplasmonics code. <a class="figref act" href="#fig4" data-fig="fig4" data-set='{"reset":true}'>It gave a temperature rise of 80.9 °C.</a> That number went on to set the heat input of a COMSOL model of the membrane, and a second estimate of the water the device would make.</p>
+      <p>Checked again for this page, the number does not describe sunlight. The formula in the script is for a pulsed laser. It takes an average intensity of 1,350 W/m&sup2; and a rate of 1,000 pulses a second, and so delivers each millisecond of light in a single instant. The particle jumps 81 °C, then cools in about a tenth of a nanosecond, because it is tiny and surrounded by water. <a class="figref act" href="#fig4" data-fig="fig4" data-set='{"rate":5}'>Set the rate a hundred times higher and the jump is a hundred times smaller.</a> The answer comes from the pulse rate, and sunlight has none.</p>
+      <p>Sunlight is continuous. Under a steady light a particle settles where the heat it absorbs equals the heat it conducts into the water around it <a class="cite" href="#ref-6">[6]</a>:</p>
+      <div class="eq" id="eq3"><div class="eq-b"><span class="w">&Delta;<var>T</var></span><span class="op">=</span><span class="fr"><span><var>&sigma;</var><sub>abs</sub> <var>I</var></span><span><span class="op">4</span><var>&pi;</var> <var>&kappa;</var> <var>r</var></span></span></div><span class="eq-n">(3)</span></div>
+    </div>
+    <div class="prose p2">
+      <p><a class="figref act" href="#fig4" data-fig="fig4" data-set='{"mode":"steady"}'>With the script&rsquo;s own values, equation <span class="eqref">(3)</span> gives nine millionths of a degree.</a> One particle in sunlight barely warms at all.</p>
+      <p>The heating is collective. A coating of about 1 mg/cm&sup2; holds trillions of particles on every square centimetre. Together they absorb nearly all the light that lands on them, and the whole layer, with the membrane and the film of water under it, warms by tens of degrees over minutes. That is what we measured: <a class="figref" href="#fig6" data-fig="fig6" data-set='{"t":10}'>27 °C to 52 °C in ten minutes</a>. The plasmon resonance is the reason the layer is so black. It does not make bursts of heat.</p>
+      <p>Two things follow. The sizing in equations <a class="eqref" href="#eq1">(1)</a> and <a class="eqref" href="#eq2">(2)</a> never used the single-particle number, so the design stands. The COMSOL model and the second estimate both started from it. The first held the coated layer at 108 °C, twice what we later measured on a dry membrane. The second multiplied the particles&rsquo; heat capacity by 80 °C, which gives 31 J, an amount of energy, and then treated it as 31 J every second. I would not rely on either. The energy budget is the sunlight on the coating: 81 W at one sun on twenty membranes.</p>
+    </div>
+    <div class="track-b">
+      <figure class="fig" id="fig4">
+        <div class="fig-top">
+          <div class="seg wrapseg" role="radiogroup" aria-label="How the light arrives">
+            <label><input type="radio" name="f4-mode" value="pulsed" checked><span>As the script ran it, in pulses</span></label>
+            <label><input type="radio" name="f4-mode" value="steady"><span>Continuous sunlight</span></label>
+          </div>
+        </div>
+        <div class="plot-host small" id="f4-plot"></div>
+        <div class="e-ctl f4-ctl">
+          <div class="field-row">
+            <label for="f4-rate">Pulses per second</label>
+            <output id="f4-rate-o" for="f4-rate">1,000</output>
+            <input class="rng" type="range" id="f4-rate" min="2" max="6" step="0.05" value="3">
+          </div>
+          <div class="field-row">
+            <label for="f4-r">Particle radius <var>r</var></label>
+            <output id="f4-r-o" for="f4-r">10 nm</output>
+            <input class="rng" type="range" id="f4-r" min="5" max="50" step="1" value="10">
+          </div>
+        </div>
+        <dl class="stats compact" id="f4-stats">
+          <div><dt>Peak rise, as pulses</dt><dd><output id="f4-peak">80.9 °C</output></dd></div>
+          <div><dt>Time to cool</dt><dd><output id="f4-tau">110 ps</output></dd></div>
+          <div><dt>Rise in continuous sunlight</dt><dd><output id="f4-ss">0.000009 °C</output></dd></div>
+          <div><dt>Measured, whole dry coating</dt><dd><output>25.5 °C</output></dd></div>
+        </dl>
+        <div class="fig-foot">
+          <figcaption><b>Fig. 4, live.</b> The temperature rise of one TiN particle in water, from the formula and the constants in the report&rsquo;s script: a 10 nm radius, an absorption cross-section of 0.5 &times; 10<sup>&minus;15</sup> m&sup2; <a class="cite" href="#ref-8">[8]</a> and 1,350 W/m&sup2;. The report&rsquo;s Figure 7 is the pulsed curve. When the radius changes here, the cross-section is scaled with the particle&rsquo;s volume. The script takes TiN&rsquo;s heat capacity as 387 J kg<sup>&minus;1</sup> K<sup>&minus;1</sup>, where the 37.22 J mol<sup>&minus;1</sup> K<sup>&minus;1</sup> quoted in the report works out to about 600. 1,350 W/m&sup2; is sunlight above the atmosphere. At the ground the standard figure is 1,000 W/m&sup2;.</figcaption>
+          <button class="btn ghost sm" type="button" id="f4-reset" disabled><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M228,128a100,100,0,0,1-98.66,100H128a99.39,99.39,0,0,1-68.62-27.29,12,12,0,0,1,16.48-17.45,76,76,0,1,0-1.57-109c-.13.13-.25.25-.39.37L54.89,92H72a12,12,0,0,1,0,24H24a12,12,0,0,1-12-12V56a12,12,0,0,1,24,0V76.72L57.48,57.06A100,100,0,0,1,228,128Z"/></svg><span>Reset to the report</span></button>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== V. PROTOTYPE ============================== -->
+<section class="sec wrap" id="prototype" data-spy="prototype">
+  <h2 class="chapter"><span class="num">V.</span> The prototype</h2>
+  <div class="two">
+    <div class="prose p1">
+      <p>The device is three acrylic layers clamped together (<a class="figref" href="#fig5">Fig. 5</a>). The saltwater chamber at the bottom has an inlet and an outlet for a small pump that circulates the feed from a beaker. The membrane holder in the middle is a single sheet with twenty squares of laser-cut slits, each slit 63.5 mm by 2 mm, and the flaps of each membrane fold down through them. The evaporation chamber on top is a lid with shallow walls, an outlet to the vacuum pump in one wall and a 3/8 inch hole in the centre to let air in.</p>
+      <p>We chose acrylic for all three layers because it is clear, so the light gets in, it conducts heat poorly, and it is easy to cut and glue. The layers are not glued to each other. Four clamps hold the stack shut, and it comes apart to change the membranes.</p>
+      <p>I coated the membranes with a teammate, the 20 nm set first and the 50 nm set a week later. The loadings came out near 1.2 mg/cm&sup2; for the 20 nm particles and 0.8 mg/cm&sup2; for the 50 nm. So the two sets differ in two ways at once, which matters when reading the results.</p>
+    </div>
+    <div class="prose p2">
+      <p>The condenser is a copper coil in a foam box of ice. The vacuum pump sits between the device and the coil: it pulls vapour and air out of the top chamber and pushes them through the coil, and the water drips into a beaker at the far end.</p>
+    </div>
+    <aside class="side track-side">
+      <h3 class="side-h">The build in numbers</h3>
+      <dl class="gloss vals req">
+        <div><dt>Layers</dt><dd>Three, each from a <b>400 &times; 320 mm</b>sheet of 1/4 inch acrylic</dd></div>
+        <div><dt>Membranes</dt><dd><b>20</b>hydrophilic PVDF, 90 mm, 0.45 &micro;m pores</dd></div>
+        <div><dt>Coated</dt><dd><b>810 cm&sup2;</b>in all, a 63.64 mm square on each</dd></div>
+        <div><dt>Feed</dt><dd><b>0.48 M</b>sodium chloride, 28 g/L, close to seawater</dd></div>
+        <div><dt>Spent</dt><dd><b>$1,115</b>of a $1,750 budget</dd></div>
+      </dl>
+    </aside>
+  </div>
+
+  <div class="photos four" id="fig5">
+    <figure class="fig photo">
+      <button class="photo-zoom" type="button" aria-label="Enlarge Fig. 5a, the device from above">
+        <img src="img/device-top.jpg" srcset="img/device-top-800.jpg 800w, img/device-top.jpg 1600w" sizes="(max-width: 700px) 92vw, 46vw" width="1600" height="894" loading="lazy" alt="The device seen from above on a greenhouse bench: a clear acrylic box held by four clamps, with a grid of twenty square slots. Most slots hold a membrane with a black coating. A tube marked in blue brings saltwater in at the left and a tube marked in red takes vapour out at the right.">
+      </button>
+      <figcaption><span class="cap-text"><b>Fig. 5a.</b> The device from above, with coated membranes in the holder. Saltwater comes in at the left and vapour leaves at the right.</span></figcaption>
+    </figure>
+    <figure class="fig photo">
+      <button class="photo-zoom" type="button" aria-label="Enlarge Fig. 5b, the device from the side">
+        <img src="img/device-side.jpg" srcset="img/device-side-800.jpg 800w, img/device-side.jpg 1536w" sizes="(max-width: 700px) 92vw, 46vw" width="1536" height="863" loading="lazy" alt="The device from the side in the greenhouse: three thin acrylic layers stacked and held shut by large black clamps, with a small water pump in front and a foam box behind.">
+      </button>
+      <figcaption><span class="cap-text"><b>Fig. 5b.</b> The three layers clamped shut, in the greenhouse where we tested.</span></figcaption>
+    </figure>
+    <figure class="fig photo">
+      <button class="photo-zoom" type="button" aria-label="Enlarge Fig. 5c, the vacuum pump and the line to the condenser">
+        <img src="img/vacuum-line.jpg" srcset="img/vacuum-line-800.jpg 800w, img/vacuum-line.jpg 1600w" sizes="(max-width: 700px) 92vw, 46vw" width="1600" height="899" loading="lazy" alt="A vacuum pump on the bench with a clear tube, marked in red, running from the device into the pump and from the pump round to a copper pipe that enters a white foam box.">
+      </button>
+      <figcaption><span class="cap-text"><b>Fig. 5c.</b> The vacuum pump, between the device and the condenser. The red marks follow the vapour.</span></figcaption>
+    </figure>
+    <figure class="fig photo">
+      <button class="photo-zoom" type="button" aria-label="Enlarge Fig. 5d, the condenser coil in ice">
+        <img src="img/condenser.jpg" srcset="img/condenser-800.jpg 800w, img/condenser.jpg 1536w" sizes="(max-width: 700px) 92vw, 46vw" width="1536" height="863" loading="lazy" alt="A coil of copper tube lying in crushed ice inside a white foam box.">
+      </button>
+      <figcaption><span class="cap-text"><b>Fig. 5d.</b> The condenser: a copper coil in ice.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================== VI. TESTS ============================== -->
+<section class="sec wrap" id="tests" data-spy="tests">
+  <h2 class="chapter"><span class="num">VI.</span> Tests</h2>
+
+  <!-- A. heating -->
+  <div class="sub" id="heating">
+    <h3><span class="num">A.</span> Does the coating heat?</h3>
+    <div class="two">
+      <div class="prose p1">
+        <p>The first test was the simplest. We laid a dry coated membrane of each kind in the sun in the greenhouse and read its surface with an infrared thermometer once a minute. <a class="figref act" href="#fig6" data-fig="fig6" data-set='{"t":10}'>Both started at 26.8 °C and climbed almost in a straight line, about 2.5 °C a minute, to 52 °C at ten minutes.</a> <a class="figref act" href="#fig6" data-fig="fig6" data-set='{"t":15}'>Then they held there.</a></p>
+        <p>The two particle sizes cannot be told apart. Our report puts that down to TiN&rsquo;s broad absorption, and the broad point is right: both coatings are black across the solar spectrum, so both take in about the same power. They also differed in loading, 1.2 against 0.8 mg/cm&sup2;, and that made no difference either. Both were probably thick enough already to absorb nearly all the light.</p>
+      </div>
+      <div class="prose p2">
+        <p>What the test cannot show is how much the nanoparticles add. There was no control beside them: no bare membrane, and no membrane with an ordinary black coating. So the test shows that the coating absorbs sunlight well. It does not show that TiN does it better than a cheaper black.</p>
+        <p><a class="figref act" href="#fig6" data-fig="fig6" data-set='{"wet":true}'>In operation the membranes ran much cooler: 34 °C on the wet 50 nm set at the end of a test, with the feed water at 23 °C.</a> That is expected, and it is the point of the design. The power the coating absorbs is now leaving as vapour.</p>
+      </div>
+      <div class="track-b">
+        <figure class="fig" id="fig6">
+          <div class="fig-top">
+            <div class="legend" id="f6-legend">
+              <span class="it"><span class="lk lk-50"></span>50 nm, dry <b id="f6-lg-50"></b></span>
+              <span class="it"><span class="lk lk-20"></span>20 nm, dry <b id="f6-lg-20"></b></span>
+            </div>
+            <div class="fig-tools">
+              <button class="btn ghost sm" type="button" id="f6-wet-btn" aria-pressed="false"><span>In operation</span></button>
+              <button class="btn ghost sm" type="button" id="f6-table-btn" aria-pressed="false"><span>Table</span></button>
+            </div>
+          </div>
+          <div class="plot-host" id="f6-plot"></div>
+          <div class="fig-table" id="f6-table" hidden></div>
+          <dl class="stats compact" id="f6-stats">
+            <div><dt>Start</dt><dd><output>26.8 °C</output></dd></div>
+            <div><dt>Highest reading</dt><dd><output id="f6-max">52.4 °C</output></dd></div>
+            <div><dt>Rise in ten minutes</dt><dd><output id="f6-rise">25.5 °C</output></dd></div>
+            <div><dt>Average over minutes 11 to 15</dt><dd><output id="f6-hold">52.2 °C</output></dd></div>
+          </dl>
+          <figcaption><b>Fig. 6, live.</b> Surface temperature of the two dry coated membranes in sunlight, the report&rsquo;s Figure 27, plotted from the readings in the project&rsquo;s data workbook. The rise and the average are for the 20 nm membrane. &ldquo;In operation&rdquo; adds the two readings taken during a production test. The sunlight itself was not measured.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+  <!-- B. production -->
+  <div class="sub" id="production">
+    <h3><span class="num">B.</span> How much water?</h3>
+    <div class="block">
+      <div class="prose">
+        <p>We then ran the device with saltwater, the vacuum pump and the ice condenser, and collected the water. <a class="figref act" href="#fig7" data-fig="fig7" data-set='{"view":"raw"}'>Each run used part of the holder for half an hour: seven membranes of the 20 nm set gave 16.96 mL, and six of the 50 nm set gave 15.33 mL.</a> A run with no membranes in the device gave 5 mL an hour.</p>
+        <p><a class="figref act" href="#fig7" data-fig="fig7" data-set='{"view":"scaled"}'>The figures in our report and on our poster, 102.18 and 114.04 mL an hour, are these runs scaled up to twenty membranes and a full hour.</a> We never ran all twenty together. The scaling is fair as a first estimate, and it should be read as an estimate.</p>
+      </div>
+
+      <figure class="fig fig-main" id="fig7">
+        <div class="fig-grid">
+          <div class="fig-chart">
+            <div class="fig-top">
+              <div class="legend" id="f7-legend">
+                <span class="it"><span class="sq sq-50"></span>50 nm set</span>
+                <span class="it"><span class="sq sq-20"></span>20 nm set</span>
+                <span class="it" id="f7-lg-goal"><span class="lk lk-goal"></span>Requirement, 100 mL/h</span>
+              </div>
+              <div class="fig-tools">
+                <div class="seg" role="radiogroup" aria-label="What to plot">
+                  <label><input type="radio" name="f7-view" value="raw"><span>As collected</span></label>
+                  <label><input type="radio" name="f7-view" value="scaled" checked><span>Scaled to twenty</span></label>
+                </div>
+              </div>
+            </div>
+            <div class="plot-host tall" id="f7-plot"></div>
+          </div>
+          <div class="fig-rail">
+            <p class="rail-h">Work through the run of</p>
+            <div class="seg" role="radiogroup" aria-label="Which run to work through">
+              <label><input type="radio" name="f7-set" value="d50" checked><span>50 nm set</span></label>
+              <label><input type="radio" name="f7-set" value="d20"><span>20 nm set</span></label>
+            </div>
+            <dl class="derived" id="f7-derived"></dl>
+            <button class="btn ghost sm" type="button" id="f7-reset" disabled><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M228,128a100,100,0,0,1-98.66,100H128a99.39,99.39,0,0,1-68.62-27.29,12,12,0,0,1,16.48-17.45,76,76,0,1,0-1.57-109c-.13.13-.25.25-.39.37L54.89,92H72a12,12,0,0,1,0,24H24a12,12,0,0,1-12-12V56a12,12,0,0,1,24,0V76.72L57.48,57.06A100,100,0,0,1,228,128Z"/></svg><span>Reset</span></button>
+          </div>
+        </div>
+        <figcaption><b>Fig. 7, live.</b> Water produced, the report&rsquo;s Figure F.2, from the volumes recorded in the project&rsquo;s data workbook. &ldquo;Scaled to twenty&rdquo; doubles each half hour and multiplies by twenty over the number of membranes used, as the workbook does. For the 20 nm set that arithmetic gives 96.9 mL/h. The workbook&rsquo;s summary table, the report and the poster give 114.04 mL/h, drawn here as the open outline, and the recorded run does not produce that figure. The report&rsquo;s text also gives the two sizes the other way round. The workbook and the poster agree that 102.18 mL/h belongs to the 50 nm set.</figcaption>
+      </figure>
+
+      <div class="two cols">
+        <div class="prose p1">
+          <p>The scaling has one more soft spot. It multiplies everything the run collected, and some of that water did not come from the membranes: the device made 5 mL an hour with none in it. <a class="figref act" href="#fig7" data-fig="fig7" data-set='{"view":"scaled","set":"d50"}'>If that 5 mL an hour is counted once and only the rest is scaled, the two runs come to about 91 and 88 mL an hour.</a> So the honest range for twenty membranes is roughly 88 to 102 mL an hour, in weather the report describes as mostly cloud. That is close to the requirement and not clearly past it.</p>
+        </div>
+        <div class="prose p2">
+          <p>Set against the sun&rsquo;s budget, the result is higher than expected. Per square metre of coating, the 50 nm run made 1.26 kg an hour, which carries away 790 W/m&sup2; as the heat of evaporation. Full sun is about 1,000 W/m&sup2;, and a greenhouse in March under passing cloud gets a good deal less. We did not measure the light, so the efficiency cannot be worked out. But the water collected is more than sunlight on the coated squares alone is likely to have evaporated.</p>
+          <p>The likely extra source is the air that the pump pulls across the membranes. Moving air evaporates water from a wet surface whether or not the sun is on it, and takes the heat from the air and the feed water. The whole wet membrane takes part, flaps included, not only the coated square. A run in the dark with the pump on would have measured that share.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C. quality -->
+  <div class="sub" id="quality">
+    <h3><span class="num">C.</span> How clean?</h3>
+    <div class="two">
+      <div class="prose p1">
+        <p>After each run we tested the water with a 17-in-1 drinking water test strip and a coliform test vial, and tested the feed the same way (<a class="figref" href="#fig8">Fig. 8</a>). The strip for the feed read 2,000 mg/L of sodium chloride and 100 mg/L of hardness, with some nitrate, copper and zinc. For both products every one of those read zero, and the pH came down slightly, from 7 to 6.5.</p>
+        <p>That is the result distillation should give. The slightly acidic pH is normal too: distilled water takes up carbon dioxide from the air.</p>
+      </div>
+      <div class="prose p2">
+        <p>The limits are the instrument&rsquo;s. A strip reads in coarse steps, so zero means below its first step and not none at all. And 0.48 M sodium chloride is about 28,000 mg/L, so the 2,000 mg/L read for the feed is well short of what was in it. Strips like these are made for tap water. A conductivity meter would have given a number to hold against the 150 ppm requirement.</p>
+        <p>The coliform test was negative for the feed as well as for the two products, so it says nothing about whether the device removes bacteria.</p>
+      </div>
+      <div class="track-b">
+        <figure class="fig" id="fig8">
+          <div class="fig-table always top" id="f8-table"></div>
+          <div class="photos pair">
+            <div class="photo sub-photo">
+              <button class="photo-zoom" type="button" aria-label="Enlarge the photograph of the three test strips">
+                <img src="img/test-strips.jpg" srcset="img/test-strips-800.jpg 800w, img/test-strips.jpg 1405w" sizes="(max-width: 700px) 92vw, 300px" width="1405" height="859" loading="lazy" alt="Three photographs side by side, each of a test strip held against the colour chart on its bottle by a gloved hand. They are labelled seawater, 50 nm 0.8 mg/cm2, and 20 nm 1.2 mg/cm2.">
+              </button>
+              <span class="cap-text" hidden>The test strips for the feed and the two products, each against the kit&rsquo;s colour chart.</span>
+            </div>
+            <div class="photo sub-photo">
+              <button class="photo-zoom" type="button" aria-label="Enlarge the photograph of the three coliform test vials">
+                <img src="img/bacteria-vials.jpg" srcset="img/bacteria-vials-800.jpg 800w, img/bacteria-vials.jpg 1027w" sizes="(max-width: 700px) 92vw, 300px" width="1027" height="792" loading="lazy" alt="Three small vials of yellow to orange liquid on a table, labelled non-potable saltwater, purified water 20 nm, and purified water 50 nm.">
+              </button>
+              <span class="cap-text" hidden>The coliform test vials after 48 hours: the feed and the two products.</span>
+            </div>
+          </div>
+          <figcaption><b>Fig. 8.</b> Water quality, the report&rsquo;s Table 5: the test strip readings as recorded in the project&rsquo;s data workbook, with the strips and the coliform vials they were read from. Parameters the kit tests for that read zero in every sample are left out, as in the report.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== VII. VERDICT ============================== -->
+<section class="sec wrap" id="verdict" data-spy="verdict">
+  <h2 class="chapter"><span class="num">VII.</span> What the data supports</h2>
+
+  <div class="block">
+    <div class="prose">
+      <p>Our report concludes that the device met its requirements. Read against the data, one was met outright, two were met with caveats, and the other four were not measured.</p>
+    </div>
+    <figure class="fig" id="tab1">
+      <div class="fig-table always top">
+        <table class="dt verdict">
+          <thead><tr><th>Requirement</th><th>Specification</th><th>The report&rsquo;s verdict</th><th>What the data supports</th></tr></thead>
+          <tbody>
+            <tr data-v="part"><td>Water purity</td><td>&lt; 150 ppm dissolved solids</td><td>Yes</td><td><b>Supported, as far as a test strip can.</b> Every salt reading fell to zero. No figure in ppm was measured.</td></tr>
+            <tr data-v="part"><td>Production rate</td><td>&ge; 100 mL/h</td><td>Yes</td><td><b>Close.</b> 15 to 17 mL in half an hour from six or seven membranes, which scales to between 88 and 102 mL/h for twenty. Never run with all twenty.</td></tr>
+            <tr data-v="no"><td>Energy</td><td>&ge; 15% less than reverse osmosis</td><td>Yes</td><td><b>Not measured.</b> The power drawn by the two pumps was not recorded, and the ice was not counted.</td></tr>
+            <tr data-v="no"><td>Cost</td><td>&lt; $3 CAD per cubic metre</td><td>Depends on component lifetimes</td><td><b>Not evaluated.</b></td></tr>
+            <tr data-v="no"><td>Reliability</td><td>&ge; 12 h of continuous running</td><td>Not tested</td><td><b>Not tested</b> as a single run.</td></tr>
+            <tr data-v="no"><td>Bacteria-free</td><td>No colour change in a coliform test</td><td>Not tested</td><td><b>Not tested.</b> The feed was negative as well.</td></tr>
+            <tr data-v="yes"><td>Portability</td><td>&le; 100 kg</td><td>Yes</td><td><b>Met.</b> The device is a 400 by 320 mm acrylic stack with two small pumps.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figcaption><b>Table 1.</b> The seven requirements, with the verdict in the report&rsquo;s Table 6 and what the recorded data supports.</figcaption>
+    </figure>
+  </div>
+
+  <div class="sub">
+    <div class="two">
+      <div class="prose p1">
+        <h3>Where it fell short</h3>
+        <p>The energy claim is the one that does not hold up. The heat is free, but the device also ran a vacuum pump and a water pump the whole time, and used ice to condense the vapour. Seawater reverse osmosis uses roughly 2 to 4 kWh of electricity per cubic metre of water <a class="cite" href="#ref-7">[7]</a>. At 0.1 L an hour, even 10 W of pumping comes to 100 kWh per cubic metre. For this design to compete on energy, the vapour has to be moved and condensed without a powered pump or ice.</p>
+        <p>The cost claim has the same problem at this scale. The nanoparticles and membranes for one prototype cost about $760, and at 0.1 L an hour a cubic metre of water is 10,000 hours of sunlight.</p>
+        <p>What the prototype does show is the core of the idea: a coated membrane on an insulating platform heats in the sun, evaporates saltwater from its surface, and the condensed product carries none of the salt that a test strip can see.</p>
+      </div>
+      <div class="prose p2">
+        <p>Our report&rsquo;s own next step was to embed the particles in the pores of the membrane, and not only coat them on top, so that more of the heat goes straight into the water.</p>
+      </div>
+      <aside class="side track-side">
+        <h3 class="side-h">Tests that would settle it</h3>
+        <ul class="terms">
+          <li>Measure the sunlight during every run, so the efficiency can be worked out</li>
+          <li>Run controls: a bare membrane, a plain black coating, and the device in the dark with the pump on</li>
+          <li>Run all twenty membranes for hours, and weigh the water</li>
+          <li>Measure the product with a conductivity meter</li>
+          <li>Record the power the pumps draw</li>
+          <li>Change one thing at a time: two particle sizes at the same loading</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== REFERENCES ============================== -->
+<section class="sec wrap" id="references" data-spy="references">
+  <h2 class="chapter small">Acknowledgements</h2>
+  <div class="prose ack">
+    <p>The team thanks its faculty supervisor, the teaching staff of the design course, the staff of the engineering machine shop, and the biology department for the use of its greenhouse.</p>
+  </div>
+  <h2 class="chapter small refs-h">References</h2>
+  <ol class="refs">
+    <li id="ref-1"><span class="rn">[1]</span><p>S. Yaghoubi <i>et al.</i>, &ldquo;Recent advances in plasmonic chemically modified bioactive membrane applications for the removal of water pollution,&rdquo; <i>Water</i>, vol. 14, no. 22, p. 3616, 2022. <a href="https://doi.org/10.3390/w14223616" rel="noopener">doi:10.3390/w14223616</a></p></li>
+    <li id="ref-2"><span class="rn">[2]</span><p>M. U. Farid, J. A. Kharraz, P. Wang, and A. K. An, &ldquo;High-efficiency solar-driven water desalination using a thermally isolated plasmonic membrane,&rdquo; <i>Journal of Cleaner Production</i>, vol. 271, p. 122684, 2020. <a href="https://doi.org/10.1016/j.jclepro.2020.122684" rel="noopener">doi:10.1016/j.jclepro.2020.122684</a></p></li>
+    <li id="ref-3"><span class="rn">[3]</span><p>A. Politano <i>et al.</i>, &ldquo;Photothermal membrane distillation for seawater desalination,&rdquo; <i>Advanced Materials</i>, vol. 29, no. 2, p. 1603504, 2017. <a href="https://doi.org/10.1002/adma.201603504" rel="noopener">doi:10.1002/adma.201603504</a></p></li>
+    <li id="ref-4"><span class="rn">[4]</span><p>S. Parani and O. S. Oluwafemi, &ldquo;Membrane distillation: recent configurations, membrane surface engineering, and applications,&rdquo; <i>Membranes</i>, vol. 11, no. 12, p. 934, 2021. <a href="https://doi.org/10.3390/membranes11120934" rel="noopener">doi:10.3390/membranes11120934</a></p></li>
+    <li id="ref-5"><span class="rn">[5]</span><p>M. A. Garcia, &ldquo;Surface plasmons in metallic nanoparticles: fundamentals and applications,&rdquo; <i>Journal of Physics D: Applied Physics</i>, vol. 44, no. 28, p. 283001, 2011. <a href="https://doi.org/10.1088/0022-3727/44/28/283001" rel="noopener">doi:10.1088/0022-3727/44/28/283001</a></p></li>
+    <li id="ref-6"><span class="rn">[6]</span><p>F. Alessandro, F. Macedonio, and E. Drioli, &ldquo;Plasmonic phenomena in membrane distillation,&rdquo; <i>Membranes</i>, vol. 13, no. 3, p. 254, 2023. <a href="https://doi.org/10.3390/membranes13030254" rel="noopener">doi:10.3390/membranes13030254</a></p></li>
+    <li id="ref-7"><span class="rn">[7]</span><p>S.-C. Tsai <i>et al.</i>, &ldquo;Evaluation of the specific energy consumption of sea water reverse osmosis integrated with membrane distillation and pressure-retarded osmosis processes with theoretical models,&rdquo; <i>Membranes</i>, vol. 12, no. 4, p. 432, 2022. <a href="https://doi.org/10.3390/membranes12040432" rel="noopener">doi:10.3390/membranes12040432</a></p></li>
+    <li id="ref-8"><span class="rn">[8]</span><p>H. Sugimoto, Y. Ikuno, and M. Fujii, &ldquo;Absolute scattering cross sections of titanium nitride nanoparticles determined by single-particle spectroscopy: implications for plasmonic nanoantennas,&rdquo; <i>ACS Applied Nano Materials</i>, vol. 2, no. 10, pp. 6769-6773, 2019. <a href="https://doi.org/10.1021/acsanm.9b01725" rel="noopener">doi:10.1021/acsanm.9b01725</a></p></li>
+    <li id="ref-9"><span class="rn">[9]</span><p>S. Dal Forno and J. Lischner, &ldquo;Electron-phonon coupling and hot electron thermalization in titanium nitride,&rdquo; <i>Physical Review Materials</i>, vol. 3, no. 11, p. 115203, 2019. <a href="https://doi.org/10.1103/PhysRevMaterials.3.115203" rel="noopener">doi:10.1103/PhysRevMaterials.3.115203</a></p></li>
+  </ol>
+</section>
+
+</main>
+
+<footer class="foot wrap">
+  <div class="bio">
+    <p><b>Rhydham C. Patel</b> was one of the five students on this project, the fourth-year design project (NE 409) of Nanotechnology Engineering at the University of Waterloo, finished in April 2024. He co-designed the system, coated the membranes and ran both prototype tests.</p>
+    <p class="bio-dated">The single-particle and COMSOL simulations were a teammate&rsquo;s work. The other members of the team are not named here.</p>
+  </div>
+  <div class="colophon">
+    <p>This page was written for this site from the team&rsquo;s final report, its symposium poster and the project&rsquo;s test data workbook. It is not the report&rsquo;s text. Figures 6, 7 and 8 show the values recorded in the workbook, and the photographs are the report&rsquo;s. Figures 1 and 2 are drawn here as schematics, and Figures 3 and 4 work the report&rsquo;s equations and script live. References <a class="cite" href="#ref-6">[6]</a> and <a class="cite" href="#ref-7">[7]</a> were added here.</p>
+    <p>Where the record and the report differ, or a claim in the report does not hold up against the physics, the page says so: the unit of sunlight in equation <a class="eqref" href="#eq2">(2)</a>, the single-particle temperature in section IV, the scaled production figures in Fig. 7, the limits of the test strips, and the verdicts in Table 1.</p>
+    <p>The page and its live figures were built with an AI coding assistant, and those checks were made in building it.</p>
+    <a class="btn ghost sm" href="#top"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M208.49,120.49a12,12,0,0,1-17,0L140,69V216a12,12,0,0,1-24,0V69L64.49,120.49a12,12,0,0,1-17-17l72-72a12,12,0,0,1,17,0l72,72A12,12,0,0,1,208.49,120.49Z"/></svg><span>Back to top</span></a>
+  </div>
+</footer>
+
+<div class="pop" id="pop" role="tooltip" hidden></div>
+
+<dialog class="zoom" id="zoom" aria-label="Photograph, enlarged">
+  <img alt="">
+  <div class="zoom-bar">
+    <p class="zoom-cap"></p>
+    <form method="dialog"><button class="btn ghost sm" type="submit"><span>Close</span></button></form>
+  </div>
+</dialog>
+
+<script>
+{{JS}}
+</script>
+
+</body>
+</html>
