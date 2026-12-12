@@ -119,7 +119,7 @@ function heroFig() {
   T(svg, 108, 63, 'through the greenhouse glass', { class: 'h-sub' });
 
   const membranes = [
-    { cx: 118, name: '50 nm particles', load: '0.8 mg/cm²', series: T50 },
+    { cx: 118, name: '50 nm particles', load: '1.2 mg/cm²', series: T50 },
     { cx: 340, name: '20 nm particles', load: '1.2 mg/cm²', series: T20 },
   ].map((mem) => {
     const cy = 280, rx = 98, ry = 37, hx = rx * Math.SQRT1_2, hy = ry * Math.SQRT1_2;
