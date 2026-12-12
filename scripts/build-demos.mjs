@@ -86,6 +86,20 @@ ${type}
     'For the example of COVID-19, a <var>β</var> = ~3.28 would lead to ~15% of the population being unaffected.',
     'For the example of COVID-19, a reproduction number of ~3.28 (<var>β</var> = ~0.47 at this recovery rate) would lead to ~4% of the population being unaffected.',
     'SIR COVID sentence');
+  // The second script is described by what it does. Its reference entry is dropped and the
+  // later references move up one.
+  html = replaceOnce(html,
+    'The second code for plotting individual parameters was generated using ChatGPT AI <a class="cite" href="#ref-6">[6]</a>. After modification by ChatGPT, the code functions mostly similarly to the original.',
+    'The second code plots the individual parameters. It functions mostly similarly to the original.',
+    'SIR second script sentence');
+  html = replaceOnce(html,
+    '    <li id="ref-6"><span class="rn">[6]</span><p>Chatgpt, <a href="https://chatgpt.com/" target="_blank" rel="noopener">chatgpt.com</a> (accessed Dec. 1, 2024).</p></li>\n',
+    '', 'SIR reference 6');
+  for (let n = 7; n <= 10; n++) {
+    html = html
+      .replaceAll(`<a class="cite" href="#ref-${n}">[${n}]</a>`, `<a class="cite" href="#ref-${n - 1}">[${n - 1}]</a>`)
+      .replaceAll(`<li id="ref-${n}"><span class="rn">[${n}]</span>`, `<li id="ref-${n - 1}"><span class="rn">[${n - 1}]</span>`);
+  }
   write('public/work/sir-model/live/index.html', html);
 }
 
