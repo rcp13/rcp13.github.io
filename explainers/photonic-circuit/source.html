@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Waveguide Bragg Grating + Mach Zehnder Interferometer Hybrid Circuit | Rhydham Patel</title>
+<meta name="description" content="The interactive edition of a project report on a simulated silicon photonic circuit: a waveguide Bragg grating followed by a Mach-Zehnder interferometer. The spectra in its live figures are the simulation's own output.">
+<link rel="canonical" href="https://rcp13.github.io/work/photonic-circuit/live/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- The theme picked on the site carries over. With nothing saved, the system setting decides. -->
+<script>(function(){try{var t=localStorage.getItem('site.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap">
+<style>
+{{BASE_CSS}}
+</style>
+<style>
+{{EXTRA_CSS}}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#summary">Skip to the report</a>
+
+<div class="site-strip"><div class="wrap"><a href="/work/photonic-circuit/"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg><span>Rhydham Patel, about this project</span></a></div></div>
+
+<header class="nav" id="top">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Photonic circuit, back to top">
+      <svg class="brand-mark" viewBox="0 0 40 16" aria-hidden="true"><path class="bm-wire" d="M2 8h22"/><path class="bm-a" d="M8 4.5v7M12 4.5v7M16 4.5v7M20 4.5v7"/><path class="bm-b" d="M24 8l4-4.5h10M24 8l4 4.5h10"/></svg>
+      <span>Photonic circuit</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections of the report">
+      <a href="#introduction">Introduction</a>
+      <a href="#design">Design</a>
+      <a href="#simulation">Simulation</a>
+      <a href="#results">Results</a>
+      <a href="#conclusion">Conclusion</a>
+    </nav>
+    <details class="nav-menu">
+      <summary><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M228,128a12,12,0,0,1-12,12H40a12,12,0,0,1,0-24H216A12,12,0,0,1,228,128ZM40,76H216a12,12,0,0,0,0-24H40a12,12,0,0,0,0,24ZM216,180H40a12,12,0,0,0,0,24H216a12,12,0,0,0,0-24Z"/></svg><span>Contents</span></summary>
+      <div class="nav-pop">
+        <a href="#introduction">Introduction</a>
+        <a href="#design">Design</a>
+        <a href="#simulation">Simulation</a>
+        <a href="#results">Results</a>
+        <a href="#conclusion">Conclusion</a>
+      </div>
+    </details>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+
+<main>
+
+<!-- ============================== HERO ============================== -->
+<section class="hero wrap" aria-labelledby="title">
+  <div class="hero-text">
+    <p class="hero-meta"><span>Rhydham Patel</span><span>ECE 9032 Photonic Integrated Circuits</span><span>April 2025</span></p>
+    <h1 id="title">Waveguide Bragg Grating + Mach Zehnder Interferometer Hybrid Circuit</h1>
+    <p class="hero-sub">A silicon photonic circuit laid out and simulated in IPKISS with the SiEPIC PDK, then swept from 193 K to 443 K. The spectra in the live figures are the simulation&rsquo;s own output.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#figH" data-fig="figH" data-set='{"play":true}'>Sweep the wavelength</a>
+      <a class="btn ghost" href="#fig5" data-fig="fig5" data-set='{"play":true}'>Warm the grating</a>
+    </div>
+  </div>
+
+  <div class="hero-vis" id="figH">
+    <div class="field-head">
+      <div class="field-day"><span>Wavelength</span><output id="hero-wl" for="hero-t">1549.4</output><span>nm</span></div>
+      <dl class="field-counts">
+        <div><dt><span class="lk lk-r"></span>Reflected</dt><dd id="hero-r">83.0%</dd></div>
+        <div><dt><span class="lk lk-o"></span>At the output</dt><dd id="hero-o">2.6%</dd></div>
+      </dl>
+    </div>
+    <div class="field"><svg id="hero-svg" viewBox="0 0 458 236" role="img" aria-label="The circuit drawn from the side, not to scale. Light enters from the left, meets a waveguide Bragg grating, then a Y-branch splits it into two arms of equal length and a second Y-branch joins them again at the output. Near 1550 nanometres the grating sends most of the light back. Away from it the light passes through to the output."></svg></div>
+    <div class="scrub">
+      <button class="icon-btn" id="hero-play" type="button" aria-label="Sweep the wavelength"><span class="i-play"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg></span><span class="i-pause"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z"/></svg></span></button>
+      <div class="scrub-track">
+        <svg id="hero-mini" aria-hidden="true"></svg>
+        <div class="scrub-head" aria-hidden="true"></div>
+        <input type="range" id="hero-t" min="0" max="800" step="1" value="494" aria-label="Wavelength of the light, from 1500 to 1580 nanometres">
+      </div>
+    </div>
+    <p class="field-cap">The drawing is an illustration and is not to scale. The readings are the simulation at 300 K with 200 unit cells: the reflection of the grating on its own, and the transmission of the whole circuit at its output.</p>
+  </div>
+</section>
+
+<!-- ============================== ABSTRACT ============================== -->
+<section class="sec wrap" id="summary" data-spy="introduction">
+  <div class="two">
+    <div class="prose lead">
+      <h2 class="h-quiet">Abstract</h2>
+      <p>This project investigates a photonic integrated circuit (PIC) composed of a waveguide Bragg grating (WBG) followed by a Mach-Zehnder Interferometer (MZI) to analyze spectral filtering and temperature sensitivity. The simulation, conducted using IPKISS and the SiEPIC PDK, models the circuit layout and evaluates both standalone and combined optical responses of the WBG and MZI. Emphasis is placed on temperature-induced spectral shifts, offering insights into the design of PIC-based temperature sensors <a class="cite" href="#ref-1">[1]</a>.</p>
+    </div>
+    <aside class="side">
+      <h3 class="side-h">The circuit</h3>
+      <dl class="gloss vals req">
+        <div><dt>Grating</dt><dd>200 unit cells with a period of 0.325 µm, 65 µm long</dd></div>
+        <div><dt>MZI</dt><dd>Two Y-branches joined by two straight arms of 200 µm</dd></div>
+        <div><dt>Length</dt><dd>304.6 µm from input to output</dd></div>
+        <div><dt>Sweep</dt><dd>1500 to 1580 nm at 300 K, then six temperatures from 193 K to 443 K</dd></div>
+        <div><dt>Scope</dt><dd>Simulation only. Nothing was fabricated</dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<!-- ============================== 1. INTRODUCTION ============================== -->
+<section class="sec wrap" id="introduction" data-spy="introduction">
+  <h2 class="chapter"><span class="num">1.</span> Introduction</h2>
+  <div class="two">
+    <div class="prose p1">
+      <p class="first"><span class="sc">Photonic</span> Integrated Circuits (PICs) offer compact, high-performance solutions for signal processing, sensing, and communication. This project explores a hybrid circuit integrating a Waveguide Bragg Grating (WBG) with a Mach-Zehnder Interferometer (MZI), two components that have important roles and are used widely in photonic systems. The material used for the device will be silicon, as it is well supported by IPKISS and the SiEPIC PDK. The WBG acts as a wavelength-specific reflector or filter, while the MZI provides interference-based signal modulation, enabling applications such as optical filtering, demultiplexing, and temperature sensing <a class="cite" href="#ref-2">[2]</a>. The reflected spectrum of the WBG can be collected by other structures and used in a resonator cavity for Laser applications. This circuit allows multiple functions to take place with one device. This simulation aims to characterize the spectral transmission and reflection profiles of the individual WBG, as well as the combined WBG-MZI circuit. Additionally, the temperature sensitivity of the WBG&rsquo;s reflection peak is assessed, which is valuable in photonic sensing applications <a class="cite" href="#ref-3">[3]</a>.</p>
+    </div>
+    <aside class="side guide track-side">
+      <h3 class="side-h">Reading the live figures</h3>
+      <ul class="guide-list">
+        <li>Every curve is the simulation&rsquo;s own output, not a model fitted to it. The switches beside a figure choose which run it shows.</li>
+        <li>Figure references in the text, such as <a class="figref" href="#fig2" data-fig="fig2" data-set='{"reset":true}'>Figure 2</a>, take you to that figure and set it to the state being described.</li>
+        <li>Where the simulation and the text of the report differ, the caption of the figure says so.</li>
+        <li>Nothing is sent anywhere.</li>
+      </ul>
+      <ul class="guide-key" aria-label="Colour key used in every figure">
+        <li><span class="lk lk-t"></span>Transmission of the grating</li>
+        <li><span class="lk lk-r"></span>Reflection of the grating</li>
+        <li><span class="lk lk-o"></span>Output of the whole circuit</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<!-- ============================== 2. OVERVIEW AND GOALS ============================== -->
+<section class="sec wrap" id="goals" data-spy="introduction">
+  <h2 class="chapter"><span class="num">2.</span> Simulation Overview and Goals</h2>
+  <div class="two">
+    <div class="prose p1">
+      <p>The simulation focuses on both component-level and circuit-level behavior. Quantitative objectives include:</p>
+      <ul class="rep">
+        <li><a class="figref act" href="#fig2" data-fig="fig2" data-set='{"reset":true}'>Transmission and reflection spectra of the standalone WBG</a>
+          <ul>
+            <li>Visualize the peak reflection wavelength of the WBG at set conditions</li>
+            <li>Visualize the dropped wavelengths (transmission spectrum)</li>
+          </ul>
+        </li>
+        <li><a class="figref act" href="#fig4" data-fig="fig4" data-set='{"reset":true}'>Transmission spectrum at the MZI output</a>
+          <ul>
+            <li>Output of MZI can be fed into other components</li>
+          </ul>
+        </li>
+        <li><a class="figref act" href="#fig5" data-fig="fig5" data-set='{"play":true}'>Shift in reflection peak wavelength with temperature changes</a>
+          <ul>
+            <li>Shows temperature sensitivity of device</li>
+            <li>Ability to shift wavelength with temperature provides tunability</li>
+          </ul>
+        </li>
+        <li><a class="figref act" href="#fig6" data-fig="fig6" data-set='{"reset":true}'>Estimation of temperature sensitivity in nm/K</a>
+          <ul>
+            <li>Shows temperature sensitivity of device</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+    <aside class="side">
+      <h3 class="side-h">Software modules used</h3>
+      <ul class="terms">
+        <li>IPKISS (2025.03)</li>
+        <li>SiEPIC PDK</li>
+        <li>Matplotlib (for visualization)</li>
+        <li>NumPy (for numerical computation)</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<!-- ============================== 3. DESIGN ============================== -->
+<section class="sec wrap" id="design" data-spy="design">
+  <h2 class="chapter"><span class="num">3.</span> Photonic Circuit Design and Components</h2>
+
+  <div class="sub">
+    <h3><span class="num">3.1</span> Circuit Schematic Overview</h3>
+    <div class="two">
+      <div class="prose p1">
+        <p>The designed PIC consists of:</p>
+        <ul class="rep">
+          <li>WBG Components
+            <ul>
+              <li>A Uniform Waveguide Bragg Grating
+                <ul>
+                  <li>Component used from Luceda Academy example &ldquo;Temperature sensing using Bragg gratings&rdquo; <a class="cite" href="#ref-1">[1]</a></li>
+                  <li>Consists of multiple unit cells. Unit cell is defined first and then the full structure is built based on the number of unit cells desired in the WBG</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li>MZI Components
+            <ul>
+              <li>Two Y-branch splitters
+                <ul>
+                  <li>Used at the output of the WBG/input of the MZI and the output of the MZI</li>
+                  <li>SiEPIC component &ldquo;EbeamY1550&rdquo;</li>
+                </ul>
+              </li>
+              <li>Two straight waveguide arms
+                <ul>
+                  <li>Arms of the MZI</li>
+                  <li>SiEPIC component &ldquo;WaveguideStraight&rdquo;</li>
+                </ul>
+              </li>
+              <li>Components used from Luceda Academy example &ldquo;SiEPIC: Mach-Zehnder interferometer with Y-branches&rdquo; <a class="cite" href="#ref-1">[1]</a></li>
+            </ul>
+          </li>
+        </ul>
+        <p>The input light passes through the WBG, which reflects specific wavelengths while transmitting others. The transmitted signal is split by a Y-branch into two arms of the MZI, which then recombine in a second Y-branch. The full circuit layout is shown in <a class="figref" href="#fig1" data-fig="fig1" data-set='{"reset":true}'>Figure 1</a>, below.</p>
+      </div>
+      <div class="p2">
+        <h3 class="in-col"><span class="num">3.2</span> Component Details and Geometry</h3>
+        <div class="prose">
+          <ul class="rep">
+            <li>Waveguide Bragg Grating (WBG)
+              <ul>
+                <li>Unit cell: Rectangular, alternating widths</li>
+                <li>Number of unit cells: 200
+                  <ul>
+                    <li><a class="figref act" href="#fig2" data-fig="fig2" data-set='{"cells":350}'>Increased number of unit cells can increase reflection peak intensity</a></li>
+                    <li>Increased number of cells also can diminish transmission intensity so there has to be a balance depending on the application needs</li>
+                  </ul>
+                </li>
+                <li>Period (Lambdab): 0.325 µm</li>
+                <li>Grating geometry
+                  <ul>
+                    <li>Width = 0.5 µm</li>
+                    <li>Contrast = 0.088 µm</li>
+                    <li>Duty Cycle = 0.2</li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li>Mach-Zehnder Interferometer (MZI)
+              <ul>
+                <li>SiEPIC component &ldquo;EbeamY1550&rdquo; <a class="cite" href="#ref-1">[1]</a>
+                  <ul><li>Length = 7.4 µm (pre-defined in component)</li></ul>
+                </li>
+                <li>SiEPIC component &ldquo;WaveguideStraight&rdquo; <a class="cite" href="#ref-1">[1]</a>
+                  <ul><li>Length = 200 µm</li></ul>
+                </li>
+              </ul>
+            </li>
+            <li>Total Circuit Length = 304.6 µm</li>
+          </ul>
+        </div>
+      </div>
+      <div class="track-b">
+        <figure class="fig" id="fig1">
+          <div class="fig-top">
+            <div class="seg" role="radiogroup" aria-label="Number of unit cells in the grating">
+              <label><input type="radio" name="f1-cells" value="200" checked><span>200 unit cells</span></label>
+              <label><input type="radio" name="f1-cells" value="350"><span>350 unit cells</span></label>
+            </div>
+          </div>
+          <div class="lay-host" id="f1-layout"></div>
+          <div class="lay-host" id="f1-cell"></div>
+          <dl class="derived budget" id="f1-budget"></dl>
+          <figcaption><b>Fig. 1, live.</b> Full PIC layout with WBG and MZI, drawn to scale along its length from the dimensions in the script. Widths are drawn larger so they can be seen. The lower drawing is three unit cells of the grating, enlarged. The report lists 7.4 µm for the Y-branch. The script counts twice that, 14.8 µm, for each of the two, and the total of 304.6 µm uses that figure.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 4. SIMULATION ============================== -->
+<section class="sec wrap" id="simulation" data-spy="simulation">
+  <h2 class="chapter"><span class="num">4.</span> Simulation Details and Flow of Code</h2>
+  <div class="two">
+    <div class="prose p1">
+      <p>First, we need to define the circuit in python and develop the code for the simulation. The code is documented in the python script named &ldquo;WBG + MZI Simulation&rdquo;. After we have created the circuit layout, we need to create the code which will extract the desired transmission and reflection spectrums and plot it using the matplotlib library. It is assumed the whole device is operating at the same temperature (uniform temperature).</p>
+      <p>The code operates in the following order:</p>
+      <ol class="rep steps">
+        <li>Create the Waveguide Bragg Grating and Mach Zehnder Interferometer circuit
+          <ol>
+            <li>Call the Y-splitter, straight waveguide, and WBG unit cell from the SiEPIC PDK</li>
+            <li>Create the full WBG with the desired number of unit cells</li>
+            <li>Calculate total circuit length</li>
+            <li>Create the connections for the circuit</li>
+            <li>Define the input and output ports of the device</li>
+            <li>Create the circuit using i3.Circuit()</li>
+            <li>Generate and visualize the circuit layout</li>
+          </ol>
+        </li>
+        <li>Plotting the reflection and transmission spectra of the WBG. The plot generated here will be the values measured at the input (reflection) and the output (transmission) of the WBG.
+          <ol>
+            <li>First the wavelength range of the simulation is defined
+              <ol><li>Between 1500 and 1580 nm (~8 pm step size)</li></ol>
+            </li>
+            <li>Calculate the S-matrix of the WBG and determine the transmission and reflection power using the i3.signal_power() function.
+              <ol>
+                <li>Temperature is assumed to be 300K</li>
+                <li>Transmission and reflection power are shown in %</li>
+              </ol>
+            </li>
+          </ol>
+        </li>
+      </ol>
+    </div>
+    <div class="prose p2">
+      <ol class="rep steps" start="3">
+        <li>Plot the transmission spectrum at the MZI output.
+          <ol>
+            <li>First the wavelength range of the simulation is defined
+              <ol><li>Between 1500 and 1580 nm (~8 pm step size)</li></ol>
+            </li>
+            <li>Calculate the S-matrices of the full circuit and determine the transmission power using the i3.signal_power() function.
+              <ol>
+                <li>Temperature is assumed to be 300K</li>
+                <li>Transmission power is shown in %</li>
+              </ol>
+            </li>
+            <li>Plot the transmission spectrum</li>
+          </ol>
+        </li>
+        <li>Plot reflection spectra for multiple temperatures.
+          <ol>
+            <li>Define the wavelength and temperature range
+              <ol>
+                <li>Between 1500 and 1580 nm (~8 pm step size)</li>
+                <li>Temperatures (K) = [193.0, 243.0, 293.0, 343.0, 393.0, 443.0]</li>
+              </ol>
+            </li>
+            <li>Create a for loop that determine the S-matrix of the full circuit at each temperature
+              <ol><li>For loop plots the spectrum at each temperature on the same figure</li></ol>
+            </li>
+          </ol>
+        </li>
+        <li>Plot the peak reflection wavelength at each temperature and create a line of best fit.
+          <ol>
+            <li>Use the array &ldquo;lambda_nm&rdquo; calculated during the for loop
+              <ol><li>Contains peak wavelengths at each temperature</li></ol>
+            </li>
+            <li>Fit a linear model using polyfit() from NumPy library
+              <ol><li>Extract the sensitivity in nm/K</li></ol>
+            </li>
+            <li>Plot the peak wavelength at each simulated temperature and plot the line of best fit alongside the data points</li>
+          </ol>
+        </li>
+      </ol>
+    </div>
+    <aside class="side guide track-side">
+      <h3 class="side-h">What each step draws</h3>
+      <ol class="guide-list stepmap">
+        <li><b>1.</b> The layout, <a class="figref" href="#fig1" data-fig="fig1" data-set='{"reset":true}'>Figure 1</a></li>
+        <li><b>2.</b> The grating on its own, <a class="figref" href="#fig2" data-fig="fig2" data-set='{"reset":true}'>Figures 2 and 3</a></li>
+        <li><b>3.</b> The whole circuit, <a class="figref" href="#fig4" data-fig="fig4" data-set='{"reset":true}'>Figure 4</a></li>
+        <li><b>4.</b> The six temperatures, <a class="figref" href="#fig5" data-fig="fig5" data-set='{"reset":true}'>Figure 5</a></li>
+        <li><b>5.</b> The line of best fit, <a class="figref" href="#fig6" data-fig="fig6" data-set='{"reset":true}'>Figure 6</a></li>
+      </ol>
+      <h3 class="side-h after">Where the script differs from this list</h3>
+      <ul class="guide-list">
+        <li>Step 1a. The grating unit cell comes from the Luceda Academy library, as section 3.1 says. The Y-branch and the straight waveguide come from the SiEPIC PDK.</li>
+        <li>Steps 2 and 3. The script plots power as a fraction from 0 to 1, and the figures here do the same.</li>
+        <li>Step 4b. The script runs the temperature sweep on the grating alone, not on the full circuit.</li>
+        <li>Steps 2 to 4. The spectra are run at 300 K. The sweep has 293 K but not 300 K, so no curve of Figure 5 is the curve of Figure 2.</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<!-- ============================== 5. RESULTS ============================== -->
+<section class="sec wrap" id="results" data-spy="results">
+  <h2 class="chapter"><span class="num">5.</span> Results and Discussion</h2>
+
+  <div class="sub">
+    <h3><span class="num">5.1</span> WBG Standalone Spectrum</h3>
+    <div class="two">
+      <div class="prose p1">
+        <p>The transmission and reflection spectra of the WBG are shown below in <a class="figref" href="#fig2" data-fig="fig2" data-set='{"cells":200}'>Figure 2</a>.</p>
+        <p>The plot of the WBG spectra reveals a strong reflection dip centered near 1550 nm. This behavior confirms the WBG&rsquo;s role as a narrowband reflector <a class="cite" href="#ref-2">[2]</a>. The reflection spectrum demonstrates high reflectivity at the Bragg wavelength, while the transmission shows a complementary notch. To decrease the spread of the spectra, the number of unit cells can be increased. <a class="figref act" href="#fig2" data-fig="fig2" data-set='{"cells":350}'>The effect of increasing the unit cell number (200 unit cells increased to 350) is shown in Figure 3, below.</a></p>
+      </div>
+      <div class="prose p2">
+        <p><a class="figref act" href="#fig2" data-fig="fig2" data-set='{"cells":350}'>The new plot reveals a slightly tighter distribution and increased power in the reflection component.</a> The concern with adding many unit cells is the layout constraints when considering fabrication. This should be considered when designing the device as too many unit cells may not fit or may take up more space than necessary for marginally better gain. The transmission power is also shown to decrease considerably from just above 60% to just under 50%.</p>
+      </div>
+      <aside class="side track-side">
+        <h3 class="side-h">200 cells against 350</h3>
+        <dl class="gloss vals cmp2" id="f2-compare"></dl>
+      </aside>
+    </div>
+    <figure class="fig fig-main" id="fig2">
+      <div class="fig-grid">
+        <div class="fig-chart">
+          <div class="fig-top">
+            <div class="legend" id="f2-legend">
+              <span class="it"><span class="lk lk-t"></span>WBG TE transmission <b id="f2-lg-t"></b></span>
+              <span class="it"><span class="lk lk-r"></span>WBG TE reflection <b id="f2-lg-r"></b></span>
+              <span class="it"><span class="lk lk-ghost"></span><span id="f2-lg-other">350 unit cells</span></span>
+            </div>
+          </div>
+          <div class="plot-host tall" id="f2-plot"></div>
+          <p class="plot-note" id="f2-note" aria-live="polite">Move over the plot to read both curves at one wavelength.</p>
+        </div>
+        <div class="fig-rail">
+          <p class="rail-h">Unit cells in the grating</p>
+          <div class="seg" role="radiogroup" aria-label="Number of unit cells in the grating">
+            <label><input type="radio" name="f2-cells" value="200" checked><span>200, Fig. 2</span></label>
+            <label><input type="radio" name="f2-cells" value="350"><span>350, Fig. 3</span></label>
+          </div>
+          <dl class="derived" id="f2-derived"></dl>
+          <button class="btn ghost sm" type="button" id="f2-reset" disabled><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M228,128a100,100,0,0,1-98.66,100H128a99.39,99.39,0,0,1-68.62-27.29,12,12,0,0,1,16.48-17.45,76,76,0,1,0-1.57-109c-.13.13-.25.25-.39.37L54.89,92H72a12,12,0,0,1,0,24H24a12,12,0,0,1-12-12V56a12,12,0,0,1,24,0V76.72L57.48,57.06A100,100,0,0,1,228,128Z"/></svg><span>Reset</span></button>
+        </div>
+      </div>
+      <figcaption><b>Figs. 2 and 3, live.</b> Transmission and reflection spectra of the WBG grating, with 200 and with 350 unit cells, at 300 K. What the text calls a reflection dip is the peak of the red curve. The dip is in the transmission. Away from that band the two curves do not add up to 1: the unit cell model loses a little light in every cell, which is why the transmission falls as cells are added.</figcaption>
+    </figure>
+  </div>
+
+  <div class="sub">
+    <h3><span class="num">5.2</span> Combined WBG + MZI Spectrum</h3>
+    <div class="block">
+      <div class="prose">
+        <p>The full circuit&rsquo;s transmission spectrum (from WBG input to MZI output) reveals a wavelength-dependent interference pattern, as plotted in <a class="figref" href="#fig4" data-fig="fig4" data-set='{"reset":true}'>Figure 4</a> below.</p>
+        <p><a class="figref act" href="#fig4" data-fig="fig4" data-set='{"view":"zoom","alone":false}'>As expected, interference fringes appear due to phase differences in the MZI arms.</a> MZIs are very sensitive and even very small phase differences can cause interference. <a class="figref act" href="#fig4" data-fig="fig4" data-set='{"view":"all","alone":true}'>The noise observed in Figure 4 around the dropped central wavelength did not appear to the same degree when the transmission spectrum at the output of the WBG was analyzed.</a> This indicates that there are interferences or scattering taking place when the light propagates through the connection &rarr; Y-splitter #1 &rarr; MZI arms &rarr; Y-splitter #2.</p>
+      </div>
+      <figure class="fig fig-main" id="fig4">
+        <div class="fig-grid">
+          <div class="fig-chart">
+            <div class="fig-top">
+              <div class="legend" id="f4-legend">
+                <span class="it"><span class="lk lk-o"></span>MZI Output TE transmission <b id="f4-lg-o"></b></span>
+                <span class="it" id="f4-lg-alone-it"><span class="lk lk-t"></span>Output of the WBG alone <b id="f4-lg-t"></b></span>
+              </div>
+              <div class="fig-tools">
+                <button class="btn ghost sm" type="button" id="f4-alone" aria-pressed="false"><span>Compare with the WBG alone</span></button>
+              </div>
+            </div>
+            <div class="plot-host tall" id="f4-plot"></div>
+            <p class="plot-note" id="f4-note" aria-live="polite"></p>
+          </div>
+          <div class="fig-rail">
+            <p class="rail-h">Show</p>
+            <div class="seg" role="radiogroup" aria-label="Which part of the sweep to show">
+              <label><input type="radio" name="f4-view" value="all" checked><span>Whole sweep</span></label>
+              <label><input type="radio" name="f4-view" value="zoom"><span>1500 to 1520 nm</span></label>
+            </div>
+            <p class="rail-h">Unit cells in the grating</p>
+            <div class="seg" role="radiogroup" aria-label="Number of unit cells in the grating">
+              <label><input type="radio" name="f4-cells" value="200" checked><span>200</span></label>
+              <label><input type="radio" name="f4-cells" value="350"><span>350</span></label>
+            </div>
+            <dl class="derived" id="f4-derived"></dl>
+            <button class="btn ghost sm" type="button" id="f4-reset" disabled><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M228,128a100,100,0,0,1-98.66,100H128a99.39,99.39,0,0,1-68.62-27.29,12,12,0,0,1,16.48-17.45,76,76,0,1,0-1.57-109c-.13.13-.25.25-.39.37L54.89,92H72a12,12,0,0,1,0,24H24a12,12,0,0,1-12-12V56a12,12,0,0,1,24,0V76.72L57.48,57.06A100,100,0,0,1,228,128Z"/></svg><span>Reset</span></button>
+          </div>
+        </div>
+        <figcaption><b>Fig. 4, live.</b> Transmitted spectrum at MZI output, at 300 K. The two arms are the same length, 200 µm, so the interferometer is balanced and its two paths arrive in step at every wavelength: it adds no fringes of its own. The fine ripple repeats about every 1.3 nm, which is the spacing a weak echo between the two Y-branches, 200 µm apart, would give. The grating on its own has no ripple at that spacing.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sub">
+    <h3><span class="num">5.3</span> Temperature Sensitivity Analysis</h3>
+    <div class="block">
+      <div class="prose">
+        <p><a class="figref act" href="#fig5" data-fig="fig5" data-set='{"play":true}'>Reflection spectra at different temperatures reveal a consistent shift of the reflection peak toward longer wavelengths with increasing temperature.</a> This is due to the thermo-optic effect, where the refractive index of silicon changes with temperature <a class="cite" href="#ref-4">[4]</a>. The range of temperature values chosen for the simulation ranges from 193K to 443K in steps of 50K. The plots shown in <a class="figref" href="#fig5" data-fig="fig5" data-set='{"reset":true}'>Figures 5</a> and <a class="figref" href="#fig6" data-fig="fig6" data-set='{"reset":true}'>6</a> below show the full reflection spectrum at various temperature values and the peak reflection wavelengths versus temperature, respectively.</p>
+      </div>
+      <figure class="fig fig-main" id="fig5">
+        <div class="fig-grid">
+          <div class="fig-chart">
+            <div class="fig-top">
+              <div class="legend" id="f5-legend">
+                <span class="it"><span class="lk lk-r"></span><span id="f5-lg-sel">T = 293 K</span></span>
+                <span class="it"><span class="lk lk-ghost"></span>The other five temperatures</span>
+                <span class="it"><span class="dotk"></span>Peak the script picks</span>
+              </div>
+              <div class="fig-tools">
+                <button class="btn ghost sm play" type="button" id="f5-play" data-on="0"><span class="i-play"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg></span><span class="i-pause"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z"/></svg></span><span>Warm it up</span></button>
+              </div>
+            </div>
+            <div class="plot-host tall" id="f5-plot"></div>
+          </div>
+          <div class="fig-rail">
+            <p class="rail-h">Temperature, K</p>
+            <div class="seg wrapseg" role="radiogroup" aria-label="Temperature of the grating" id="f5-temps"></div>
+            <dl class="derived" id="f5-derived"></dl>
+            <button class="btn ghost sm" type="button" id="f5-reset" disabled><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M228,128a100,100,0,0,1-98.66,100H128a99.39,99.39,0,0,1-68.62-27.29,12,12,0,0,1,16.48-17.45,76,76,0,1,0-1.57-109c-.13.13-.25.25-.39.37L54.89,92H72a12,12,0,0,1,0,24H24a12,12,0,0,1-12-12V56a12,12,0,0,1,24,0V76.72L57.48,57.06A100,100,0,0,1,228,128Z"/></svg><span>Reset</span></button>
+          </div>
+        </div>
+        <figcaption><b>Fig. 5, live.</b> Reflection spectra of the WBG at various temperatures, with 200 unit cells. The green mark is the highest point of the curve, the wavelength the script records for that temperature.</figcaption>
+      </figure>
+    </div>
+
+    <div class="two after-fig">
+      <div class="prose p1">
+        <p>As the temperature increase, the reflection spectrum is red shifted (shifts towards longer wavelengths). <a class="figref act" href="#fig6" data-fig="fig6" data-set='{"reset":true}'>The wavelength shifts by about 20 nm in this design.</a> This provides a wide range for peak wavelength tuning in the device, as desired. The linear line of best fit reveals that the sensitivity of the peak wavelength is about 0.0761 nm/K. Using this characteristic of the device, the reflection peak shift could be used to develop a tunable Laser structure. The device provides a tuning range which falls within the C-band which can be useful for communications applications. Furthermore, we can calculate the thermos-optic coefficient using the wavelength&rsquo;s sensitivity to temperature to compare it to the accepted value for typical silicon.</p>
+        <div class="eq" id="eq1"><div class="eq-b"><span class="fr"><span><var>dλ</var></span><span><var>dT</var></span></span><span class="op">=</span><span class="op">0.0761</span><span class="fr unitfr"><span class="op">nm</span><span class="op">K</span></span></div></div>
+        <p>From the Bragg condition we have, where Λ is the grating period:</p>
+        <div class="eq" id="eq2"><div class="eq-b"><span class="w"><var>λ</var></span><span class="op">=</span><span class="w"><span class="op">2</span><var>n</var><sub>eff</sub> <span class="op">Λ</span></span></div></div>
+        <p>Differentiate both sides:</p>
+        <div class="eq" id="eq3"><div class="eq-b"><span class="fr"><span><var>dλ</var></span><span><var>dT</var></span></span><span class="op">=</span><span class="op">2Λ</span><span class="fr"><span><var>dn</var><sub>eff</sub></span><span><var>dT</var></span></span></div></div>
+      </div>
+      <div class="prose p2">
+        <p>Rearrange for the refractive index dependence on temperature (thermo-optic coefficient):</p>
+        <div class="eq" id="eq4"><div class="eq-b"><span class="fr"><span><var>dn</var><sub>eff</sub></span><span><var>dT</var></span></span><span class="op">=</span><span class="fr"><span class="op">1</span><span class="op">2Λ</span></span><span class="fr"><span><var>dλ</var></span><span><var>dT</var></span></span></div></div>
+        <p>Plug in and solve:</p>
+        <div class="eq" id="eq5"><div class="eq-b"><span class="fr"><span><var>dn</var><sub>eff</sub></span><span><var>dT</var></span></span><span class="op">=</span><span class="fr"><span class="op">1</span><span class="op">2(325 nm)</span></span><span class="par l">(</span><span class="op">0.0761</span><span class="fr unitfr"><span class="op">nm</span><span class="op">k</span></span><span class="par r">)</span></div></div>
+        <p><a class="figref act" href="#figTO" data-fig="figTO" data-set='{"reset":true}'>Calculating for the thermo-optic coefficient gives approximately 1.17 x 10<sup>-4</sup> [1/K].</a> This value is within the typical range of silicon which is around 1.5 &ndash; 2.0 x 10<sup>-4</sup> [1/K] <a class="cite" href="#ref-4">[4]</a>. This shows that the simulation results are reasonable.</p>
+      </div>
+      <div class="track-b">
+        <div class="stack">
+          <figure class="fig" id="fig6">
+            <div class="plot-host small" id="f6-plot"></div>
+            <dl class="stats compact" id="f6-stats">
+              <div><dt>Slope of the fit</dt><dd><output id="f6-slope">0.0761 nm/K</output></dd></div>
+              <div><dt>Shift from 193 K to 443 K</dt><dd><output id="f6-shift">19.02 nm</output></dd></div>
+              <div><dt>Peaks, lowest and highest</dt><dd><output id="f6-span">1541.28 to 1560.30 nm</output></dd></div>
+              <div><dt>Furthest point from the line</dt><dd><output id="f6-res">0.01 nm</output></dd></div>
+            </dl>
+            <figcaption><b>Fig. 6, live.</b> Peak reflection wavelength at various temperatures, with the line of best fit. The points are the peaks marked in <a class="figref" href="#fig5" data-fig="fig5" data-set='{"reset":true}'>Fig. 5</a>. The shift the text rounds to 20 nm is 19.02 nm, and the whole range lies inside the C-band, 1530 to 1565 nm. The line is this straight because the model holds the thermo-optic coefficient of silicon constant over all 250 K.</figcaption>
+          </figure>
+          <figure class="fig" id="figTO">
+            <div class="e-ctl">
+              <div class="field-row">
+                <label for="to-ng">Group index used, <var>n</var><sub>g</sub></label>
+                <output id="to-ng-o" for="to-ng">2.38</output>
+                <input class="rng" type="range" id="to-ng" min="2.383" max="4.6" step="0.001" value="2.383">
+                <div class="tick-row" id="to-ticks"></div>
+              </div>
+            </div>
+            <div class="to-line" id="to-line"></div>
+            <dl class="stats compact" id="to-stats">
+              <div><dt>Thermo-optic coefficient</dt><dd><output id="to-val">1.17 × 10<sup>-4</sup> /K</output></dd></div>
+              <div><dt>Range the report cites</dt><dd><output id="to-in">Below it</output></dd></div>
+            </dl>
+            <div class="fig-foot">
+              <figcaption><b>The last equation, live.</b> 1.17 × 10<sup>-4</sup> lies below the range of 1.5 to 2.0 × 10<sup>-4</sup> the report cites, not within it. The derivation treats <var>n</var><sub>eff</sub> as changing with temperature only. It also changes with wavelength, and allowing for that replaces 2Λ with <var>λ</var>/<var>n</var><sub>g</sub>, where <var>n</var><sub>g</sub> is the group index. The spacing of the side lobes in <a class="figref" href="#fig2" data-fig="fig2" data-set='{"cells":200}'>Fig. 2</a> gives <var>n</var><sub>g</sub> of about 4.0, and with it the same slope gives about 2.0 × 10<sup>-4</sup> for the guided mode, inside the range. The unit cell model itself takes 2.0 × 10<sup>-4</sup> per kelvin for silicon at every temperature, so the calculation returns what the model was given.</figcaption>
+              <button class="btn ghost sm" type="button" id="to-reset" disabled><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M228,128a100,100,0,0,1-98.66,100H128a99.39,99.39,0,0,1-68.62-27.29,12,12,0,0,1,16.48-17.45,76,76,0,1,0-1.57-109c-.13.13-.25.25-.39.37L54.89,92H72a12,12,0,0,1,0,24H24a12,12,0,0,1-12-12V56a12,12,0,0,1,24,0V76.72L57.48,57.06A100,100,0,0,1,228,128Z"/></svg><span>Reset to the report</span></button>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 6. CONCLUSION ============================== -->
+<section class="sec wrap" id="conclusion" data-spy="conclusion">
+  <h2 class="chapter"><span class="num">6.</span> Summary and Conclusion</h2>
+  <div class="two">
+    <div class="prose closing">
+      <p>This project successfully demonstrates the simulation of a photonic integrated circuit combining a Waveguide Bragg Grating and a Mach-Zehnder Interferometer using IPKISS and the SiEPIC PDK. The WBG performs selective wavelength filtering, while the MZI modulates the transmitted signal. Simulations confirm the spectral behavior of the WBG, the MZI interference pattern, and a temperature sensitivity of 0.0764 nm/K. Such a PIC can serve as a compact and integrated temperature sensor or spectral analyzer. The modular design using standard PDK components also showcases how reusable IPKISS blocks can enable scalable PIC design.</p>
+    </div>
+    <aside class="side">
+      <h3 class="side-h">What the simulation gave</h3>
+      <ul class="terms" id="sum-list">
+        <li>A reflection peak of 0.83 at 1549.43 nm, at 300 K with 200 unit cells</li>
+        <li>A peak that moves 19.02 nm between 193 K and 443 K</li>
+        <li>A sensitivity of 0.0761 nm/K. The 0.0764 in the conclusion is a slip: section 5.3 and the fit both give 0.0761</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<!-- ============================== REFERENCES ============================== -->
+<section class="sec wrap" id="references" data-spy="conclusion">
+  <h2 class="chapter small refs-h">References</h2>
+  <ol class="refs">
+    <li id="ref-1"><span class="rn">[1]</span><p>&ldquo;Welcome to Luceda Academy,&rdquo; Welcome to Luceda Academy - Luceda Academy 2025.03 documentation, <a href="https://academy.lucedaphotonics.com/" rel="noopener">academy.lucedaphotonics.com</a> (accessed Apr. 25, 2025).</p></li>
+    <li id="ref-2"><span class="rn">[2]</span><p>W. Bogaerts <i>et al.</i>, &ldquo;Silicon microring resonators,&rdquo; <i>Laser &amp; Photonics Reviews</i>, vol. 6, no. 1, pp. 47&ndash;73, Sep. 2011. <a href="https://doi.org/10.1002/lpor.201100017" rel="noopener">doi:10.1002/lpor.201100017</a></p></li>
+    <li id="ref-3"><span class="rn">[3]</span><p>G. T. Reed, G. Mashanovich, F. Y. Gardes, and D. J. Thomson, &ldquo;Silicon Optical Modulators,&rdquo; <i>Nature Photonics</i>, vol. 4, no. 8, pp. 518&ndash;526, Jul. 2010. <a href="https://doi.org/10.1038/nphoton.2010.179" rel="noopener">doi:10.1038/nphoton.2010.179</a></p></li>
+    <li id="ref-4"><span class="rn">[4]</span><p>Arxiv, <a href="https://arxiv.org/pdf/physics/0606168" rel="noopener">arxiv.org/pdf/physics/0606168</a> (accessed Apr. 26, 2025).</p></li>
+  </ol>
+</section>
+
+</main>
+
+<footer class="foot wrap">
+  <div class="bio">
+    <p><b>Rhydham Patel</b> wrote this report in April 2025 for ECE 9032, Photonic Integrated Circuits, during his MEng at Western University. It is the second project of the course and was done alone.</p>
+    <p class="bio-dated">The circuit was simulated only. The grating and the interferometer are built from Luceda Academy examples, as the report says, and the Y-branch and waveguides come from the SiEPIC PDK.</p>
+  </div>
+  <div class="colophon">
+    <p>This is the interactive edition of the final report for the second project of ECE 9032. The text is the report&rsquo;s, and the lists keep its order. The curves in Figs. 2, 3, 5 and 6 are the output of the simulation, run again from the same unit cell model at the same wavelengths and temperatures and checked against the figures the script saved. The output of the whole circuit in Fig. 4 is traced from the saved figure, since that run needs the PDK. Figure 1 is redrawn from the dimensions in the script, and the opening drawing is an illustration.</p>
+    <p>Where the simulation and the text differ, the figure says so in its caption: the length of the Y-branch in Fig. 1, the word dip in section 5.1, the cause of the ripple in Fig. 4, the size of the shift and the thermo-optic coefficient in section 5.3, and the 0.0764 in the conclusion.</p>
+    <p>Two more points are left as written. References [2] and [3] are about microring resonators and modulators, and do not directly support the claims on Bragg gratings and temperature sensing they are cited for. A tunable laser would also need a gain medium, which silicon does not give.</p>
+    <a class="btn ghost sm" href="#top"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M208.49,120.49a12,12,0,0,1-17,0L140,69V216a12,12,0,0,1-24,0V69L64.49,120.49a12,12,0,0,1-17-17l72-72a12,12,0,0,1,17,0l72,72A12,12,0,0,1,208.49,120.49Z"/></svg><span>Back to top</span></a>
+  </div>
+</footer>
+
+<div class="pop" id="pop" role="tooltip" hidden></div>
+
+<script>
+{{JS}}
+</script>
+
+</body>
+</html>

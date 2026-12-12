@@ -18,10 +18,11 @@ It is a static site built with [Astro](https://astro.build) and published with G
 | `src/data/mems-profiles.json` | The stylus profilometer traces the MEMS page plots. `python scripts/mems-profile-data.py path/to/scan-folder` writes it from the lab's `.csv` files |
 | `src/assets/` | Screenshots of the real projects, used as pictures on the site. Each has a light capture and a `-dark` one. `node scripts/retake-pictures.mjs <preview URL>` retakes them all after a change of look (it needs Playwright, which the build does not) |
 | `public/work/sir-model/live/` | The SIR explainer, running as it is |
-| `explainers/` | The source of explainers written for this site. `fiber-sensor/` is the fiber optic level sensor, `supercapacitor/` the coin cell supercapacitors and `nanopure/` the solar water purification design project |
+| `explainers/` | The source of explainers written for this site. `fiber-sensor/` is the fiber optic level sensor, `supercapacitor/` the coin cell supercapacitors, `nanopure/` the solar water purification design project and `photonic-circuit/` the simulated Bragg grating and Mach-Zehnder circuit |
 | `public/work/fiber-sensor/live/` | The built sensor explainer and the report's photographs, each at full size and at 800 px wide |
 | `public/work/supercapacitor/live/` | The built supercapacitor explainer |
 | `public/work/nanopure/live/` | The built NanoPure explainer and the report's photographs, each at full size and at 800 px wide |
+| `public/work/photonic-circuit/live/` | The built photonic circuit explainer |
 | `scripts/` | Makes the live copies from their originals (see below) |
 | `.github/workflows/deploy.yml` | Builds and publishes the site when `main` changes |
 
@@ -86,6 +87,13 @@ written into it (the scripts need `openpyxl`, Pillow and poppler's `pdfimages`):
 python3 scripts/nanopure-data.py "path/to/test-data.xlsx"
 python3 scripts/nanopure-pictures.py "path/to/final-report.pdf"
 ```
+
+The photonic circuit explainer, in `explainers/photonic-circuit/`, has a `data.js` too: the
+simulated spectra its figures plot. The grating curves are the simulation's output, run again from
+the same unit cell model at the same wavelengths and temperatures and checked against the figures
+the simulation script saved. The output of the whole circuit is traced from the saved figure. The
+script that makes this file reads the licensed library's model data, so it is kept with the
+project's private files and not in this repo. Nothing from the PDK or the library is here.
 
 ## Publishing
 
