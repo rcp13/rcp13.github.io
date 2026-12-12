@@ -14,7 +14,7 @@ import photonicTemperatureDark from '../../assets/photonic-temperature-dark.png'
     <header class="page-head">
       <a class="crumb" href="/#work"><Icon name="arrow-left" size={14} weight="bold" />Work</a>
       <h1 class="display h-page">Photonic circuit: Bragg grating and Mach-Zehnder</h1>
-      <p class="lede">A silicon photonic circuit I laid out and simulated for a graduate course: a waveguide Bragg grating feeding a Mach-Zehnder interferometer, swept from 193 K to 443 K. The explainer is my report with every figure drawn from the simulation's output.</p>
+      <p class="lede">A silicon photonic circuit I laid out and simulated for a graduate course: a waveguide Bragg grating feeding a Mach-Zehnder interferometer, swept from 193 K to 443 K. The explainer is my report with its spectra drawn live from the simulation's output.</p>
       <div class="actions">
         <a class="btn" href="/work/photonic-circuit/live/">Open the explainer<Icon name="arrow-up-right" size={15} weight="bold" /></a>
       </div>
@@ -69,7 +69,7 @@ import photonicTemperatureDark from '../../assets/photonic-temperature-dark.png'
         <div class="track"><div class="body">
           <p>Checking the report again for this page turned up three things in it that do not hold up. The explainer keeps the report's text, and the caption of each figure says where it differs.</p>
           <ul>
-            <li>The interferometer does nothing to the spectrum. I gave both arms the same length, so the two paths always arrive in step. The report says the ripple at the output comes from a phase difference between the arms. It repeats every 1.3 nm, which is what a weak echo between the two Y-branches, 200 µm apart, would give. Arms of different lengths would have made real fringes.</li>
+            <li>The interferometer adds no fringes of its own. I gave both arms the same length, so the two paths always arrive in step. The two Y-branches take about a tenth of the light and nothing more. The report says the ripple at the output comes from a phase difference between the arms. It repeats every 1.3 nm, which is what a weak echo between the two Y-branches, 200 µm apart, would give. Arms of different lengths would have made real fringes.</li>
             <li>My check of the thermo-optic coefficient was off. I worked out 1.17 × 10⁻⁴ per kelvin and called it within the usual range for silicon, 1.5 to 2.0 × 10⁻⁴. It is below that range. The step I used leaves out how the index changes with wavelength. Putting that in gives about 2.0 × 10⁻⁴, which is the value the model was given in the first place.</li>
             <li>The grating model loses light. Away from the reflection band, only 64% of the light gets through 200 unit cells and almost none is reflected, so about a third is lost. That is the model's own loss, about 0.01 dB in every cell. I wrote it up as a normal trade-off of adding cells, and should have named it as a loss.</li>
           </ul>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Waveguide Bragg Grating + Mach Zehnder Interferometer Hybrid Circuit | Rhydham Patel</title>
-<meta name="description" content="The interactive edition of a project report on a simulated silicon photonic circuit: a waveguide Bragg grating followed by a Mach-Zehnder interferometer. Every figure is drawn live from the simulation's output.">
+<meta name="description" content="The interactive edition of a project report on a simulated silicon photonic circuit: a waveguide Bragg grating followed by a Mach-Zehnder interferometer. The spectra in its live figures are the simulation's own output.">
 <link rel="canonical" href="https://rcp13.github.io/work/photonic-circuit/live/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <!-- The theme picked on the site carries over. With nothing saved, the system setting decides. -->
@@ -57,7 +57,7 @@
   <div class="hero-text">
     <p class="hero-meta"><span>Rhydham Patel</span><span>ECE 9032 Photonic Integrated Circuits</span><span>April 2025</span></p>
     <h1 id="title">Waveguide Bragg Grating + Mach Zehnder Interferometer Hybrid Circuit</h1>
-    <p class="hero-sub">A silicon photonic circuit laid out and simulated in IPKISS with the SiEPIC PDK, then swept from 193 K to 443 K. Every figure is drawn live from the simulation&rsquo;s output.</p>
+    <p class="hero-sub">A silicon photonic circuit laid out and simulated in IPKISS with the SiEPIC PDK, then swept from 193 K to 443 K. The spectra in the live figures are the simulation&rsquo;s own output.</p>
     <div class="hero-cta">
       <a class="btn" href="#figH" data-fig="figH" data-set='{"play":true}'>Sweep the wavelength</a>
       <a class="btn ghost" href="#fig5" data-fig="fig5" data-set='{"play":true}'>Warm the grating</a>
@@ -357,6 +357,7 @@
         <li>Step 1a. The grating unit cell comes from the Luceda Academy library, as section 3.1 says. The Y-branch and the straight waveguide come from the SiEPIC PDK.</li>
         <li>Steps 2 and 3. The script plots power as a fraction from 0 to 1, and the figures here do the same.</li>
         <li>Step 4b. The script runs the temperature sweep on the grating alone, not on the full circuit.</li>
+        <li>Steps 2 to 4. The spectra are run at 300 K. The sweep has 293 K but not 300 K, so no curve of Figure 5 is the curve of Figure 2.</li>
       </ul>
     </aside>
   </div>
@@ -574,6 +575,7 @@
   <div class="colophon">
     <p>This is the interactive edition of the final report for the second project of ECE 9032. The text is the report&rsquo;s, and the lists keep its order. The curves in Figs. 2, 3, 5 and 6 are the output of the simulation, run again from the same unit cell model at the same wavelengths and temperatures and checked against the figures the script saved. The output of the whole circuit in Fig. 4 is traced from the saved figure, since that run needs the PDK. Figure 1 is redrawn from the dimensions in the script, and the opening drawing is an illustration.</p>
     <p>Where the simulation and the text differ, the figure says so in its caption: the length of the Y-branch in Fig. 1, the word dip in section 5.1, the cause of the ripple in Fig. 4, the size of the shift and the thermo-optic coefficient in section 5.3, and the 0.0764 in the conclusion.</p>
+    <p>Two more points are left as written. References [2] and [3] are about microring resonators and modulators, and do not directly support the claims on Bragg gratings and temperature sensing they are cited for. A tunable laser would also need a gain medium, which silicon does not give.</p>
     <a class="btn ghost sm" href="#top"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M208.49,120.49a12,12,0,0,1-17,0L140,69V216a12,12,0,0,1-24,0V69L64.49,120.49a12,12,0,0,1-17-17l72-72a12,12,0,0,1,17,0l72,72A12,12,0,0,1,208.49,120.49Z"/></svg><span>Back to top</span></a>
   </div>
 </footer>
